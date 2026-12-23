@@ -22,7 +22,7 @@ git merge --squash <C's branch>
 
 **It reports a conflict:** a sibling folded since #C's branch was cut changed the same lines. Resolve each conflicted file, keeping both sides where both are wanted. Where they can't both stay, pick the one that fits both children's plans best, and note why. `git add` each file by name. The commit body below records each resolution, and Skye reviews it in the parent PR, so there's no stop for her OK.
 
-Run every command under **Checks before committing** on the staged result, before committing. Step 3 of SKILL.md checked #C's branch alone, but the parent's branch may hold siblings folded since #C's branch was cut, and a merge can combine cleanly yet still break. **A check fails:** fix it if the fix is part of resolving the conflict. **It can't be fixed that way:** undo the fold, so nothing is left uncommitted, then switch back, stop, and report what failed:
+Run every command under **Checks before committing** on the staged result, before committing. #C's own checks ran on its branch alone, and the parent's branch may hold siblings folded since #C's branch was cut, and a merge can combine cleanly yet still break. **A check fails:** fix it if the fix is part of resolving the conflict. **It can't be fixed that way:** undo the fold, so nothing is left uncommitted, then switch back, stop, and report what failed:
 
 ```sh
 git reset --merge

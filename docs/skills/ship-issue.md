@@ -2,7 +2,7 @@
 
 Pushes the committed, handed-over branch for one or more issues and opens each one's pull request. For a child whose parent ships as one PR, it folds the child's branch into the parent's branch instead. It never merges.
 
-For the exact steps, see its [SKILL.md](../../skills/workflow/ship-issue/SKILL.md), with [finding-the-parent.md](../../skills/workflow/ship-issue/finding-the-parent.md) [publishing.md](../../skills/workflow/ship-issue/publishing.md) for the push and pull request steps (which `/handover` follows too), and [parent-pr.md](../../skills/workflow/ship-issue/parent-pr.md) for parents and children.
+For the exact steps, see its [SKILL.md](../../skills/workflow/ship-issue/SKILL.md), with [finding-the-parent.md](../../skills/workflow/ship-issue/finding-the-parent.md), [publishing.md](../../skills/workflow/ship-issue/publishing.md) for the push and pull request steps (which `/handover` follows too), and [parent-pr.md](../../skills/workflow/ship-issue/parent-pr.md) for parents and children.
 
 ## When to use it
 

@@ -43,7 +43,7 @@ Use [finding-the-parent.md](finding-the-parent.md), and stop where it says to.
 
 | #N is | Ships as | What to do |
 | --- | --- | --- |
-| a parent | one PR | Its PR: [parent-pr.md](parent-pr.md), "Open the parent PR". |
+| a parent | one PR | Its PR: [parent-pr.md](parent-pr.md), "Open or update the parent PR". |
 | a parent | one PR per child | Stop. Its children each ship on their own; ship them by number. |
 | a child of #P | one PR (#P's) | A fold: [parent-pr.md](parent-pr.md), "Fold a child". |
 | a child of #P | one PR per child (#P's) | Carry on below. The PR also says `Part of #P`. |
