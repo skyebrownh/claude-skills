@@ -7,7 +7,7 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/setup-project/SKIL
 ## When to use it
 
 - **An existing project** you want to use these skills in. Run it once from the project's folder.
-- **When a skill says the project is behind,** such as `/ship` or `/merge` stopping on an old process version. Running it again brings the project up to date.
+- **When a skill says the project is behind,** such as `/ship-issue` or `/merge` stopping on an old process version. Running it again brings the project up to date.
 - **When a fact changes,** such as a new test command or a new deploy target.
 - You don't need to run it for a brand-new project: `/new-project` runs it for you. Claude may also start it, since it writes nothing without your approval.
 

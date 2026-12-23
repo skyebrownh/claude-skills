@@ -34,7 +34,7 @@ My defaults. A project's own CLAUDE.md overrides anything here.
   dropping a database).
 - Commit on the issue's feature branch as the work goes, never on the default
   branch.
-- Push only once I approve (with `/ship` in projects that use it, or in chat).
+- Push only once I approve (with `/ship-issue` in projects that use it, or in chat).
   Never push to the default branch, merge a PR, or force-push without my explicit
   approval. If merging deploys, remind me before asking.
 - Ask before changing repo settings or deleting remote branches.
