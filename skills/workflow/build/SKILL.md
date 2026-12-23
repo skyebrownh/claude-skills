@@ -7,7 +7,7 @@ argument-hint: "<N> [<N> …]"
 
 # Build approved issues
 
-Skye typed `/build $ARGUMENTS`. **That is her approval to build** each issue to its approved plan, and to commit on its branch as the work goes. The build itself pushes nothing. Each branch's handover then pushes it and opens its PR, once the checks pass, and Skye reviews it there. A commit is never rewritten: a revision is a new commit.
+Skye typed `/build $ARGUMENTS`. **That is her approval of each issue's latest plan, and to build to it**, and to commit on its branch as the work goes. The build itself pushes nothing. Each branch's handover then pushes it and opens its PR, once the checks pass, and Skye reviews it there. A commit is never rewritten: a revision is a new commit.
 
 Check everything first, and stop at the first problem, saying what's wrong and what to do. Put each step below on the task list.
 
@@ -26,7 +26,8 @@ Run `git status --porcelain`, then for each issue `gh issue view <N> --json titl
 
 - **This folder has uncommitted or untracked changes.** A build switches branches or adds worktrees, and either could tangle that work up with the new branch. Ask Skye what the changes are.
 - **An issue isn't open.** Say so, and ask whether Skye meant another issue.
-- **An issue has no `## Plan (approved)` comment.** The plan is what Skye approved; building without one builds something she hasn't agreed to. Plan it first.
+- **An issue has no plan comment:** one whose first line is exactly `## Plan`, or `## Plan (approved)` on older issues. Typing `/build` approves the latest one, so without one there's nothing she has agreed to. Plan it first.
+- **Skye has commented since an issue's latest plan:** the plan may not include what she said. Her comments are those by her login (`gh api user --jq .login`) after that plan comment, apart from any starting `## Handover`, because Claude posts handovers under her account. Show each one, and ask whether to replan or build as is, for every such issue at once. **Replan:** follow `plan-issue` for it, and stop here: she types `/build` again once she's seen the new plan.
 - **An issue is a parent** (step 1 of [finding-the-parent.md](../ship-issue/finding-the-parent.md)). Parents hold no work of their own: build their children.
 - **An issue is blocked by an open issue:** `gh api repos/{owner}/{repo}/issues/<N>/dependencies/blocked_by --jq '.[] | select(.state == "open") | "#\(.number) \(.title)"'`. Name each blocker. One exception, the **sibling rule**: if the issue and its blocker are both children of the same "one PR" parent (see step 2), the blocker counts as landed once it's folded into the parent's branch (step 4 of [finding-the-parent.md](../ship-issue/finding-the-parent.md)).
 - **One listed issue blocks another.** They can't be built side by side, because one needs the other's work. Say to build the blocker first, and the other once the blocker has landed (or, for siblings, been committed on the parent's branch).
@@ -37,14 +38,14 @@ Run `git status --porcelain`, then for each issue `gh issue view <N> --json titl
 
 **An existing branch is checked out in this folder** and more than one issue is listed: git won't check one branch out in two folders, so ask Skye to switch this folder to another branch first.
 
-**Several issues' plans change the same file:** this isn't a stop either, because the issues still build in parallel. Compare the approved plans' `### Files` lists, and for each path in more than one:
+**Several issues' plans change the same file:** this isn't a stop either, because the issues still build in parallel. Compare the plans' `### Files` lists, and for each path in more than one:
 
 - **Name the section each plan changes there,** from the file's headings and the plan's entry. When the entry's wording matches no heading, say "section not clear from the plan".
 - **Where two plans add to the same list or table, give each issue a spot**, e.g. the first listed adds at the end, and the next right after a named entry nearer the top. Git combines two changes only when at least one unchanged line sits between them, and the subagents can't see each other's work, so they can't keep apart on their own.
 
 Show Skye each shared file, with its sections and spots, before starting the build, so she can stop it if she'd rather build them one at a time. Step 3 tells each subagent about them.
 
-This step is done when every issue passes, Skye has answered about any branch or worktree that already exists, and she's been shown any shared files.
+This step is done when every issue passes (or Skye said to build as is), she has answered about any branch or worktree that already exists, and she's been shown any shared files.
 
 ## 2. Work out each branch and its base
 
@@ -68,7 +69,7 @@ This step is done when every issue has a branch name and a base.
 git switch -c <branch> --no-track <base>    # or `git switch <branch>` to carry on from an existing one
 ```
 
-Then build the approved plan, following `tdd`, and commit as you go:
+Then build the latest plan, following `tdd`, and commit as you go:
 
 - **After each green slice** (once its refactor is done and the tests pass), commit it, with a short plain message saying what the slice does and the co-author line that this conversation's attribution instructions give. Stage files by name, so nothing stray gets in.
 - **In a project without automated tests,** commit each logical step once every command under **Checks before committing** passes.
@@ -88,7 +89,7 @@ When the plan is done, follow `handover`, then go to step 5.
    A **worktree** is a second folder checked out from the same repository, so each issue has its own working files while every commit lands in the one repository.
 3. Start one `general-purpose` subagent per issue, **all in one message**, so they run in parallel. They can't start subagents of their own, which is why the handovers wait for step 4. Give each this brief, filled in:
 
-   > Build issue #<N> (<title>) in the git worktree at <absolute path of the worktree>, on branch <branch>. Work only in that folder: run every command there, and edit only files inside it. Here is the issue and its approved plan: <issue body and the `## Plan (approved)` comment>. Read <absolute path of tdd's SKILL.md> and follow it to build the plan. The checks are: <the commands under Checks before committing>. After each green slice, once its refactor is done and the tests pass, commit it, staging files by name, with a short plain message and this last line: <the co-author line>. Never push, never rewrite a commit, and don't write a handover. Anything the plan doesn't cover is out of scope: note it rather than build it. When you're done, report the branch tip (`git rev-parse HEAD`), each check's result with the test count, any tests the plan didn't foresee, and anything you noted as out of scope.
+   > Build issue #<N> (<title>) in the git worktree at <absolute path of the worktree>, on branch <branch>. Work only in that folder: run every command there, and edit only files inside it. Here is the issue and its approved plan: <issue body, the latest plan comment, and any comment Skye said to build as is with, marked as not part of the plan>. Read <absolute path of tdd's SKILL.md> and follow it to build the plan. The checks are: <the commands under Checks before committing>. After each green slice, once its refactor is done and the tests pass, commit it, staging files by name, with a short plain message and this last line: <the co-author line>. Never push, never rewrite a commit, and don't write a handover. Anything the plan doesn't cover is out of scope: note it rather than build it. When you're done, report the branch tip (`git rev-parse HEAD`), each check's result with the test count, any tests the plan didn't foresee, and anything you noted as out of scope.
 
    For an issue whose plan shares a file with another's (step 1), add this to its brief, once for each other issue that changes each shared file, so a file three issues share names both siblings:
 

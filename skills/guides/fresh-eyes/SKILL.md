@@ -46,7 +46,7 @@ This step is done when you have the diff and the full text of every untracked fi
 - **For Standards:** the project's CLAUDE.md, and the whole of [smells.md](smells.md). Subagents can't open this skill's files, so their text goes into the prompt itself.
 - **For Issue:** the issue number is the start of the branch name (`<N>-<slug>`, from `git branch --show-current`). If the branch name doesn't start with a number, ask Skye which issue the work is for, rather than guessing. Then run `gh issue view <N> --json title,body,comments` and take:
   - the acceptance criteria from the body;
-  - the comment headed `## Plan (approved)` (the latest, if there are several);
+  - the plan: the comment whose first line is exactly `## Plan`, or `## Plan (approved)` on older issues (the latest, if there are several);
   - any requirement IDs the issue cites, each with its text from `SPEC.md` if the project has one.
 
 This step is done when you have each item above, or know it doesn't exist (no CLAUDE.md, no approved plan, no SPEC.md). Say which are missing in the report.
