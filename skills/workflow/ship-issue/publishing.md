@@ -4,12 +4,13 @@ Pushing a branch and opening its pull request, or folding a child into its paren
 
 **What this may do:** push an issue's branch, open or update its pull request, and fold a child into its parent's branch. **Never** push the default branch, force-push or merge: merging can deploy, and it needs `/merge` or Skye's OK in chat.
 
-You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest `## Handover` comment, which must cover the branch tip. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
+You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest `## Handover` comment, which must cover the branch tip. A parent's branch is the exception: right after a fold it needs none of its own, because the children's handovers cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
 
 ## 1. Check before pushing
 
 Push or fold nothing, and say why, if:
 
+- **It's a parent's branch whose tip isn't a fold** (its subject is no child's title), and #P has no `## Handover` covering that tip. A fix or a merge made there hasn't been reviewed yet: run `handover` on the branch.
 - **The issue is blocked by an open issue,** or **more than one branch matches `<N>-*`.** Step 2 of [SKILL.md](SKILL.md) has both checks, including which sibling blockers don't count. The link says this work depends on the other landing first, and with two branches there's no telling which one is meant.
 - **GitHub's copy of the branch has commits this one lacks.** It was pushed from somewhere else, so a push would be refused, and forcing it would throw that work away. Check the branch you're about to push (for a fold, the parent's branch has nothing on GitHub until its PR opens):
 
