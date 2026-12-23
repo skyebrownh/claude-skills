@@ -68,11 +68,11 @@ Once a child is folded, a change to its work is an ordinary commit on #P's branc
 
 ## Open or update the parent PR
 
-**A child is neither folded nor closed:** push nothing, and list each one. A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
+**A child is neither folded nor closed:** push nothing, and list each one, with what it's waiting on: a build, a handover, or open items. A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
 
 Then:
 
-1. Re-run the checks on the whole branch, in the folder that has it (chosen as for a fold): every command under **Checks before committing**. Stop if any fails.
+1. Re-run the checks on the whole branch, in the folder that has it (chosen as for a fold): every command under **Checks before committing**. Stop if any fails: fix it on #P's branch, commit, and run `handover` there. Then switch back, if you switched.
 2. Follow [publishing.md](publishing.md) from step 1 for #P's branch: check, draft or ready, `git push -u origin <P's branch>`, then steps 4 and 5, with the changes below. Say that merging closes #P and every child.
 
 This step is done when #P's PR is open and its link is reported.

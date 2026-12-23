@@ -20,7 +20,9 @@ Push or fold nothing, and say why, if:
   git merge-base --is-ancestor origin/<branch> <branch> # fails: GitHub is ahead
   ```
 
-This step is done when both checks pass.
+For a blocker, ship it first. For two branches, ask Skye which is meant. For GitHub being ahead, bring those commits in (`git switch <branch> && git pull --ff-only`, then switch back). Then `/ship-issue <N>`.
+
+This step is done when every check passes.
 
 ## 2. Draft or ready
 
