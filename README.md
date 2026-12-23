@@ -15,7 +15,7 @@ Each one does something that's hard to undo (creating a repo, creating issues, b
 | [`/new-project <idea>`](skills/workflow/new-project/SKILL.md) | Sets up a brand-new project from an idea, in its own folder, one approved phase at a time: restate, grill, compare the big choices, write SPEC.md, challenge it with `fresh-eyes`, write CLAUDE.md and README.md, create the private GitHub repo with its templates, labels and milestones, write `workflow.md` through `/setup-project` and push the first commit. It ends with a `/draft-issue` line for the first issues. |
 | [`/draft-issue <idea> …`](skills/workflow/draft-issue/SKILL.md) | Turns one idea, or several, into issues from the project's templates, after a `grilling` limited to the high-impact questions: a parent with vertical-slice children for bigger work, and a suggested comment instead where an issue already exists. Creates them without a draft approval, and lists in each issue what was decided for Skye. |
 | [`/build <N> …`](skills/workflow/build/SKILL.md) | Builds approved issues on their own branches, committing each green slice, and hands each over with `/handover`. One issue builds in this folder; several build in parallel, one subagent each in a temporary worktree, each told where the others change a file it shares. Never pushes. |
-| [`/ship [<N> …]`](skills/workflow/ship/SKILL.md) | Pushes each issue's committed branch and opens its PR, once its latest handover covers the branch tip, or only pushes when its PR is already open. Warns which branches will conflict with each other. Never merges. A parent issue's `Ships as:` line decides how its children ship: one PR per child, or one PR, where `/ship <child#>` folds each child's branch into the parent's branch as one commit, and `/ship <parent#>` opens the PR. |
+| [`/ship-issue [<N> …]`](skills/workflow/ship-issue/SKILL.md) | Pushes each issue's committed branch and opens its PR, once its latest handover covers the branch tip, or only pushes when its PR is already open. Warns which branches will conflict with each other. Never merges. A parent issue's `Ships as:` line decides how its children ship: one PR per child, or one PR, where `/ship-issue <child#>` folds each child's branch into the parent's branch as one commit, and `/ship-issue <parent#>` opens the PR. |
 | [`/merge <PR#>`](skills/workflow/merge/SKILL.md) | Merges an approved PR, cleans up the branch, closes a parent issue once its last child merges, fixes any other open PR the merge left conflicting (on its branch, in this folder), and lists what to check after the deploy. |
 | [`/whats-next`](skills/workflow/whats-next/SKILL.md) | Recommends what to work on next, from a clean and up-to-date default branch: one subagent reads the open issues, finishes started work first and respects blockers and parents' order, and shows the next issue with its command, plus up to four more. Changes nothing. |
 | [`/retro`](skills/authoring/retro/SKILL.md) | Looks back over the current session in a subagent for Skye's corrections and steps that went wrong, keeps the ones that will happen again, and names each one's fix at the highest level: a check or test, then a skill change, then a CLAUDE.md line. Changes nothing: it ends with a `/draft-issue` line per repo. |
@@ -24,7 +24,7 @@ Each one does something that's hard to undo (creating a repo, creating issues, b
 
 | Skill | What it does |
 | --- | --- |
-| [`/setup-project`](skills/workflow/setup-project/SKILL.md) | Interviews Skye (when she asks, or from `/new-project`) and writes the project's `.claude/workflow.md`. Run once per project, before `/ship` and `/merge`, and again to bring a project up to date when the process changes. |
+| [`/setup-project`](skills/workflow/setup-project/SKILL.md) | Interviews Skye (when she asks, or from `/new-project`) and writes the project's `.claude/workflow.md`. Run once per project, before `/ship-issue` and `/merge`, and again to bring a project up to date when the process changes. |
 | [`/plan-issue <N> …`](skills/workflow/plan-issue/SKILL.md) | Turns issues into plans: reads the issue, its parent, the spec and the affected code, weighs two approaches for non-trivial work, shows each plan in chat and grills Skye on what's open, then posts `## Plan (approved)` on the issue once she approves. Creates no branch. |
 | [`/handover`](skills/workflow/handover/SKILL.md) | Hands the committed work on an issue's branch over for review: runs the checks and `fresh-eyes`, and posts a `## Handover` comment on the issue recording the commit it covers: a line per changed file, the test results, the review (what needs Skye's decision, what was fixed and how, and what was dropped and why) and manual test steps. Chat gets only a short hand-back. |
 | [`grilling`](skills/guides/grilling/SKILL.md) | Interviews Skye in rounds of numbered questions with recommended answers, looking facts up itself, until every decision is settled. A calling skill can have it ask only the high-impact ones. |
@@ -47,7 +47,7 @@ The script makes **symlinks** (pointers to the folders in this repo) instead of 
 
 **Both follow the checked-out branch.** The links point into this folder, so whichever branch is checked out here is the version of the skills, and of the global CLAUDE.md, that every project uses.
 
-**Name clashes:** a personal skill overrides a project's own skill with the same name. Linking `ship` here hides a project's `.claude/skills/ship`, so switch a project over (run `/setup-project`, then remove its own copy) before linking a skill that clashes with one of its skills.
+**Name clashes:** a personal skill overrides a project's own skill with the same name. Linking `ship-issue` here hides a project's `.claude/skills/ship-issue`, so switch a project over (run `/setup-project`, then remove its own copy) before linking a skill that clashes with one of its skills.
 
 ## Using it in a project
 
@@ -63,7 +63,7 @@ Then each issue goes from draft to merge: the [user guide](docs/guide.md) walks 
 
 Most changes here reach every project at once, through the symlinks. Some don't: a project's own files, such as its `workflow.md` or its issue templates, were written for the process as it was when it was set up. So each project's `workflow.md` records a **Process version**, and [`migrations.md`](skills/workflow/setup-project/migrations.md) lists, for each version, what changes in a project to reach it.
 
-When a project is behind, `/ship` and `/merge` stop and say which migrations it's missing. Running `/setup-project` there shows those changes, applies them once Skye approves, and updates the version. A change here that leaves projects out of date needs a new migration (the PR template's checklist asks).
+When a project is behind, `/ship-issue` and `/merge` stop and say which migrations it's missing. Running `/setup-project` there shows those changes, applies them once Skye approves, and updates the version. A change here that leaves projects out of date needs a new migration (the PR template's checklist asks).
 
 ## Layout
 

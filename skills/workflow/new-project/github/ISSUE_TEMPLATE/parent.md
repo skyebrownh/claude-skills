@@ -7,7 +7,7 @@ title: ""
 <!--
 A parent holds no work itself: its children do. Create each child from the
 Feature or Bug template, add it as a sub-issue of this one, and set
-blocked-by links where order matters. /ship reads the "Ships as" line.
+blocked-by links where order matters. /ship-issue reads the "Ships as" line.
 -->
 
 ## Directive

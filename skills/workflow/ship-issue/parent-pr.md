@@ -1,10 +1,10 @@
 # Ship a parent that ships as one PR
 
-[SKILL.md](SKILL.md) sends you here for a parent #P whose **Ships as** is `one PR`. Its children are built on their own branches, cut from #P's branch. `/ship <C>` **folds** each child's branch into #P's branch as one commit. Then `/ship <P>` (or a plain `/ship` on #P's branch) pushes #P's branch and opens one PR that closes #P and every child. Steps 0 to 3 of SKILL.md have already passed. Put each step below on the task list.
+[SKILL.md](SKILL.md) sends you here for a parent #P whose **Ships as** is `one PR`. Its children are built on their own branches, cut from #P's branch. `/ship-issue <C>` **folds** each child's branch into #P's branch as one commit. Then `/ship-issue <P>` (or a plain `/ship-issue` on #P's branch) pushes #P's branch and opens one PR that closes #P and every child. Steps 0 to 3 of SKILL.md have already passed. Put each step below on the task list.
 
 Find #P's branch, and whether a child is folded, with [finding-the-parent.md](finding-the-parent.md).
 
-## Fold a child (`/ship <C>`)
+## Fold a child (`/ship-issue <C>`)
 
 Step 2 of SKILL.md has already checked that #C isn't folded yet. Fold, starting from the branch this folder is on:
 
@@ -53,7 +53,7 @@ Deleting it is safe: its work is now the fold commit, and it was never pushed, s
 
 This step is done when `git log --oneline -1 <P's branch>` shows the fold, and #C's branch is gone. Report it, and list each child that still has no fold.
 
-## Open the parent PR (`/ship <P>`)
+## Open the parent PR (`/ship-issue <P>`)
 
 Step 2 of SKILL.md has already checked that every child is folded, or is folded earlier in this run. Then:
 

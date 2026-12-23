@@ -1,13 +1,13 @@
 ---
-name: ship
-description: Push one or more issues' committed, handed-over branches and open their pull requests, or fold a child into its parent's branch when the parent ships as one PR. Running /ship is Skye's approval to push. Use only when Skye types /ship.
+name: ship-issue
+description: Push one or more issues' committed, handed-over branches and open their pull requests, or fold a child into its parent's branch when the parent ships as one PR. Running /ship-issue is Skye's approval to push. Use only when Skye types /ship-issue.
 disable-model-invocation: true
 argument-hint: "[<N> …] (none: the current branch's issue)"
 ---
 
 # Ship issues' branches
 
-Skye typed `/ship $ARGUMENTS`. **That is her approval to push** each issue's branch and open its pull request, or, for a child whose parent ships as one PR, to fold its branch into the parent's branch. The work is already committed, and she reviewed it from its handover. **Never merge.** Merging can deploy, and it needs `/merge` or her OK in chat.
+Skye typed `/ship-issue $ARGUMENTS`. **That is her approval to push** each issue's branch and open its pull request, or, for a child whose parent ships as one PR, to fold its branch into the parent's branch. The work is already committed, and she reviewed it from its handover. **Never merge.** Merging can deploy, and it needs `/merge` or her OK in chat.
 
 The approval arrives as a typed command, possibly in a new session, so **check everything first**. Stop at the first problem, say what's wrong and what to do, and don't fix problems silently. Put each step below on the task list.
 
@@ -30,7 +30,7 @@ This step is done when you have the list of issues, in order.
 
 ## 2. Check every issue before shipping any
 
-Run `git status --porcelain` once. **Anything is uncommitted or untracked:** stop. `/ship` switches branches, which would carry those changes along, and only committed, handed-over work ships. Ask Skye what they are.
+Run `git status --porcelain` once. **Anything is uncommitted or untracked:** stop. `/ship-issue` switches branches, which would carry those changes along, and only committed, handed-over work ships. Ask Skye what they are.
 
 Then, for each issue, run `gh issue view <N> --json title,state,milestone,labels,body,comments`, and stop if:
 
@@ -52,17 +52,17 @@ Use [finding-the-parent.md](finding-the-parent.md), and stop where it says to.
 Then, before looking for any branch:
 
 - **A child to fold is already folded** (step 4 of [finding-the-parent.md](finding-the-parent.md)): stop. Its branch was deleted by the fold, and a fix to a folded child is a new child issue, with its own plan and handover, so that every commit on the parent's branch has one reviewed reason.
-- **A parent:** list its children (`gh api --paginate repos/{owner}/{repo}/issues/<P>/sub_issues --jq '.[] | "#\(.number)\t\(.state)\t\(.title)"'`). Stop if a child is neither folded nor earlier in this list, and name each one: it needs a handover and `/ship <C>` first. If one of them is closed (shipped some other way, or dropped), ask whether to leave it out of this PR.
+- **A parent:** list its children (`gh api --paginate repos/{owner}/{repo}/issues/<P>/sub_issues --jq '.[] | "#\(.number)\t\(.state)\t\(.title)"'`). Stop if a child is neither folded nor earlier in this list, and name each one: it needs a handover and `/ship-issue <C>` first. If one of them is closed (shipped some other way, or dropped), ask whether to leave it out of this PR.
 
 ### For every issue that isn't a parent
 
 - **Its branch:** the local branch matching `<N>-*` (`git branch --list '<N>-*'`). **None:** stop, because there's nothing committed to ship. **More than one:** ask which.
 - **Its handover:** the issue's latest comment that starts `## Handover`. Its **Covers** line names a commit id (older handovers give a short and a full one; use the full one, which can't be ambiguous). Expand it with `git rev-parse --verify --quiet '<id>^{commit}'`, and compare the result with `git rev-parse <branch>`.
-  - **No handover comment:** stop. Without one there's no sign Skye reviewed the work. Offer to run `/handover`, and wait for her to review it and run `/ship` again.
+  - **No handover comment:** stop. Without one there's no sign Skye reviewed the work. Offer to run `/handover`, and wait for her to review it and run `/ship-issue` again.
   - **It doesn't expand** (no output: the commit isn't here, or the short id matches several): stop, and offer to run `/handover` again, so the new comment names a commit git can find.
   - **It covers another commit:** stop. The branch has moved on since the handover, so Skye may not have seen the newest commits. Offer to run `/handover` again.
 
-Only the comment counts, never this conversation, so `/ship` works the same from any session.
+Only the comment counts, never this conversation, so `/ship-issue` works the same from any session.
 
 ### Open PRs and conflicts between branches
 

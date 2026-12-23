@@ -6,7 +6,7 @@ argument-hint: "(no arguments; hands over the current branch)"
 
 # Hand over an issue's branch
 
-The work on this branch is built and committed. Your job is to check it, then hand it to Skye for review in a fixed format, posted on the issue. The comment records the commit it covers, so `/ship` can tell, from any session, whether the review is still current.
+The work on this branch is built and committed. Your job is to check it, then hand it to Skye for review in a fixed format, posted on the issue. The comment records the commit it covers, so `/ship-issue` can tell, from any session, whether the review is still current.
 
 Check everything first, and stop at the first problem, saying what's wrong and what to do. Put each step below on the task list.
 
@@ -24,14 +24,14 @@ This step is done when you know the default branch, the checks, and the manual s
 
 ## 1. Check before doing anything
 
-First work out the **base**, the branch this work is compared with. It's the default branch, except for a child of a "one PR" parent built on its own branch: then it's the parent's branch, so the comparison leaves out siblings already committed there. Find the parent, its **Ships as** and its branch with [finding-the-parent.md](../ship/finding-the-parent.md), stopping where it says to: the base would otherwise be a guess. If this branch *is* the parent's branch, the base is the default branch.
+First work out the **base**, the branch this work is compared with. It's the default branch, except for a child of a "one PR" parent built on its own branch: then it's the parent's branch, so the comparison leaves out siblings already committed there. Find the parent, its **Ships as** and its branch with [finding-the-parent.md](../ship-issue/finding-the-parent.md), stopping where it says to: the base would otherwise be a guess. If this branch *is* the parent's branch, the base is the default branch.
 
 Then run `git branch --show-current` and `git status --porcelain`. Stop if:
 
 - **The branch is the default branch.** Work is handed over from an issue's branch. Ask Skye which branch to hand over.
 - **The branch name doesn't start with an issue number** (`<N>-<slug>`). Ask Skye which issue the work is for.
 - **The issue isn't open:** `gh issue view <N> --json title,state,body,comments`. Say so, and ask whether the branch is for a different issue.
-- **Anything is uncommitted or untracked** (`git status --porcelain` prints anything). A handover covers committed work only, because the commit it records is what Skye reviews and `/ship` pushes. Commit the work, or ask Skye about a stray file, then run `/handover` again.
+- **Anything is uncommitted or untracked** (`git status --porcelain` prints anything). A handover covers committed work only, because the commit it records is what Skye reviews and `/ship-issue` pushes. Commit the work, or ask Skye about a stray file, then run `/handover` again.
 - **The branch has no commits of its own:** `git log --oneline <base>..HEAD` prints nothing. There's nothing to hand over.
 
 This step is done when every check passes, and you know the base and have the issue's body and comments.
@@ -57,7 +57,7 @@ This step is done when every in-plan Fix finding is fixed, with its commit's sho
 
 ## 4. Write the handover
 
-Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after any fixes. `/ship` checks it against the branch, so a later commit makes this handover stale. Fill in this format:
+Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after any fixes. `/ship-issue` checks it against the branch, so a later commit makes this handover stale. Fill in this format:
 
 ````markdown
 ## Handover
@@ -107,7 +107,7 @@ Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after
 - **Needs you comes first,** because it's what Skye has to act on. Write "None" under an empty Needs you, Fixed or Dropped, so she can see it was checked.
 - **Headings, bold and lists only,** because the findings are copied from fresh-eyes' report, which uses only those. Each finding's answer sits on its own indented line.
 - **Emoji mark the answers,** so Skye finds them at a glance: ➡️ on each Recommend, ✅ on each Fix (done, unlike fresh-eyes' 🔧 Suggested fix). Dropped's Why gets none, because it needs nothing from her.
-- **Files are plain paths.** The branch stays local until `/ship`, so a link to it on GitHub would be broken.
+- **Files are plain paths.** The branch stays local until `/ship-issue`, so a link to it on GitHub would be broken.
 - **Manual test steps** cover what the plan says the work does, including its stop conditions and error paths, each with what Skye should see.
 - **No Manual test setup in `workflow.md`:** start the steps from what the project's README says about running it, and add a line under the steps saying the section is missing.
 
@@ -115,7 +115,7 @@ This step is done when every section is filled in, with no `<placeholders>` left
 
 ## 5. Post it, then hand back
 
-Write the handover to a file in the scratchpad and post that file on the issue, without asking first: it's a record of what was handed over, and Skye reviews it after it's posted. Don't show the handover's text in chat: the comment is the record `/ship` reads, and a copy in chat is noise.
+Write the handover to a file in the scratchpad and post that file on the issue, without asking first: it's a record of what was handed over, and Skye reviews it after it's posted. Don't show the handover's text in chat: the comment is the record `/ship-issue` reads, and a copy in chat is noise.
 
 ```sh
 gh issue comment <N> --body-file <file in the scratchpad>
@@ -125,4 +125,4 @@ The latest `## Handover` comment is the one that counts, so after each round of 
 
 This step is done when the comment is posted and you have its link.
 
-Hand back in one short paragraph: "Handover posted: <link>. Checks: <passed, N tests>. Needs you: <N items, or None>." Add anything step 0 found missing as a last sentence. Then stop: Skye reviews the branch, asks for revisions, or runs `/ship`.
+Hand back in one short paragraph: "Handover posted: <link>. Checks: <passed, N tests>. Needs you: <N items, or None>." Add anything step 0 found missing as a last sentence. Then stop: Skye reviews the branch, asks for revisions, or runs `/ship-issue`.

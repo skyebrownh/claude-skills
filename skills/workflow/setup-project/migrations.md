@@ -2,13 +2,13 @@
 
 Each project records which version of Skye's process it was set up for, under **Process version** in its `.claude/workflow.md`. When this repo changes something that projects set up earlier also need (a renamed heading in `workflow.md`, a line in an issue template), the change gets a new version here, with the steps that bring a project from the version before it.
 
-- **The current version** is the newest heading below. `/setup-project` writes it into new projects, and `/ship` and `/merge` compare a project's version with it.
+- **The current version** is the newest heading below. `/setup-project` writes it into new projects, and `/ship-issue` and `/merge` compare a project's version with it.
 - **A project with no Process version section** is on version 1.
 - **A project is behind** when its version is lower than the current one. It needs every migration above its version, applied in order.
 
 ## How to apply a migration
 
-Each change names a file, the text it expects to find there, and what to do. Apply it only if the expected text is there **exactly**. If it isn't, the project has probably been customised, so stop and ask Skye what to do rather than overwriting her change. A change marked "if the file exists" is skipped, with a note, when the project doesn't have that file.
+Each change names a file, the text it expects to find there, and what to do. Apply it only if the expected text is there **exactly**. If it isn't, the project has probably been customised, so stop and ask Skye what to do rather than overwriting her change. A migration can say to treat a missing text differently. A change marked "if the file exists" is skipped, with a note, when the project doesn't have that file.
 
 `/setup-project` shows every pending change together, applies them only after Skye approves, and sets **Process version** last, so a project that stops partway still reads as behind.
 
@@ -81,3 +81,23 @@ The process as it stood before versions existed (before #14). There's nothing to
 2. **`.claude/workflow.md`**, if it has no `## Manual test setup` section: add that section from [workflow-template.md](workflow-template.md) directly after the `## Checks before committing` section (after its closing code fence), and ask Skye what goes in it, as step 4 of `/setup-project` would. Remove the section if she says there's nothing to set up.
 3. **`.claude/skills/ship-set/`**, if it exists: tell Skye that `/ship <child#>` now folds a child into its parent's branch, which replaces it, and suggest removing the folder. Don't delete it.
 4. **`.claude/workflow.md`**: set **Process version** to `3`.
+
+## 4: `/ship` is now `/ship-issue`
+
+**Why:** Claude Code's built-in `ship` skill stopped this one from loading, so it was renamed to `ship-issue` (#69).
+
+**Changes:** changes 1 to 4 swap `/ship` for `/ship-issue` in lines an earlier setup wrote. Projects were set up at different times, so here a missing wording doesn't stop the migration: swap whichever is there, and change 5 reports what's left. When migration 3 is pending too, look for these in the text as migration 3 leaves it, including the lines it adds.
+
+1. **`.claude/workflow.md`**, the comment at the top, either wording:
+   - `personal skills (/handover, /ship, /merge) read,`
+   - `personal skills (/ship, /merge) read,`
+2. **`.claude/workflow.md`**, the comment under `## Checks before committing`, either wording:
+   - `and again when /ship runs.`
+   - `Every command must pass before /ship commits.`
+3. **`.github/ISSUE_TEMPLATE/parent.md`**, if the file exists: `/ship reads the "Ships as" line.`
+4. **`CLAUDE.md`**, if the file exists:
+   - ``never pushes before `/ship`.``
+   - ``Running `/ship` is my approval to push and open the PR``
+   - the pointer to `workflow.md`: ``(`/handover`, `/ship`, `/merge`)`` or ``(`/ship`, `/merge`)``
+5. **Every file above that exists:** after those swaps, list, with file and line number, each line that still mentions `/ship` as a command (`/ship-set` and `/ship-local` are different ones), and tell Skye to edit them by hand. Don't rewrite them: each one is worded for its project.
+6. **`.claude/workflow.md`**: set **Process version** to `4`.

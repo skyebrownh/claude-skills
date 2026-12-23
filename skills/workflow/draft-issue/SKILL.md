@@ -85,7 +85,7 @@ For each issue, write the following, without showing it in chat:
 - **Title,** template, milestone and labels. The labels are the template's default labels plus any suggested ones, because `--body-file` skips the template's frontmatter, so its labels have to be passed by hand.
 - **Parent and blocked-by,** if any.
 - **Body:** every heading of the matching template, filled in, with its `<!-- … -->` guidance comments removed. Requirement IDs go where the template asks for them (such as a Delivers section). Acceptance criteria are checkboxes that someone can check by running the work or a test. Out of scope is a list.
-- **A new parent's `**Ships as:**` line:** exactly `one PR` or `one PR per child`, as settled in step 4, because `/ship` reads that line and stops on anything else.
+- **A new parent's `**Ships as:**` line:** exactly `one PR` or `one PR per child`, as settled in step 4, because `/ship-issue` reads that line and stops on anything else.
 - **A new parent's Children list:** each child as `#` and its title in brackets, in order (`1. # (Add the form)`), because the numbers come only when the children are created in step 7.
 - **A child of an existing parent:** the line to add to that parent's Children list, written the same way.
 - **A duplicate** Skye chose to comment on: the comment, as her answer left it, in place of a new issue.

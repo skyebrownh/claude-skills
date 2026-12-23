@@ -12,7 +12,7 @@
 # Usage:
 #   ./install.sh                     link every skill (except skills/in-progress/)
 #                                    and the global CLAUDE.md
-#   ./install.sh ship merge          link only the named skills (not CLAUDE.md)
+#   ./install.sh ship-issue merge    link only the named skills (not CLAUDE.md)
 #   ./install.sh --dry-run [names]   show what would happen, change nothing
 #   ./install.sh --uninstall         remove every link that points into this repo
 #
@@ -20,7 +20,7 @@
 # CLAUDE_MD=/some/file ./install.sh      links the global CLAUDE.md there instead
 #
 # Personal skills (the ones this links) override a project's own skill with
-# the same name, so linking `ship` hides a project's .claude/skills/ship.
+# the same name, so linking `ship-issue` hides a project's .claude/skills/ship-issue.
 
 # Stop on the first error, on unset variables, and on failures inside pipes.
 set -euo pipefail

@@ -33,13 +33,13 @@ A finding that needs new behaviour, outside the plan, isn't fixed. It goes under
 
 ## Gotchas
 
-- **A later commit makes the handover stale.** `/ship` checks that the latest handover's **Covers** commit is the branch tip. If anything was committed since, run `/handover` again.
+- **A later commit makes the handover stale.** `/ship-issue` checks that the latest handover's **Covers** commit is the branch tip. If anything was committed since, run `/handover` again.
 - **Run it again rather than editing a comment.** The latest `## Handover` on the issue is the one that counts.
-- **Files are plain paths, not links.** The branch is local until `/ship`, so a GitHub link would be broken.
+- **Files are plain paths, not links.** The branch is local until `/ship-issue`, so a GitHub link would be broken.
 - **No Manual test setup in `workflow.md`:** it carries on, and says that `/setup-project` adds the section.
 
 ## Why it works this way
 
-- **The comment names its commit,** so `/ship` can tell from any session whether the branch has moved since you reviewed it: [handovers on the issue](../../decisions/2026-10-15-215515-handovers-on-the-issue.md).
+- **The comment names its commit,** so `/ship-issue` can tell from any session whether the branch has moved since you reviewed it: [handovers on the issue](../../decisions/2026-10-15-215515-handovers-on-the-issue.md).
 - **Needs you, Fixed and Dropped,** with each answer on its own line and an emoji to find it by: [clearer reports](../../decisions/2026-10-16-194758-clearer-reports.md).
-- **The handover is on the issue only,** because the comment is the record `/ship` reads and a copy in chat is noise: [handover on the issue only](../../decisions/2026-10-22-205439-handover-on-the-issue-only.md).
+- **The handover is on the issue only,** because the comment is the record `/ship-issue` reads and a copy in chat is noise: [handover on the issue only](../../decisions/2026-10-22-205439-handover-on-the-issue-only.md).

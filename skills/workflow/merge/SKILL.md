@@ -35,7 +35,7 @@ Stop if:
 **Wait out `UNKNOWN`.** Just after a push or another merge, GitHub often reports `mergeable` as `UNKNOWN` while it recalculates. Check again every few seconds for up to about a minute, and don't merge while it's `UNKNOWN`.
 
 - **`MERGEABLE`:** carry on.
-- **`CONFLICTING`:** don't merge. Fix the PR's branch with [fixing-conflicts.md](fixing-conflicts.md), then stop: Skye reviews the new handover, runs `/ship <N>` to push the fix (`<N>` is the issue its branch name starts with), then `/merge <PR>` again.
+- **`CONFLICTING`:** don't merge. Fix the PR's branch with [fixing-conflicts.md](fixing-conflicts.md), then stop: Skye reviews the new handover, runs `/ship-issue <N>` to push the fix (`<N>` is the issue its branch name starts with), then `/merge <PR>` again.
 - **Still `UNKNOWN` after a minute,** or a `mergeStateStatus` that blocks merging: stop and report it.
 
 ## 2. Merge
@@ -68,7 +68,7 @@ Run each step and report its result:
 4. Prune: `git fetch --prune`. If the remote branch still exists (`git ls-remote --heads origin <branch>`), say so, and don't delete it: deleting a remote branch needs Skye's OK.
 5. Check that every issue the PR closes is now closed: `gh issue view <N> --json state`. GitHub's issue lists can lag for a few seconds, so trust `gh issue view`. For a parent PR, also list the parent's sub-issues (`gh api --paginate repos/{owner}/{repo}/issues/<parent>/sub_issues --jq '.[] | "#\(.number) \(.state)"'`) and name any still open: that child was missing from the PR's `Closes` lines.
 6. Close any parent this merge finished. A child's PR only says `Part of #P`, which isn't a closing keyword, so GitHub leaves the parent open after its last child merges. Start from each issue the PR closes (for a parent PR, from the parent), and for its parent, once per parent even when the PR closes several of its children:
-   - **Find it** with step 1 of [finding-the-parent.md](../ship/finding-the-parent.md). No parent (a 404): nothing to do.
+   - **Find it** with step 1 of [finding-the-parent.md](../ship-issue/finding-the-parent.md). No parent (a 404): nothing to do.
    - **Read its Ships as** the way step 2 of that file does, but don't follow its stop. Anything but `one PR per child`, or no line at all: skip this parent, and say why in one line, because the merge has already happened. (A `one PR` parent is closed by its own PR.)
    - **List its children:** `gh api --paginate repos/{owner}/{repo}/issues/<P>/sub_issues --jq '.[] | "#\(.number) \(.state) \(.state_reason) children=\(.sub_issues_summary.total) \(.title)"'`.
    - **Count the issues this PR closes as closed,** whatever the list says: like the issue lists, it can lag for a few seconds after the merge.
@@ -106,6 +106,6 @@ Skip this step if **Merging deploys** is no.
 
 ## 6. Wrap up
 
-Report briefly: the merge (commit and subject), each clean-up result (including each parent closed, or its progress), and the deploy checklist. For each PR step 4 fixed, give its handover link and "`/ship <N>`", with `<N>` the issue its branch name starts with, which pushes the fix to that PR once Skye has reviewed it, and name any it couldn't fix, with why.
+Report briefly: the merge (commit and subject), each clean-up result (including each parent closed, or its progress), and the deploy checklist. For each PR step 4 fixed, give its handover link and "`/ship-issue <N>`", with `<N>` the issue its branch name starts with, which pushes the fix to that PR once Skye has reviewed it, and name any it couldn't fix, with why.
 
 Then mention what's next, if it's clear. For example, if this merge leaves the PR's milestone with no open issues, say so (`gh issue list --milestone "<milestone>" --state open`). If **Releases** describes a point like this one, suggest a release and draft its title, but **never create one**: a release publishes a tag and needs Skye's separate approval.

@@ -23,7 +23,7 @@ This step is done when you know the checks and manual setup, or that there are n
 For each issue, run `gh issue view <N> --json number,title,state,body,comments`. Then:
 
 - **It isn't open:** stop, and ask whether Skye meant another issue.
-- **It's a parent** (step 1 of [finding-the-parent.md](../ship/finding-the-parent.md)): stop, and say to plan its children. A parent holds no work of its own, so there's nothing to plan.
+- **It's a parent** (step 1 of [finding-the-parent.md](../ship-issue/finding-the-parent.md)): stop, and say to plan its children. A parent holds no work of its own, so there's nothing to plan.
 - **It already has a `## Plan (approved)` comment:** ask Skye whether to replan it. The latest plan comment is the one that counts, so a new plan replaces it once approved.
 - **It's blocked by an open issue** (`gh api repos/{owner}/{repo}/issues/<N>/dependencies/blocked_by --jq '.[] | select(.state == "open") | "#\(.number) \(.title)"'`): name each blocker, and carry on. A plan can be written before its blocker lands; `/build` is what waits for it.
 
@@ -34,7 +34,7 @@ This step is done when every issue is open and not a parent, Skye has answered a
 For each issue, read:
 
 - **the issue and its comments,** for the directive and the acceptance criteria;
-- **its parent, if it has one** (step 1 of [finding-the-parent.md](../ship/finding-the-parent.md)): the directive, the `**Ships as:**` line, and the sibling issues, whose work is out of scope here;
+- **its parent, if it has one** (step 1 of [finding-the-parent.md](../ship-issue/finding-the-parent.md)): the directive, the `**Ships as:**` line, and the sibling issues, whose work is out of scope here;
 - **the SPEC.md requirements the issue cites,** if the project has a SPEC.md;
 - **CLAUDE.md,** for the project's standards;
 - **the code the work affects,** through read-only Explore subagents on the `sonnet` model, so the files stay out of this conversation and several areas can be read at once. Their reports decide every file the plan names, so they get the stronger of the two cheap models.

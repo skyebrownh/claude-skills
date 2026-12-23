@@ -1,12 +1,12 @@
 ---
 name: setup-project
-description: Set up a project for Skye's personal skills by interviewing her and writing .claude/workflow.md, the project facts /handover, /ship and /merge read (checks, PR template, merge style, whether merging deploys). Also updates an existing one, and brings a project set up for an older version of the process up to date. Use when Skye asks to set up or update a project's workflow facts, or from /new-project.
+description: Set up a project for Skye's personal skills by interviewing her and writing .claude/workflow.md, the project facts /handover, /ship-issue and /merge read (checks, PR template, merge style, whether merging deploys). Also updates an existing one, and brings a project set up for an older version of the process up to date. Use when Skye asks to set up or update a project's workflow facts, or from /new-project.
 argument-hint: "(no arguments; works on the current project)"
 ---
 
 # Set up a project's workflow facts
 
-Your job is to write `.claude/workflow.md`: the facts about this project that Skye's personal skills read, so that `/handover`, `/ship` and `/merge` work the same way everywhere. Its format is [workflow-template.md](workflow-template.md). Keep that template's headings exactly as they are, because the skills find facts by heading.
+Your job is to write `.claude/workflow.md`: the facts about this project that Skye's personal skills read, so that `/handover`, `/ship-issue` and `/merge` work the same way everywhere. Its format is [workflow-template.md](workflow-template.md). Keep that template's headings exactly as they are, because the skills find facts by heading.
 
 Put each step below on the task list, and keep a step there with a reason if you skip it. Write nothing until Skye approves (the migrations in step 2, the draft in step 5), and commit nothing at all. Because it changes nothing without her approval, Claude may start this skill, and `/new-project` calls it.
 
@@ -27,7 +27,7 @@ Skip this step for a new file, which gets the current version in step 5.
 
 - **The project is on the current version:** say "nothing to do" for migrations, and go on to step 3.
 - **It's behind:** it needs every migration in [migrations.md](migrations.md) above its version, in order. Follow that file's "How to apply a migration":
-  1. Check each change's expected text in the project. If any doesn't match, stop and show Skye what you expected and what's there, and ask what to do. Don't overwrite it.
+  1. Check each change's expected text in the project. If any doesn't match, and its migration doesn't say to treat that differently, stop and show Skye what you expected and what's there, and ask what to do. Don't overwrite it.
   2. Show every pending change together, as one set: each file, and the before and after of each change. Name the migrations it covers (e.g. "2: Parent PRs").
   3. Apply them only after Skye approves, then set **Process version** to the current version.
   4. Pass on anything a migration says to tell her (such as open issues that need editing).
@@ -68,10 +68,10 @@ Show the complete file, filled in from [workflow-template.md](workflow-template.
 
 If the project has a CLAUDE.md that doesn't mention `workflow.md`, offer to add one line where it describes the workflow, for example:
 
-> Project facts for Skye's personal skills (`/handover`, `/ship`, `/merge`) are in `.claude/workflow.md`; update it with `/setup-project`.
+> Project facts for Skye's personal skills (`/handover`, `/ship-issue`, `/merge`) are in `.claude/workflow.md`; update it with `/setup-project`.
 
 Show the exact change and add it only on her OK. If CLAUDE.md states the same facts elsewhere (e.g. a test command), point out the duplication; don't remove it yourself.
 
 ## 7. Hand back
 
-Say what was written, including which migrations were applied and the project's version now. List every changed file as a link. Say that nothing is committed: `workflow.md` gets committed with the project's next change, like any other file (or, when `/new-project` called this skill, in its first commit). Then say which skills can now be used here: `/handover`, `/ship` and `/merge`, if they're installed.
+Say what was written, including which migrations were applied and the project's version now. List every changed file as a link. Say that nothing is committed: `workflow.md` gets committed with the project's next change, like any other file (or, when `/new-project` called this skill, in its first commit). Then say which skills can now be used here: `/handover`, `/ship-issue` and `/merge`, if they're installed.

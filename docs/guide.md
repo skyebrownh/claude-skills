@@ -9,11 +9,11 @@ flowchart LR
     build --> handover["/handover"]
     handover --> review{"You review"}
     review -- "revisions" --> build
-    review -- "approved" --> ship["/ship N"]
+    review -- "approved" --> ship["/ship-issue N"]
     ship --> merge["/merge PR"]
 ```
 
-Commands you type are approvals: only you start `/new-project`, `/draft-issue`, `/build`, `/ship`, `/merge`, `/whats-next` and `/retro`. The rest Claude may also start when they fit.
+Commands you type are approvals: only you start `/new-project`, `/draft-issue`, `/build`, `/ship-issue`, `/merge`, `/whats-next` and `/retro`. The rest Claude may also start when they fit.
 
 ## Set up
 
@@ -31,8 +31,8 @@ Every change starts from an issue, so it has a recorded reason. Claude waits for
 3. [`/build <N>`](skills/build.md): makes the issue's branch and builds the plan, committing as it goes. Never pushes. Several issues build in parallel, each told where the others share a file.
 4. [`/handover`](skills/handover.md): runs the checks and a review, then posts a `## Handover` comment: what changed, test results, the review's findings and manual test steps. `/build` runs it for you.
 5. **You review** the branch from the handover. For changes, ask for them: they become new commits and a new handover, made in this folder even on another branch.
-6. [`/ship <N>`](skills/ship.md): pushes the branch and opens its PR, or only pushes when its PR is already open. With several branches, it warns which pairs will conflict once the first merges. A parent's `Ships as:` line decides whether its children ship as one PR or one each.
-7. [`/merge <PR#>`](skills/merge.md): merges the PR, cleans up the branch, closes a finished parent, and lists what to check after a deploy. It also fixes any other open PR the merge left conflicting, on that PR's branch, ready for you to review and `/ship`.
+6. [`/ship-issue <N>`](skills/ship-issue.md): pushes the branch and opens its PR, or only pushes when its PR is already open. With several branches, it warns which pairs will conflict once the first merges. A parent's `Ships as:` line decides whether its children ship as one PR or one each.
+7. [`/merge <PR#>`](skills/merge.md): merges the PR, cleans up the branch, closes a finished parent, and lists what to check after a deploy. It also fixes any other open PR the merge left conflicting, on that PR's branch, ready for you to review and `/ship-issue`.
 
 ## Along the way
 
