@@ -2,6 +2,8 @@
 
 Issue: #54
 
+Replaced in part by: [2026-12-22-191559-deciding-minor-choices](2026-12-22-191559-deciding-minor-choices.md): `draft-issue`'s lookups stay on `haiku` because `plan-issue` reads the code again, now that no draft is read first
+
 Some skills start subagents that only look things up. The built-in Explore agent isn't pinned to a model: it inherits the main conversation's model (subagents docs, code.claude.com/docs/en/sub-agents), usually Opus. So each lookup subagent below saved something by pinning, and none was dropped.
 
 | Skill and step | Subagent | Model | Why |
