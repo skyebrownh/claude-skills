@@ -99,6 +99,5 @@ The process as it stood before versions existed (before #14). There's nothing to
    - ``never pushes before `/ship`.``
    - ``Running `/ship` is my approval to push and open the PR``
    - the pointer to `workflow.md`: ``(`/handover`, `/ship`, `/merge`)`` or ``(`/ship`, `/merge`)``
-
 5. **Every file above that exists:** after those swaps, list, with file and line number, each line that still mentions `/ship` as a command (`/ship-set` and `/ship-local` are different ones), and tell Skye to edit them by hand. Don't rewrite them: each one is worded for its project.
 6. **`.claude/workflow.md`**: set **Process version** to `4`.

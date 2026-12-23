@@ -27,7 +27,7 @@ Skip this step for a new file, which gets the current version in step 5.
 
 - **The project is on the current version:** say "nothing to do" for migrations, and go on to step 3.
 - **It's behind:** it needs every migration in [migrations.md](migrations.md) above its version, in order. Follow that file's "How to apply a migration":
-  1. Check each change's expected text in the project. If any doesn't match, stop and show Skye what you expected and what's there, and ask what to do. Don't overwrite it.
+  1. Check each change's expected text in the project. If any doesn't match, and its migration doesn't say to treat that differently, stop and show Skye what you expected and what's there, and ask what to do. Don't overwrite it.
   2. Show every pending change together, as one set: each file, and the before and after of each change. Name the migrations it covers (e.g. "2: Parent PRs").
   3. Apply them only after Skye approves, then set **Process version** to the current version.
   4. Pass on anything a migration says to tell her (such as open issues that need editing).
