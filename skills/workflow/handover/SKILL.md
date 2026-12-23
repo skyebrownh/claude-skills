@@ -8,7 +8,7 @@ argument-hint: "(no arguments; hands over the current branch)"
 
 The work on this branch is built and committed. Your job is to check it, then hand it to Skye for review in a fixed format, posted on the issue, then publish it, so she reviews on the pull request. The comment records the commit it covers, so `/ship-issue` can tell, from any session, whether the review is still current.
 
-**This pushes without asking:** the issue's branch and its pull request only. It never pushes the default branch, force-pushes or merges.
+**This pushes without asking:** the issue's branch and its pull request only. For a child of a "one PR" parent it instead folds the branch into the parent's and deletes it, which may open the parent's PR. It never pushes the default branch, force-pushes or merges.
 
 Check everything first, and stop at the first problem, saying what's wrong and what to do. Put each step below on the task list.
 
@@ -133,4 +133,4 @@ Follow [publishing.md](../ship-issue/publishing.md). It pushes the branch and op
 
 This step is done when the branch is published, or you know why it wasn't.
 
-Hand back in one short paragraph: "Handover posted: <link>. Checks: <passed, N tests>. Needs you: <N items, or None>. PR: <link> (draft or ready)." In place of the PR, say what happened: folded into the parent's branch (with which children are left), kept on its branch for the open items, or not pushed and why. Add anything step 0 found missing as a last sentence. Then stop: Skye reviews, and asks for revisions, or runs `/merge <PR#>`.
+Hand back in one short paragraph: "Handover posted: <link>. Checks: <passed, N tests>. Needs you: <N items, or None>. PR: <link> (draft or ready)." In place of the PR, say what happened: folded into the parent's branch (with which children are left, or, after the last one, the parent's PR link and draft or ready), kept on its branch for the open items, or not pushed and why. Add anything step 0 found missing as a last sentence. Then stop: Skye reviews, and asks for revisions, or runs `/merge <PR#>`.
