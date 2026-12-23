@@ -10,7 +10,7 @@ You need the project's **Default branch**, **Checks before committing**, **Pull 
 
 Push or fold nothing, and say why, if:
 
-- **It's a parent's branch whose tip isn't a fold** (its subject is no child's title), and #P has no `## Handover` covering that tip. A fix or a merge made there hasn't been reviewed yet: run `handover` on the branch.
+- **It's a parent's branch with unreviewed commits:** a commit that isn't a fold (its subject is no child's title), made after the commit #P's latest `## Handover` covers, or, with no handover, after the default branch (`git log --format='%h %s' <that>..<P's branch>`). It's a fix or a merge nobody has reviewed, even with a fold on top: run `handover` on the branch.
 - **The issue is blocked by an open issue,** or **more than one branch matches `<N>-*`.** Step 2 of [SKILL.md](SKILL.md) has both checks, including which sibling blockers don't count. The link says this work depends on the other landing first, and with two branches there's no telling which one is meant.
 - **GitHub's copy of the branch has commits this one lacks.** It was pushed from somewhere else, so a push would be refused, and forcing it would throw that work away. Check the branch you're about to push (for a fold, the parent's branch has nothing on GitHub until its PR opens):
 
