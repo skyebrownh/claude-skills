@@ -1,6 +1,6 @@
 # `/handover`
 
-Hands the committed work on an issue's branch over for your review. It runs the project's checks and a `fresh-eyes` review, then posts a `## Handover` comment on the issue that names the exact commit it covers.
+Hands the committed work on an issue's branch over for your review. It runs the project's checks and a `fresh-eyes` review, posts a `## Handover` comment on the issue that names the exact commit it covers, then pushes the branch and opens or updates its pull request, so you review there.
 
 For the exact steps, see its [SKILL.md](../../skills/workflow/handover/SKILL.md).
 
@@ -10,7 +10,7 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/handover/SKILL.md)
 - **After a round of revisions,** once the new commits are on the branch.
 - **Whenever you ask for a handover** of the branch that's checked out.
 
-Claude may start it itself, because posting a comment is a record, not an approval.
+Claude may start it itself, because the comment and the pull request are both reviewed after they're posted. It pushes without asking: only the issue's branch, never the default branch, and it never force-pushes or merges.
 
 ## What you'll see
 
@@ -18,6 +18,9 @@ Claude may start it itself, because posting a comment is a record, not an approv
 2. It runs every check from `.claude/workflow.md`. If one fails, it stops and posts nothing, because a handover says the work is ready.
 3. It runs `fresh-eyes`, and fixes in-plan findings, one commit each.
 4. It posts the handover on the issue without asking, and doesn't show the text in chat. Chat gets a short hand-back: the comment's link, the checks result, how many items are under **Needs you**, and anything missing from `.claude/workflow.md`. You review the comment after it's posted.
+5. It publishes the branch: pushes it and opens the PR, or updates the open one, rewriting its description from this handover. The PR is a **draft** (GitHub won't merge it) while anything is under Needs you, and ready otherwise. A child of a "one PR" parent is folded into the parent's branch instead, once nothing needs you, and the last fold opens the parent's PR.
+
+Failing checks push nothing. Neither does an open blocker, two branches for one issue, or a branch on GitHub with commits yours lacks: the handover is still posted, and says why it wasn't pushed. `/ship-issue <N>` retries. If you accept a draft's open items without new commits, click **Ready for review** on GitHub or ask Claude to.
 
 The handover has a fixed shape: **Branch**, **Covers** (the commit), **Compared with** (the base), what changed (a line per file), test results, the review's findings, and manual test steps.
 
@@ -35,7 +38,8 @@ A finding that needs new behaviour, outside the plan, isn't fixed. It goes under
 
 - **A later commit makes the handover stale.** `/ship-issue` checks that the latest handover's **Covers** commit is the branch tip. If anything was committed since, run `/handover` again.
 - **Run it again rather than editing a comment.** The latest `## Handover` on the issue is the one that counts.
-- **Files are plain paths, not links.** The branch is local until `/ship-issue`, so a GitHub link would be broken.
+- **Files are plain paths, not links.** The comment is posted before anything is pushed, so a GitHub link could be broken.
+- **Hand edits to a PR description are lost** at the next handover, which rewrites it.
 - **No Manual test setup in `workflow.md`:** it carries on, and says that `/setup-project` adds the section.
 
 ## Why it works this way

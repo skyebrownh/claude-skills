@@ -1,0 +1,104 @@
+# Publishing a handed-over branch
+
+Pushing a branch and opening its pull request, or folding a child into its parent's branch. Two skills follow this file, so the steps can't drift apart: `handover`, once its comment is posted, and `/ship-issue`, for retrying a push that failed or shipping a branch by hand. Put each step below on the task list.
+
+**What this may do:** push an issue's branch, open or update its pull request, and fold a child into its parent's branch. **Never** push the default branch, force-push or merge: merging can deploy, and it needs `/merge` or Skye's OK in chat.
+
+You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest `## Handover` comment, which must cover the branch tip. A parent's branch is the exception: right after a fold it needs none of its own, because the children's handovers cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
+
+## 1. Check before pushing
+
+Push or fold nothing, and say why, if:
+
+- **It's a parent's branch with unreviewed commits:** a commit that isn't a fold (its subject is no child's title), made after the commit #P's latest `## Handover` covers, or, with no handover, after the default branch (`git log --format='%h %s' <that>..<P's branch>`). It's a fix or a merge nobody has reviewed, even with a fold on top: run `handover` on the branch.
+- **The issue is blocked by an open issue,** or **more than one branch matches `<N>-*`.** Step 2 of [SKILL.md](SKILL.md) has both checks, including which sibling blockers don't count. The link says this work depends on the other landing first, and with two branches there's no telling which one is meant.
+- **GitHub's copy of the branch has commits this one lacks.** It was pushed from somewhere else, so a push would be refused, and forcing it would throw that work away. Check the branch you're about to push (for a fold, the parent's branch has nothing on GitHub until its PR opens):
+
+  ```sh
+  git fetch origin
+  git ls-remote --heads origin <branch>                 # prints nothing: never pushed, so nothing to compare
+  git merge-base --is-ancestor origin/<branch> <branch> # fails: GitHub is ahead
+  ```
+
+For a blocker, ship it first. For two branches, ask Skye which is meant. For GitHub being ahead, bring those commits in (`git switch <branch> && git pull --ff-only`, then switch back). Then `/ship-issue <N>`.
+
+This step is done when every check passes.
+
+## 2. Draft or ready
+
+A handover's **Needs you** holds what Skye still has to decide. A **draft** pull request is one GitHub won't merge until it's marked ready, so:
+
+- **Needs you lists any item:** the PR is a draft.
+- **Needs you says "None":** the PR is ready.
+
+A parent's PR is a draft if any handover that **counts** lists an item:
+
+- **#P has no handover of its own:** each folded child's latest one counts.
+- **It has one:** its latest counts, because it reviewed the whole branch. It carries over whatever was still open (see `handover`), so it replaces the handover of every child folded before it, and an item fixed on #P's branch stops holding the PR in draft. A child folded after the commit it covers still counts too: run step 4 of [finding-the-parent.md](finding-the-parent.md) with that commit in place of the default branch. Expand the commit first, as step 2 of [SKILL.md](SKILL.md) does: if it doesn't resolve, stop and offer `handover` again, because an empty result would wrongly read as no later children.
+
+This step is done when you know which the PR should be.
+
+## 3. Push or fold
+
+| The branch is | What to do |
+| --- | --- |
+| a single issue, or a child of a "one PR per child" parent | Push it (below), then step 4. |
+| a child of a "one PR" parent, with Needs you "None" | [parent-pr.md](parent-pr.md), "Fold a child". |
+| a child of a "one PR" parent, with open items, from `handover` | Nothing. The branch stays until they're resolved, or Skye runs `/ship-issue <C>` to fold it as it is. |
+| a child of a "one PR" parent, from `/ship-issue` | Fold it: she typed the command, so open items are her call. |
+| the parent's own branch | [parent-pr.md](parent-pr.md), "Open or update the parent PR". |
+
+```sh
+git push -u origin <branch>
+```
+
+`-u` sets the branch's upstream, so it tracks its own branch on GitHub. A push to a branch with an open PR adds the new commits to it.
+
+**The push fails:** report what git said, and stop. Never force it. `/ship-issue <N>` retries once the cause is fixed.
+
+**Steps 4 and 5 are for a push only.** After a fold, or with the branch left alone, stop here. (A fold that was the last one goes on to them for the parent, as parent-pr.md says.)
+
+This step is done when the branch is pushed, folded, or left alone with its reason.
+
+## 4. Create or update the pull request
+
+Look for one already open: `gh pr list --head <branch> --state open --json number,url,isDraft`.
+
+Write the description to a file in the scratchpad directory. Passing it with `--body-file` keeps quotes and backticks intact. Follow the template named under **Pull requests**. If the template is "none", use these same parts as headings:
+
+- `Closes #N` on the first line, so merging closes the issue. For a child, `Part of #P` on the next line, so the PR links back to the parent.
+- **Needs you,** only when the handover lists items: each one with its recommendation, so Skye sees on the PR why it's a draft.
+- **What changed:** taken from the handover comment, with each file and a short note.
+- **Differences from the approved plan,** if the issue has a plan comment and the build differs from it, said plainly.
+- **Acceptance criteria:** the issue's checklist copied **word for word**, ticked where done, with the test count on the tests line (e.g. "(238 tests, 3 new)"). Leave anything not done unticked, with a short italic reason.
+- **How to test:** the handover's manual test steps.
+- **Checklist,** if the template has one: tick what applies, and for anything else leave it unticked with a reason.
+- Keep any closing lines the template has, then the PR attribution line from this conversation's instructions.
+
+**None open:** create it, with `--draft` when step 2 says so:
+
+```sh
+gh pr create --title "<issue title>" --body-file <file> --base <default branch> --head <branch> [--draft]
+```
+
+If **Pull requests** says to copy the milestone and labels, add `--milestone "<issue's milestone>"` and a `--label <label>` for each of the issue's labels.
+
+**One is open:** rewrite its description from the latest handover, so it matches what's on the branch now. Edits made to the description by hand are replaced.
+
+```sh
+gh pr edit <PR> --body-file <file>
+gh pr ready <PR>          # should be ready, and is a draft
+gh pr ready <PR> --undo   # should be a draft, and is ready
+```
+
+This step is done when the PR is open, its description matches the latest handover, and it's a draft or ready as step 2 says.
+
+## 5. Check the pull request
+
+```sh
+gh pr view <PR> --json number,url,isDraft,mergeable,mergeStateStatus
+```
+
+`mergeable` can read `UNKNOWN` for a few seconds after a PR is created or pushed to. Check again shortly rather than reporting it as a problem.
+
+This step is done when you have the PR's link, whether it's a draft, and whether GitHub says it can merge.

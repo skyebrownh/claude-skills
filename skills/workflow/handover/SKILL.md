@@ -1,12 +1,14 @@
 ---
 name: handover
-description: Hand the committed work on an issue's branch over for Skye's review. Runs the project's checks and a fresh-eyes review, then posts a `## Handover` comment on the issue that records the exact commit it covers. Use when a build is finished, after a round of revisions has been committed, or when Skye asks for a handover.
+description: Hand the committed work on an issue's branch over for Skye's review. Runs the project's checks and a fresh-eyes review, posts a `## Handover` comment on the issue that records the exact commit it covers, then pushes the branch and opens or updates its pull request. Use when a build is finished, after a round of revisions has been committed, or when Skye asks for a handover.
 argument-hint: "(no arguments; hands over the current branch)"
 ---
 
 # Hand over an issue's branch
 
-The work on this branch is built and committed. Your job is to check it, then hand it to Skye for review in a fixed format, posted on the issue. The comment records the commit it covers, so `/ship-issue` can tell, from any session, whether the review is still current.
+The work on this branch is built and committed. Your job is to check it, then hand it to Skye for review in a fixed format, posted on the issue, then publish it, so she reviews on the pull request. The comment records the commit it covers, so `/ship-issue` can tell, from any session, whether the review is still current.
+
+**This pushes without asking:** the issue's branch and its pull request only. For a child of a "one PR" parent it instead folds the branch into the parent's and deletes it, which may open the parent's PR. It never pushes the default branch, force-pushes or merges.
 
 Check everything first, and stop at the first problem, saying what's wrong and what to do. Put each step below on the task list.
 
@@ -14,9 +16,9 @@ Check everything first, and stop at the first problem, saying what's wrong and w
 
 ## 0. Read the project's facts
 
-Read `.claude/workflow.md` at the repo root. You need **Default branch**, **Checks before committing** and **Manual test setup**.
+Read `.claude/workflow.md` at the repo root. You need **Default branch**, **Checks before committing**, **Manual test setup**, **Pull requests** and **Merging**.
 
-- **It's missing, or Default branch or Checks still holds a `<placeholder>`:** stop and say to run `/setup-project` first. Don't guess the commands.
+- **It's missing, or a section other than Manual test setup is missing or still holds a `<placeholder>`:** stop and say to run `/setup-project` first. Don't guess the commands.
 - **The project is on an older version of the process:** its version is the number under **Process version** (1 if that section is missing), and the current version is the newest heading in [setup-project's migrations.md](../setup-project/migrations.md). If the project's is lower, stop. Name each migration it's missing and say to run `/setup-project`.
 - **Manual test setup is missing:** carry on without it, and say in the hand-back that the section is missing and `/setup-project` adds it.
 
@@ -24,14 +26,14 @@ This step is done when you know the default branch, the checks, and the manual s
 
 ## 1. Check before doing anything
 
-First work out the **base**, the branch this work is compared with. It's the default branch, except for a child of a "one PR" parent built on its own branch: then it's the parent's branch, so the comparison leaves out siblings already committed there. Find the parent, its **Ships as** and its branch with [finding-the-parent.md](../ship-issue/finding-the-parent.md), stopping where it says to: the base would otherwise be a guess. If this branch *is* the parent's branch, the base is the default branch.
+First work out the **base**, the branch this work is compared with. It's the default branch, except for a child of a "one PR" parent built on its own branch: then it's the parent's branch, so the comparison leaves out siblings already committed there. Find the parent, its **Ships as** and its branch with [finding-the-parent.md](../ship-issue/finding-the-parent.md), stopping where it says to: the base would otherwise be a guess. If this branch *is* the parent's branch, the base is the default branch, and the handover is posted on the parent: that's how fixes made after its children were folded are reviewed.
 
 Then run `git branch --show-current` and `git status --porcelain`. Stop if:
 
 - **The branch is the default branch.** Work is handed over from an issue's branch. Ask Skye which branch to hand over.
 - **The branch name doesn't start with an issue number** (`<N>-<slug>`). Ask Skye which issue the work is for.
 - **The issue isn't open:** `gh issue view <N> --json title,state,body,comments`. Say so, and ask whether the branch is for a different issue.
-- **Anything is uncommitted or untracked** (`git status --porcelain` prints anything). A handover covers committed work only, because the commit it records is what Skye reviews and `/ship-issue` pushes. Commit the work, or ask Skye about a stray file, then run `/handover` again.
+- **Anything is uncommitted or untracked** (`git status --porcelain` prints anything). A handover covers committed work only, because the commit it records is what Skye reviews and gets pushed. Commit the work, or ask Skye about a stray file, then run `/handover` again.
 - **The branch has no commits of its own:** `git log --oneline <base>..HEAD` prints nothing. There's nothing to hand over.
 
 This step is done when every check passes, and you know the base and have the issue's body and comments.
@@ -53,11 +55,13 @@ Follow `fresh-eyes` in code mode, naming the base (and the worktree, if there is
 - **Needs you:** change nothing. They stay under **Needs you**, with fresh-eyes' recommendation.
 - **Dropped:** change nothing. They carry over under **Dropped**, so Skye can overrule your judgement.
 
+**On a parent's branch,** also read the latest handover of each folded child, and #P's previous one. Carry every item under their **Needs you** into this one, unless a commit has since fixed it or Skye has settled it. This handover replaces theirs when the PR is chosen as draft or ready, so an item left out here is lost without her deciding it.
+
 This step is done when every in-plan Fix finding is fixed, with its commit's short sha, every other finding is under Needs you with a recommendation or under Dropped, and the checks pass on the new tip.
 
 ## 4. Write the handover
 
-Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after any fixes. `/ship-issue` checks it against the branch, so a later commit makes this handover stale. Fill in this format:
+Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after any fixes. Publishing checks it against the branch, so a later commit makes this handover stale. Fill in this format:
 
 ````markdown
 ## Handover
@@ -107,15 +111,15 @@ Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after
 - **Needs you comes first,** because it's what Skye has to act on. Write "None" under an empty Needs you, Fixed or Dropped, so she can see it was checked.
 - **Headings, bold and lists only,** because the findings are copied from fresh-eyes' report, which uses only those. Each finding's answer sits on its own indented line.
 - **Emoji mark the answers,** so Skye finds them at a glance: ➡️ on each Recommend, ✅ on each Fix (done, unlike fresh-eyes' 🔧 Suggested fix). Dropped's Why gets none, because it needs nothing from her.
-- **Files are plain paths.** The branch stays local until `/ship-issue`, so a link to it on GitHub would be broken.
+- **Files are plain paths.** The handover is posted before anything is pushed, so a link to the file on GitHub could be broken.
 - **Manual test steps** cover what the plan says the work does, including its stop conditions and error paths, each with what Skye should see.
 - **No Manual test setup in `workflow.md`:** start the steps from what the project's README says about running it, and add a line under the steps saying the section is missing.
 
 This step is done when every section is filled in, with no `<placeholders>` left.
 
-## 5. Post it, then hand back
+## 5. Post it
 
-Write the handover to a file in the scratchpad and post that file on the issue, without asking first: it's a record of what was handed over, and Skye reviews it after it's posted. Don't show the handover's text in chat: the comment is the record `/ship-issue` reads, and a copy in chat is noise.
+Write the handover to a file in the scratchpad and post that file on the issue, without asking first: it's a record of what was handed over, and Skye reviews it after it's posted. Don't show the handover's text in chat: the comment is the record publishing reads, and a copy in chat is noise.
 
 ```sh
 gh issue comment <N> --body-file <file in the scratchpad>
@@ -125,4 +129,10 @@ The latest `## Handover` comment is the one that counts, so after each round of 
 
 This step is done when the comment is posted and you have its link.
 
-Hand back in one short paragraph: "Handover posted: <link>. Checks: <passed, N tests>. Needs you: <N items, or None>." Add anything step 0 found missing as a last sentence. Then stop: Skye reviews the branch, asks for revisions, or runs `/ship-issue`.
+## 6. Publish it, then hand back
+
+Follow [publishing.md](../ship-issue/publishing.md). It pushes the branch and opens or updates its PR, as a draft while anything is under Needs you, or folds a child into its "one PR" parent's branch. A push that fails, or a check before pushing that doesn't pass, doesn't undo the handover: report why.
+
+This step is done when the branch is published, or you know why it wasn't.
+
+Hand back in one short paragraph: "Handover posted: <link>. Checks: <passed, N tests>. Needs you: <N items, or None>. PR: <link> (draft or ready)." In place of the PR, say what happened: folded into the parent's branch (with which children are left, or, after the last one, the parent's PR link and draft or ready), kept on its branch for the open items, or not pushed and why. Add anything step 0 found missing as a last sentence. Then stop: Skye reviews, and asks for revisions, or runs `/merge <PR#>`.

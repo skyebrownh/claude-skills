@@ -1,13 +1,13 @@
 ---
 name: build
-description: Build one or more approved issues, each on its own branch, committing as the work goes, then hand each over for review. One issue is built in this folder; several are built in parallel, one subagent each in a temporary worktree. Never pushes. Use only when Skye types /build.
+description: Build one or more approved issues, each on its own branch, committing as the work goes, then hand each over for review. One issue is built in this folder; several are built in parallel, one subagent each in a temporary worktree. Each handover pushes its branch and opens the PR. Use only when Skye types /build.
 disable-model-invocation: true
 argument-hint: "<N> [<N> …]"
 ---
 
 # Build approved issues
 
-Skye typed `/build $ARGUMENTS`. **That is her approval to build** each issue to its approved plan, and to commit on its branch as the work goes. Nothing is pushed: the branches stay local until `/ship-issue`, so every commit can still be reviewed, and revised with a new commit, before anyone else sees it.
+Skye typed `/build $ARGUMENTS`. **That is her approval to build** each issue to its approved plan, and to commit on its branch as the work goes. The build itself pushes nothing. Each branch's handover then pushes it and opens its PR, once the checks pass, and Skye reviews it there. A commit is never rewritten: a revision is a new commit.
 
 Check everything first, and stop at the first problem, saying what's wrong and what to do. Put each step below on the task list.
 
@@ -72,7 +72,7 @@ Then build the approved plan, following `tdd`, and commit as you go:
 
 - **After each green slice** (once its refactor is done and the tests pass), commit it, with a short plain message saying what the slice does and the co-author line that this conversation's attribution instructions give. Stage files by name, so nothing stray gets in.
 - **In a project without automated tests,** commit each logical step once every command under **Checks before committing** passes.
-- **Never push,** and never rewrite a commit. A mistake is fixed with a new commit.
+- **Don't push during the build:** the handover does, once the checks pass. Never rewrite a commit. A mistake is fixed with a new commit.
 
 When the plan is done, follow `handover`, then go to step 5.
 
@@ -102,7 +102,7 @@ This step is done when every issue's work is committed on its branch, or you kno
 
 As each subagent reports back, follow `handover` for its branch, **running every command in its worktree** rather than in Skye's folder, so her folder never switches branch under her. Pass the subagent's notes on unforeseen tests and out-of-scope ideas into the handover.
 
-Once that handover is posted, remove the worktree. The branch and its commits stay in the repository:
+Once that handover is posted, remove the worktree. The commits stay in the repository, on the issue's branch, or on the parent's if the handover folded it:
 
 ```sh
 git worktree remove .claude/worktrees/<N>
@@ -110,15 +110,15 @@ git worktree remove .claude/worktrees/<N>
 
 A subagent that stopped, or whose checks fail, gets no handover. Keep its worktree, and report why.
 
-This step is done when every finished branch has a posted handover and its worktree is gone.
+This step is done when every finished branch has a posted handover, is published or has its reason, and its worktree is gone.
 
 ## 5. Report
 
-For each issue: its branch, the commit at its tip, and the link to its `## Handover` comment, or why it stopped and what to do. With several issues, also list each shared file from step 1: the section each plan named, where each subagent says it made its changes, and anything it couldn't keep apart. If no file was shared, say so. Then stop: Skye reviews each branch, asks for revisions, or runs `/ship-issue`.
+For each issue: its branch, the commit at its tip, the link to its `## Handover` comment, and its PR (draft or ready) or what else publishing did with it, or why it stopped and what to do. With several issues, also list each shared file from step 1: the section each plan named, where each subagent says it made its changes, and anything it couldn't keep apart. If no file was shared, say so. Then stop: Skye reviews each PR, asks for revisions, or runs `/merge`.
 
 ## Revisions
 
-Skye asks for changes after reading a handover. Each round is new commits, then a new handover, which replaces the old one:
+Skye asks for changes after reading a handover. Each round is new commits, then a new handover, which replaces the old one and updates the PR. A child already folded into its parent's branch is revised on the parent's branch:
 
 - **On the branch checked out in this folder:** make the change here, commit it, and follow `handover` again.
 - **On another branch:** make the change in this folder too. Worktrees are only for step 3's parallel builds. First check `git status --porcelain`: if it prints anything, stop and ask Skye what it is, because switching would carry it along. Then note the current branch, `git switch <branch>`, make the change, commit it, follow `handover`, and `git switch` back to the branch you noted.

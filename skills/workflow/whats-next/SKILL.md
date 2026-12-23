@@ -40,7 +40,7 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 >
 > - `gh api --paginate 'repos/{owner}/{repo}/issues?state=open&per_page=100' --jq '.[] | select(.pull_request | not) | {number, title, labels: [.labels[].name], blocked_by: .issue_dependencies_summary.blocked_by, children: .sub_issues_summary.total}'`
 > - `git branch -a --format='%(refname:short)'`: a branch named `<N>-<slug>` (or `origin/<N>-<slug>`) is issue N's.
-> - `gh pr list --state open --json number,headRefName`
+> - `gh pr list --state open --json number,headRefName,isDraft`
 > - `gh issue list --state open --limit 200 --search '"Plan (approved)" in:comments' --json number`: issues that probably have a plan.
 >
 > An issue with children above 0 is a parent. It holds no work of its own, so pass 2's stage table never applies to it. For each parent, list its children in their listed order (`gh api --paginate repos/{owner}/{repo}/issues/<N>/sub_issues --jq '.[] | "#\(.number) \(.state) \(.title)"'`), and follow steps 2 to 4 of the parent steps pasted below. Step 3 finding no branch only means the parent isn't started yet. Anywhere else they say to stop or ask Skye, list the parent instead, with the stage `needs your look`, the command `look at #<N> on GitHub`, and the reason.
@@ -49,7 +49,8 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 >
 > | Parent's stage | How it's recognised | Command |
 > |---|---|---|
-> | ready to merge | an open PR from a `<N>-*` branch | `/merge <PR#>` |
+> | draft, waiting on Skye | a draft PR from a `<N>-*` branch | review the PR's Needs you items |
+> | ready to merge | an open PR from a `<N>-*` branch that isn't a draft | `/merge <PR#>` |
 > | children to finish | an open child isn't folded yet | none: list that child instead, staged as usual |
 > | ready for its PR | every open child is folded | `/ship-issue <N>`, naming any child closed without a fold, which `/ship-issue` will ask about |
 >
@@ -71,8 +72,9 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 > | needs a plan | no `## Plan (approved)` comment | `/plan-issue N` |
 > | ready to build | a plan, no `N-*` branch | `/build N` |
 > | being built | an `N-*` branch, no handover covering its tip | finish the build, then `/handover` |
-> | in review | the latest handover covers the branch tip, and no PR | review it, then `/ship-issue` |
-> | ready to merge | an open PR from the `N-*` branch | `/merge <PR#>` |
+> | not pushed | the latest handover covers the branch tip, and no PR | review it, then `/ship-issue N` |
+> | draft, waiting on Skye | a draft PR from the `N-*` branch | review the PR's Needs you items |
+> | ready to merge | an open PR from the `N-*` branch that isn't a draft | `/merge <PR#>` |
 >
 > Report exactly in this form, with at most 5 issues in all, and nothing else:
 >

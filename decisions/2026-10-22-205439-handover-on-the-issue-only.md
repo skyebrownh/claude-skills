@@ -2,6 +2,8 @@
 
 Issue: #56
 
+Replaced in part by: [2026-12-23-163306-handover-opens-the-pr](2026-12-23-163306-handover-opens-the-pr.md): the branch no longer stays local, and paths stay plain because the comment is posted before the push.
+
 `/handover` posts the `## Handover` comment on the issue and no longer shows its text in chat. This reverses #32's criterion "Chat shows the same text that's posted on the issue" ([clearer reports](2026-10-16-194758-clearer-reports.md)). Chat gets one short paragraph instead: the comment's link, the checks result in one line, the number of items under **Needs you**, and anything missing from the project's workflow facts.
 
 - **The comment is the record.** `/ship` reads it, and Skye reviews it on the issue. A second copy in chat added length without adding anything she could act on.

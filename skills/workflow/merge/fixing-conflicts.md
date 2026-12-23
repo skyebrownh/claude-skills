@@ -2,11 +2,11 @@
 
 `/merge` sends you here for each open PR that conflicts with the default branch, usually because a sibling merged first and changed the same lines. `build`'s Revisions sends you here when Skye asks for that fix as a round. The steps are here once, so the two can't drift apart. Put each step below on the task list.
 
-The fix happens **in this folder, on the issue's branch**: merge the default branch in, resolve, check, commit, hand over, and switch back. It never pushes: Skye reviews the new handover and runs `/ship-issue <N>`, which pushes to the open PR.
+The fix happens **in this folder, on the issue's branch**: merge the default branch in, resolve, check, commit, hand over, and switch back. The handover pushes the fix to the open PR, where Skye reviews it.
 
 - **Merge, never rebase or force-push.** Committed history is never rewritten, and the PR's branch is already on GitHub.
 - **No worktree.** Worktrees are only for `/build`'s parallel step. One fix at a time here keeps every commit visible in Skye's folder.
-- **No OK before committing.** The merge commit is reviewed in the new handover, like any other commit, and nothing is pushed until `/ship-issue`.
+- **No OK before committing.** The merge commit is reviewed in the new handover and on the PR, like any other commit.
 
 ## 1. Check first
 
@@ -71,4 +71,4 @@ Then follow `handover` on this branch. It posts a new `## Handover` comment cove
 
 Switch back: `git switch <the branch you noted>`, so the folder ends where Skye left it.
 
-This step is done when the handover is posted and the folder is back on the branch you noted. Tell Skye the handover's link and to run `/ship-issue <N>` once she's reviewed it.
+This step is done when the handover is posted and the folder is back on the branch you noted. Tell Skye the handover's link, and whether the fix was pushed. If it wasn't, say why, and that `/ship-issue <N>` retries it.

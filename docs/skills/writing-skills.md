@@ -21,7 +21,7 @@ For the rules themselves, see its [SKILL.md](../../skills/authoring/writing-skil
 ## Gotchas
 
 - **One fact, one place.** If a fact can be found by looking (a script in `package.json`, a config file), the skill looks it up rather than copying it.
-- **Anything hard to undo is yours to start.** A skill that pushes, merges, publishes or deletes gets `disable-model-invocation: true`, and opens by saying that typing the command is your approval. Committing on a feature branch or posting a record doesn't count.
+- **Anything hard to undo is yours to start.** A skill that pushes, merges, publishes or deletes gets `disable-model-invocation: true`, and opens by saying that typing the command is your approval. Committing on a feature branch or posting a record doesn't count, and neither does a handover pushing an issue's branch and its PR, which you review after.
 - **The done-checklist reaches beyond the skill itself,** to files such as the README and the skill's page here. Check its SKILL.md for the current list.
 
 ## Why it works this way
