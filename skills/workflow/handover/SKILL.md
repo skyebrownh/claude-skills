@@ -125,7 +125,7 @@ Write the handover to a file in the scratchpad and post that file on the issue, 
 gh issue comment <N> --body-file <file in the scratchpad>
 ```
 
-The latest `## Handover` comment is the one that counts, so after each round of revisions, run `/handover` again rather than editing an old comment.
+The latest handover is the one that counts ([finding-the-plan.md](../plan-issue/finding-the-plan.md)), so after each round of revisions, run `/handover` again rather than editing an old comment.
 
 This step is done when the comment is posted and you have its link.
 

@@ -1,6 +1,6 @@
 # Finding an issue's plan, handover and Skye's comments
 
-`/plan-issue`, `/build`, `/handover`, `/ship-issue`, `/whats-next` and `fresh-eyes` read these comments, so they're defined once here, and the skills can't drift apart.
+`/plan-issue`, `/build`, `/handover`, `/ship-issue`, `/merge`, `/whats-next` and `fresh-eyes` read these comments, so they're defined once here, and the skills can't drift apart.
 
 **Her login** is `gh api user --jq .login`. Every comment lists its author's.
 

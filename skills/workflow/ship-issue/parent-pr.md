@@ -20,7 +20,7 @@ git merge --squash <C's branch>
 
 `--squash` stages every change on #C's branch as one set, without committing, so the parent's branch gets one commit per child however many commits the child's build made.
 
-**It reports a conflict:** a sibling folded since #C's branch was cut changed the same lines. Resolve each conflicted file, keeping both sides where both are wanted. Where they can't both stay, pick the one that fits both children's plans best, and note why. `git add` each file by name. The commit body below records each resolution, and Skye reviews it in the parent PR, so there's no stop for her OK.
+**It reports a conflict:** a sibling folded since #C's branch was cut changed the same lines. Resolve each conflicted file, keeping both sides where both are wanted. Where they can't both stay, pick the one that fits both children's plans ([finding-the-plan.md](../plan-issue/finding-the-plan.md)) best, and note why. `git add` each file by name. The commit body below records each resolution, and Skye reviews it in the parent PR, so there's no stop for her OK.
 
 Run every command under **Checks before committing** on the staged result, before committing. #C's own checks ran on its branch alone, and the parent's branch may hold siblings folded since #C's branch was cut, and a merge can combine cleanly yet still break. **A check fails:** fix it if the fix is part of resolving the conflict. **It can't be fixed that way:** undo the fold, so nothing is left uncommitted, then switch back, stop, and report what failed:
 
@@ -82,7 +82,7 @@ Changes to publishing.md step 4 for a parent PR:
 - **First lines:** `Closes #P`, then a `Closes #C` line for each child, so merging closes all of them.
 - **Needs you:** every open item from each handover that counts (publishing.md step 2), under that issue's heading.
 - **What changed:** one sentence on the parent's directive. Then a `### #C <child title>` heading for each child, with its files and a short note on each, from that child's latest handover ([finding-the-plan.md](../plan-issue/finding-the-plan.md)). If #P has a handover of its own, add what the commits that aren't folds changed under `### Later fixes`, leaving out the children's files already listed.
-- **Differences from the approved plan:** for each child that has a plan comment.
+- **Differences from the approved plan:** for each child that has a plan ([finding-the-plan.md](../plan-issue/finding-the-plan.md)).
 - **Acceptance criteria:** a `### #C <child title>` heading for each child, with its checklist copied word for word and ticked where done.
 - **How to test:** a `### #C <child title>` heading for each child, with the manual test steps from its latest handover comment, then #P's own, if it has a handover.
 - **Title:** the parent's title. If **Pull requests** says to copy the milestone and labels, use the parent's milestone, and every label from the parent and its children.

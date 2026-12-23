@@ -69,7 +69,7 @@ Write the description to a file in the scratchpad directory. Passing it with `--
 - `Closes #N` on the first line, so merging closes the issue. For a child, `Part of #P` on the next line, so the PR links back to the parent.
 - **Needs you,** only when the handover lists items: each one with its recommendation, so Skye sees on the PR why it's a draft.
 - **What changed:** taken from the handover comment, with each file and a short note.
-- **Differences from the approved plan,** if the issue has a plan comment and the build differs from it, said plainly.
+- **Differences from the approved plan,** if the issue has a plan ([finding-the-plan.md](../plan-issue/finding-the-plan.md)) and the build differs from it, said plainly.
 - **Acceptance criteria:** the issue's checklist copied **word for word**, ticked where done, with the test count on the tests line (e.g. "(238 tests, 3 new)"). Leave anything not done unticked, with a short italic reason.
 - **How to test:** the handover's manual test steps.
 - **Checklist,** if the template has one: tick what applies, and for anything else leave it unticked with a reason.

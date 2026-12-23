@@ -20,7 +20,7 @@ It works in any project with GitHub issues, even one without `.claude/workflow.m
 
 It shortlists about five, in this order:
 
-1. **Work already started:** an issue with a branch, an open PR, a handover or a plan.
+1. **Work already started:** an issue with a branch, an open PR, a handover or a plan. Only plans and handovers you posted count.
 2. **Bugs.**
 3. **The first open child of each parent,** in the parent's order.
 4. **Judgement** from titles and labels, such as an issue others depend on.
