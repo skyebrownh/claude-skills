@@ -1,6 +1,6 @@
 # `/build`
 
-Builds one or more approved issues, each on its own branch, committing as the work goes, then hands each over for your review. The build itself pushes nothing: each handover pushes its branch and opens the PR.
+Builds one or more planned issues, each on its own branch, committing as the work goes, then hands each over for your review. The build itself pushes nothing: each handover pushes its branch and opens the PR.
 
 For the exact steps, see its [SKILL.md](../../skills/workflow/build/SKILL.md).
 

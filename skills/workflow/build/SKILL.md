@@ -1,11 +1,11 @@
 ---
 name: build
-description: Build one or more approved issues, each on its own branch, committing as the work goes, then hand each over for review. One issue is built in this folder; several are built in parallel, one subagent each in a temporary worktree. Each handover pushes its branch and opens the PR. Use only when Skye types /build.
+description: Build one or more planned issues, each on its own branch, committing as the work goes, then hand each over for review. One issue is built in this folder; several are built in parallel, one subagent each in a temporary worktree. Each handover pushes its branch and opens the PR. Use only when Skye types /build.
 disable-model-invocation: true
 argument-hint: "<N> [<N> …]"
 ---
 
-# Build approved issues
+# Build planned issues
 
 Skye typed `/build $ARGUMENTS`. **That is her approval of each issue's latest plan, and to build to it**, and to commit on its branch as the work goes. The build itself pushes nothing. Each branch's handover then pushes it and opens its PR, once the checks pass, and Skye reviews it there. A commit is never rewritten: a revision is a new commit.
 
