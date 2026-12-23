@@ -53,7 +53,7 @@ This step is done when every idea has been searched, and each match is noted wit
 
 ## 4. Grill
 
-Follow `grilling` **high-impact only**, once, covering every idea, with any match from step 3 always asked. Send the first round with the restatements from step 1, and number each question by its idea (1.1 and 1.2 for idea 1, 2.1 for idea 2), so Skye can answer every idea in one reply.
+Follow `grilling` **high-impact only**, once, covering every idea, with two things always asked: a match from step 3, and an idea on SPEC.md's out-of-scope list. Send the first round with the restatements from step 1, and number each question by its idea (1.1 and 1.2 for idea 1, 2.1 for idea 2), so Skye can answer every idea in one reply.
 
 These are the decisions to settle, where SPEC.md and the code don't already answer them:
 
