@@ -62,4 +62,4 @@ These came out of `/ship-issue` and `/merge` and are worth keeping in every skil
 - Project facts are read from `workflow.md`, not written into the skill.
 - The README lists it, `docs/guide.md` has its line, `docs/skills/<name>.md` is current, and a file in `decisions/` credits any idea taken from someone else's skill.
 - If projects set up earlier need changing to match (a heading in `workflow.md`, a line in an issue template), a new migration in `setup-project/migrations.md` does it.
-- `./install.sh <name>` links it, and you've tried it once in a real or throwaway project.
+- `./install.sh <name>` links it.

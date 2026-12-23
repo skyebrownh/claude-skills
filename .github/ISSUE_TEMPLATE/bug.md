@@ -25,5 +25,5 @@ labels: bug
 
 ## Acceptance criteria
 
-- [ ] The steps above produce the expected behavior
-- [ ] A test reproduces the bug and now passes (for install.sh), or the skill was retried in a project
+- [ ] The cause is fixed in the skill's instructions or `install.sh`
+- [ ] A test reproduces the bug and now passes (`install.sh` only)
