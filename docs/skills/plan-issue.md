@@ -40,7 +40,7 @@ If an issue already has a plan, it asks before replanning, and names the comment
 
 ## Why it works this way
 
-- [Why the plan is posted without a chat approval](../../decisions/2026-12-23-173302-posting-plans-without-approval.md).
-- [Why Claude may start it, and why it runs without `workflow.md`](../../decisions/2026-10-16-014625-planning-issues.md).
+- [Why the plan is posted without a chat approval, and why Claude may still start it](../../decisions/2026-12-23-173302-posting-plans-without-approval.md).
+- [Why it runs without `workflow.md`](../../decisions/2026-10-16-014625-planning-issues.md).
 - [How parent and child issues work](../../decisions/2026-10-15-172511-parent-and-child-issues.md).
 - [Why its code reading runs on a cheaper model](../../decisions/2026-10-19-154955-cheaper-lookup-subagents.md).
