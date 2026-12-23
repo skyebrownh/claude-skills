@@ -32,7 +32,7 @@ This step is done when every check passes.
 
 ## 2. Ask one subagent
 
-Start one subagent with `subagent_type: Explore`, so the issues' bodies and comments stay out of this conversation. Subagents can't open this skill's files, so paste into its prompt this brief, filled in, followed by the whole of [finding-the-parent.md](../ship/finding-the-parent.md), which the brief calls "the parent steps". Pasting it, rather than restating it, keeps parents read exactly as `/ship` and `/build` read them.
+Start one subagent with `subagent_type: Explore`, so the issues' bodies and comments stay out of this conversation. Subagents can't open this skill's files, so paste into its prompt this brief, filled in, followed by the whole of [finding-the-parent.md](../ship-issue/finding-the-parent.md), which the brief calls "the parent steps". Pasting it, rather than restating it, keeps parents read exactly as `/ship-issue` and `/build` read them.
 
 > In the git repo at <absolute path of the repo root>, whose default branch is <default branch>, recommend which open issue to work on next. Run every command from that folder.
 >
@@ -51,7 +51,7 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 > |---|---|---|
 > | ready to merge | an open PR from a `<N>-*` branch | `/merge <PR#>` |
 > | children to finish | an open child isn't folded yet | none: list that child instead, staged as usual |
-> | ready for its PR | every open child is folded | `/ship <N>`, naming any child closed without a fold, which `/ship` will ask about |
+> | ready for its PR | every open child is folded | `/ship-issue <N>`, naming any child closed without a fold, which `/ship-issue` will ask about |
 >
 > Skip folded children, because their work is already on the parent's branch, and count a folded child as landed when it blocks a sibling. Any other parent (shipping as `one PR per child`, or with no branch or PR yet) isn't listed: its children are ranked like any other issue.
 >
@@ -71,7 +71,7 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 > | needs a plan | no `## Plan (approved)` comment | `/plan-issue N` |
 > | ready to build | a plan, no `N-*` branch | `/build N` |
 > | being built | an `N-*` branch, no handover covering its tip | finish the build, then `/handover` |
-> | in review | the latest handover covers the branch tip, and no PR | review it, then `/ship` |
+> | in review | the latest handover covers the branch tip, and no PR | review it, then `/ship-issue` |
 > | ready to merge | an open PR from the `N-*` branch | `/merge <PR#>` |
 >
 > Report exactly in this form, with at most 5 issues in all, and nothing else:

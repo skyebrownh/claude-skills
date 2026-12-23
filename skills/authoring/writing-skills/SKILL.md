@@ -24,13 +24,13 @@ A fact lives in **one** place. A copy of it elsewhere goes stale. When a skill n
 
 Decide this first. It sets the frontmatter.
 
-- **Only Skye** (`disable-model-invocation: true`): any skill that pushes, merges, publishes, deletes, or otherwise acts where it's hard to undo. **Typing the command is her approval**, so the skill opens by saying so ("Skye typed `/ship`. That is her approval to push and open the PR."). Committing on a feature branch and posting a record (such as a handover comment) don't count: a local commit can be revised with a new one before anything is pushed, and a record is reviewed after it's posted. The description is a one-line summary for her and ends with "Use only when Skye types /name." It costs no context, but she has to remember it exists, so list it in the README.
+- **Only Skye** (`disable-model-invocation: true`): any skill that pushes, merges, publishes, deletes, or otherwise acts where it's hard to undo. **Typing the command is her approval**, so the skill opens by saying so ("Skye typed `/ship-issue`. That is her approval to push and open the PR."). Committing on a feature branch and posting a record (such as a handover comment) don't count: a local commit can be revised with a new one before anything is pushed, and a record is reviewed after it's posted. The description is a one-line summary for her and ends with "Use only when Skye types /name." It costs no context, but she has to remember it exists, so list it in the README.
 - **Claude, too** (no flag): a guide or reference that Claude should reach for on its own, like this one. Its description is always loaded, so make every word count. Start with what it is, then list each **distinct** situation that should trigger it, one phrase each, with no synonyms for the same situation.
 - A skill Claude can start may be called by other skills. A skill only Skye starts can't be, so material that two Skye-only skills share goes in a plain file they both point to.
 
 ## Shape of a skill that acts
 
-These came out of `/ship` and `/merge` and are worth keeping in every skill that changes something:
+These came out of `/ship-issue` and `/merge` and are worth keeping in every skill that changes something:
 
 - **Check first, act second.** Do every check before the first change, and **stop at the first problem**, saying what's wrong and what to do. Never fix problems silently.
 - **Read the project's facts** from `.claude/workflow.md` in step 0. If a fact is missing, stop and point to `/setup-project`, rather than guessing a command.

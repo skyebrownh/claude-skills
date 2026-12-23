@@ -1,7 +1,7 @@
 # Workflow facts
 
 <!--
-Facts about this project that Skye's personal skills (/handover, /ship, /merge) read,
+Facts about this project that Skye's personal skills (/handover, /ship-issue, /merge) read,
 so the skills themselves stay the same in every project. Written by
 /setup-project; edit by hand any time. Keep each section's heading exactly as
 it is: the skills find facts by heading.
@@ -19,7 +19,7 @@ it is: the skills find facts by heading.
 
 ## Checks before committing
 
-<!-- Every command must pass before each commit during the build, and again when /ship runs. One per line. -->
+<!-- Every command must pass before each commit during the build, and again when /ship-issue runs. One per line. -->
 
 ```sh
 <test command, e.g. uv run --env-file .env python manage.py test>

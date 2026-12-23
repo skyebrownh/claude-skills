@@ -2,7 +2,7 @@
 
 Each project records which version of Skye's process it was set up for, under **Process version** in its `.claude/workflow.md`. When this repo changes something that projects set up earlier also need (a renamed heading in `workflow.md`, a line in an issue template), the change gets a new version here, with the steps that bring a project from the version before it.
 
-- **The current version** is the newest heading below. `/setup-project` writes it into new projects, and `/ship` and `/merge` compare a project's version with it.
+- **The current version** is the newest heading below. `/setup-project` writes it into new projects, and `/ship-issue` and `/merge` compare a project's version with it.
 - **A project with no Process version section** is on version 1.
 - **A project is behind** when its version is lower than the current one. It needs every migration above its version, applied in order.
 
