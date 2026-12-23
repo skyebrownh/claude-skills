@@ -80,7 +80,7 @@ This step is done when #P's PR is open and its link is reported.
 Changes to publishing.md step 4 for a parent PR:
 
 - **First lines:** `Closes #P`, then a `Closes #C` line for each child, so merging closes all of them.
-- **Needs you:** every open item from each included issue's latest handover, under that issue's heading.
+- **Needs you:** every open item from each handover that counts (publishing.md step 2), under that issue's heading.
 - **What changed:** one sentence on the parent's directive. Then a `### #C <child title>` heading for each child, with its files and a short note on each, from that child's latest `## Handover` comment. If #P has a handover of its own, add its changes under `### Later fixes`.
 - **Differences from the approved plan:** for each child that has a plan comment.
 - **Acceptance criteria:** a `### #C <child title>` heading for each child, with its checklist copied word for word and ticked where done.

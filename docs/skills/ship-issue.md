@@ -29,7 +29,7 @@ Bigger work is a **parent** issue with **children**. The parent holds no work of
 **`one PR`:** all the children end up in one PR, on the parent's branch.
 
 1. **Each child is folded.** It was built on its own branch, cut from the parent's branch. Folding squashes that branch into **one commit** on the parent's branch, titled with the child's title, however many commits the build made, then deletes the child's branch. Its handover does this once nothing needs you; `/ship-issue <child>` does it even with items open.
-2. **The last fold opens the PR.** It pushes the parent's branch and opens one PR that closes the parent and every child, with a section per child. It's a draft if any of their latest handovers lists something under Needs you.
+2. **The last fold opens the PR.** It pushes the parent's branch and opens one PR that closes the parent and every child, with a section per child. It's a draft while something is under Needs you: in the children's latest handovers, or, once the parent has a handover of its own, in that one and in any child folded after it.
 3. **Later fixes are commits on the parent's branch,** handed over from there. The handover is posted on the parent, and updates the PR.
 
 How it knows a child is folded: it looks for a commit on the parent's branch whose subject is the child's title. The child's own state can't tell it, because the child stays open until the parent's PR merges.

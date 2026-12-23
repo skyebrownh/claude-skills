@@ -9,3 +9,4 @@ Skye typed `/ship-issue` after nearly every handover, so a passing handover now 
 - **Draft while anything needs her.** The PR is a draft when the handover lists items under Needs you, so `/merge` stops on it. GitHub allows drafts on private repos on every plan since May 2025, going by secondary sources.
 - **An updated PR's description is rewritten** from the latest handover, so it matches the branch. Hand edits are lost.
 - **A "one PR" child folds only when nothing needs her,** because folding deletes its branch. Later fixes are ordinary commits on the parent's branch, handed over there, instead of a new child issue.
+- **A parent's own handover replaces its children's** when deciding draft or ready. It reviews the whole branch, so an item fixed there would otherwise hold the PR in draft for good, through a child handover that's never replaced. The approved plan had any included issue's items make it a draft.

@@ -31,7 +31,10 @@ A handover's **Needs you** holds what Skye still has to decide. A **draft** pull
 - **Needs you lists any item:** the PR is a draft.
 - **Needs you says "None":** the PR is ready.
 
-A parent's PR is a draft if the latest handover of **any issue in it** (each child's, and the parent's own if it has one) lists an item.
+A parent's PR is a draft if any handover that **counts** lists an item:
+
+- **#P has no handover of its own:** each child's latest one counts.
+- **It has one:** its latest counts, because it reviewed the whole branch. So it replaces the handover of every child folded before it, and an item fixed on #P's branch stops holding the PR in draft. A child folded after the commit it covers still counts too: `git log --format=%s <that commit>..<P's branch> | grep -Fx '<child title>'` prints its title.
 
 This step is done when you know which the PR should be.
 
