@@ -94,6 +94,6 @@ This step is done when Skye has kept or turned down every finding.
 
 ## 5. Hand over
 
-For each repo with a kept finding, write one `/draft-issue` line holding those findings, one idea each, with each one's rung and fix, and say which folder to type it in. `/draft-issue` is a skill only Skye starts, so this skill can't run it; typing the line is her approval to draft, and it checks for duplicates first.
+For each repo with a kept finding, write one `/draft-issue` line holding those findings, one idea each, with each one's rung and fix, and say which folder to type it in. `/draft-issue` is a skill only Skye starts, so this skill can't run it; typing the line is her approval to create those issues, and it checks for duplicates first.
 
 This step is done when Skye has a line for every repo with a kept finding, or knows none were kept. Then stop.
