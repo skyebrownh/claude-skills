@@ -32,7 +32,7 @@ This step is done when every check passes.
 
 ## 2. Ask one subagent
 
-Start one subagent with `subagent_type: Explore`, so the issues' bodies and comments stay out of this conversation. Subagents can't open this skill's files, so paste into its prompt this brief, filled in, followed by the whole of [finding-the-parent.md](../ship-issue/finding-the-parent.md), which the brief calls "the parent steps". Pasting it, rather than restating it, keeps parents read exactly as `/ship-issue` and `/build` read them.
+Start one subagent with `subagent_type: Explore`, so the issues' bodies and comments stay out of this conversation. Subagents can't open this skill's files, so paste into its prompt this brief, filled in, followed by the whole of [finding-the-parent.md](../ship-issue/finding-the-parent.md), which the brief calls "the parent steps", and of [finding-the-plan.md](../plan-issue/finding-the-plan.md), "the comment rules". Pasting them, rather than restating them, keeps parents, plans and handovers read exactly as `/ship-issue` and `/build` read them.
 
 > In the git repo at <absolute path of the repo root>, whose default branch is <default branch>, recommend which open issue to work on next. Run every command from that folder.
 >
@@ -41,7 +41,7 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 > - `gh api --paginate 'repos/{owner}/{repo}/issues?state=open&per_page=100' --jq '.[] | select(.pull_request | not) | {number, title, labels: [.labels[].name], blocked_by: .issue_dependencies_summary.blocked_by, children: .sub_issues_summary.total}'`
 > - `git branch -a --format='%(refname:short)'`: a branch named `<N>-<slug>` (or `origin/<N>-<slug>`) is issue N's.
 > - `gh pr list --state open --json number,headRefName,isDraft`
-> - `gh issue list --state open --limit 200 --search '"Plan (approved)" in:comments' --json number`: issues that probably have a plan.
+> - `gh api --paginate 'repos/{owner}/{repo}/issues/comments?per_page=100' --jq '.[] | select(.user.login == "<her login>" and (.body | split("\n")[0] | rtrimstr("\r") | . == "## Plan" or . == "## Plan (approved)")) | .issue_url | split("/") | last'`, with her login from the comment rules filled in: the numbers of issues with a plan, closed ones included, so keep only the open ones. It reads each comment's first line because GitHub's search ignores `#` and parentheses.
 >
 > An issue with children above 0 is a parent. It holds no work of its own, so pass 2's stage table never applies to it. For each parent, list its children in their listed order (`gh api --paginate repos/{owner}/{repo}/issues/<N>/sub_issues --jq '.[] | "#\(.number) \(.state) \(.title)"'`), and follow steps 2 to 4 of the parent steps pasted below. Step 3 finding no branch only means the parent isn't started yet. Anywhere else they say to stop or ask Skye, list the parent instead, with the stage `needs your look`, the command `look at #<N> on GitHub`, and the reason.
 >
@@ -65,11 +65,11 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 >
 > An issue with blocked_by above 0 goes after its open blockers, apart from folded siblings (`gh api repos/{owner}/{repo}/issues/<N>/dependencies/blocked_by --jq '.[] | select(.state == "open") | "#\(.number) \(.title)"'`). If a blocker isn't on the shortlist, it takes the blocked issue's place. Children of the same parent always keep the parent's order between them, even when a later one is already started, because the parent's order is the plan for that work.
 >
-> **Pass 2, shortlist only.** Read each one's comments (`gh issue view <N> --json comments`), and give it a stage. The latest `## Plan (approved)` or `## Handover` comment is the one that counts. A handover's **Covers** line names a commit (older handovers give a short and a full id; use the full one): expand it with `git rev-parse --verify --quiet '<id>^{commit}'` and compare with `git rev-parse <branch>`.
+> **Pass 2, shortlist only.** Read each one's comments (`gh issue view <N> --json comments`), and give it a stage. Find the plan and the handover as the comment rules below say. A handover's **Covers** line names a commit (older handovers give a short and a full id; use the full one): expand it with `git rev-parse --verify --quiet '<id>^{commit}'` and compare with `git rev-parse <branch>`.
 >
 > | Stage | How it's recognised | Command |
 > |---|---|---|
-> | needs a plan | no `## Plan (approved)` comment | `/plan-issue N` |
+> | needs a plan | no plan comment | `/plan-issue N` |
 > | ready to build | a plan, no `N-*` branch | `/build N` |
 > | being built | an `N-*` branch, no handover covering its tip | finish the build, then `/handover` |
 > | not pushed | the latest handover covers the branch tip, and no PR | review it, then `/ship-issue N` |

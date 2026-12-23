@@ -4,7 +4,7 @@ Pushing a branch and opening its pull request, or folding a child into its paren
 
 **What this may do:** push an issue's branch, open or update its pull request, and fold a child into its parent's branch. **Never** push the default branch, force-push or merge: merging can deploy, and it needs `/merge` or Skye's OK in chat.
 
-You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest `## Handover` comment, which must cover the branch tip. A parent's branch is the exception: right after a fold it needs none of its own, because the children's handovers cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
+You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest handover ([finding-the-plan.md](../plan-issue/finding-the-plan.md) says which comments count, for #P and children too), which must cover the branch tip. A parent's branch is the exception: right after a fold it needs none of its own, because the children's handovers cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
 
 ## 1. Check before pushing
 
@@ -69,7 +69,7 @@ Write the description to a file in the scratchpad directory. Passing it with `--
 - `Closes #N` on the first line, so merging closes the issue. For a child, `Part of #P` on the next line, so the PR links back to the parent.
 - **Needs you,** only when the handover lists items: each one with its recommendation, so Skye sees on the PR why it's a draft.
 - **What changed:** taken from the handover comment, with each file and a short note.
-- **Differences from the approved plan,** if the issue has a plan comment and the build differs from it, said plainly.
+- **Differences from the approved plan,** if the issue has a plan ([finding-the-plan.md](../plan-issue/finding-the-plan.md)) and the build differs from it, said plainly.
 - **Acceptance criteria:** the issue's checklist copied **word for word**, ticked where done, with the test count on the tests line (e.g. "(238 tests, 3 new)"). Leave anything not done unticked, with a short italic reason.
 - **How to test:** the handover's manual test steps.
 - **Checklist,** if the template has one: tick what applies, and for anything else leave it unticked with a reason.

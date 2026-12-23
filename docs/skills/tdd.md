@@ -6,7 +6,7 @@ For the exact steps, see its [SKILL.md](../../skills/guides/tdd/SKILL.md). Short
 
 ## When to use it
 
-- `/build` follows it to build an issue's approved plan.
+- `/build` follows it to build an issue's latest plan.
 - Claude also reaches for it to fix a bug, and when writing or reviewing tests.
 
 ## What you'll see
@@ -18,7 +18,7 @@ For the exact steps, see its [SKILL.md](../../skills/guides/tdd/SKILL.md). Short
 
 ## Decisions it asks you about
 
-None while it runs. You decided what the work should do when you approved the plan, so the behaviours to test come from there. A new behaviour the plan doesn't cover isn't built: it's suggested as a new issue.
+None while it runs. You decided what the work should do when you typed `/build`, which approves the plan, so the behaviours to test come from there. A new behaviour the plan doesn't cover isn't built: it's suggested as a new issue.
 
 ## Gotchas
 
@@ -33,6 +33,6 @@ None while it runs. You decided what the work should do when you approved the pl
 
 The reasons are in [the grilling and tdd decision](../../decisions/2026-10-15-185652-grilling-and-tdd.md), including what was borrowed and what changed:
 
-- **The tests come from the approved plan,** rather than a second approval, because you already approved what the work should do.
+- **The tests come from the approved plan,** rather than a second approval, because typing `/build` already approved what the work should do.
 - **Refactoring happens inside the loop, while green,** because tidying is cheapest while the code is fresh, and the passing tests prove nothing changed.
 - **Mocks are limited** to external services, time and randomness, with a real test database preferred to a mocked one.

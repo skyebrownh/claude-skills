@@ -34,7 +34,7 @@ git merge --no-commit origin/<default branch>
 Resolve each conflicted file (`git diff --name-only --diff-filter=U` lists them):
 
 - **Both sides are wanted** (two additions next to each other, or changes to different parts of a line's meaning): keep both.
-- **They can't both stay:** pick the one that fits both issues' plans best, and note why. Don't stop to ask: the commit body records the choice, and Skye reviews it in the handover.
+- **They can't both stay:** pick the one that fits both issues' plans ([finding-the-plan.md](../plan-issue/finding-the-plan.md)) best, and note why. Don't stop to ask: the commit body records the choice, and Skye reviews it in the handover.
 
 `git add` each file once it's resolved, by name.
 

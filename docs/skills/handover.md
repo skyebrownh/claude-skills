@@ -37,7 +37,7 @@ A finding that needs new behaviour, outside the plan, isn't fixed. It goes under
 ## Gotchas
 
 - **A later commit makes the handover stale.** `/ship-issue` checks that the latest handover's **Covers** commit is the branch tip. If anything was committed since, run `/handover` again.
-- **Run it again rather than editing a comment.** The latest `## Handover` on the issue is the one that counts.
+- **Run it again rather than editing a comment.** The latest `## Handover` you posted on the issue is the one that counts, and anyone else's is ignored.
 - **Files are plain paths, not links.** The comment is posted before anything is pushed, so a GitHub link could be broken.
 - **Hand edits to a PR description are lost** at the next handover, which rewrites it.
 - **No Manual test setup in `workflow.md`:** it carries on, and says that `/setup-project` adds the section.
