@@ -14,7 +14,7 @@ Rarely: a passing `/handover` already pushes the branch and opens its PR. Type `
 ## What you'll see
 
 1. It checks every issue before shipping any: nothing uncommitted, each issue open and not blocked, and a local `<N>-*` branch for each issue that isn't a parent.
-2. It reads each issue's latest `## Handover` comment and checks that its **Covers** commit is the branch tip.
+2. It reads each issue's latest `## Handover` comment posted by you (others are ignored, because anyone can comment on a public repo) and checks that its **Covers** commit is the branch tip.
 3. With several branches, it dry-runs a merge of each pair and notes which ones will conflict. That changes nothing, and doesn't stop the ship.
 4. It re-runs the project's checks on each branch, then switches back to the branch you were on.
 5. It pushes each branch and opens its PR, or updates the open one, filled in from the project's PR template, the latest handover and the issue's acceptance criteria. The PR is a draft while the handover lists anything under Needs you.

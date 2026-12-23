@@ -7,7 +7,7 @@ Issue: #64
 - **Claude may still start `/plan-issue`,** though it now posts a plan, and can edit an issue, unprompted. Both are records Skye reads afterwards, nothing is built until she types `/build`, and `/draft-issue` needs to hand over to it.
 - **Questions come before the post,** rather than sitting open inside a posted plan. It's one more stop, but `/build` can then treat any posted plan as finished.
 - **Comments after the plan stop `/build`,** which shows them and asks whether to replan or build as is, because the plan may not include them.
-- **Only Skye's comments count.** Claude posts plans and handovers under her account, so those are told apart by their heading.
+- **Only Skye's comments count,** as corrections, plans or handovers, because anyone can comment on a public repo. Claude posts plans and handovers under her account, so those are told apart from her corrections by their heading.
 - **Criterion edits she asked for, and rewordings, are made without asking.** Adding, dropping or altering one on Claude's own judgement is asked, because it changes what gets built.
 - **Older `## Plan (approved)` comments still count,** so no issue needs replanning and no project needs a migration.
 - **Plans are found by each comment's first line.** GitHub search ignores `#` and parentheses, so it can't tell `## Plan` from any comment that mentions a plan.

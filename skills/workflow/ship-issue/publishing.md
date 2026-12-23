@@ -4,7 +4,7 @@ Pushing a branch and opening its pull request, or folding a child into its paren
 
 **What this may do:** push an issue's branch, open or update its pull request, and fold a child into its parent's branch. **Never** push the default branch, force-push or merge: merging can deploy, and it needs `/merge` or Skye's OK in chat.
 
-You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest `## Handover` comment, which must cover the branch tip. A parent's branch is the exception: right after a fold it needs none of its own, because the children's handovers cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
+You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest handover ([finding-the-plan.md](../plan-issue/finding-the-plan.md) says which comments count, for #P and children too), which must cover the branch tip. A parent's branch is the exception: right after a fold it needs none of its own, because the children's handovers cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
 
 ## 1. Check before pushing
 

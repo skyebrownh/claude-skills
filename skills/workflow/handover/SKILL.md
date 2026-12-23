@@ -55,7 +55,7 @@ Follow `fresh-eyes` in code mode, naming the base (and the worktree, if there is
 - **Needs you:** change nothing. They stay under **Needs you**, with fresh-eyes' recommendation.
 - **Dropped:** change nothing. They carry over under **Dropped**, so Skye can overrule your judgement.
 
-**On a parent's branch,** also read the latest handover of each folded child, and #P's previous one. Carry every item under their **Needs you** into this one, unless a commit has since fixed it or Skye has settled it. This handover replaces theirs when the PR is chosen as draft or ready, so an item left out here is lost without her deciding it.
+**On a parent's branch,** also read the latest handover of each folded child, and #P's previous one, counting only the comments [finding-the-plan.md](../plan-issue/finding-the-plan.md) says to. Carry every item under their **Needs you** into this one, unless a commit has since fixed it or Skye has settled it. This handover replaces theirs when the PR is chosen as draft or ready, so an item left out here is lost without her deciding it.
 
 This step is done when every in-plan Fix finding is fixed, with its commit's short sha, every other finding is under Needs you with a recommendation or under Dropped, and the checks pass on the new tip.
 
