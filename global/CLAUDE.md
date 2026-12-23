@@ -15,7 +15,8 @@ My defaults. A project's own CLAUDE.md overrides anything here.
 
 ## How I like to work
 
-- Plan first, and wait for my approval before writing code. In projects that use `/plan-issue`, that's the plan.
+- Plan first, and wait for my approval before writing code. In projects that use `/plan-issue`, that's the
+  plan it posts on the issue, and typing `/build <N>` approves it.
 - Build in small steps, and suggest anything beyond the current task as a separate
   follow-up.
 - Add or update tests for any behavior you change, and run the existing tests

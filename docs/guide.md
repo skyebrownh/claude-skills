@@ -26,8 +26,8 @@ Once per machine, run `./install.sh` (see the [README](../README.md#install)). T
 Every change starts from an issue, so it has a recorded reason. Claude waits for you between steps, except that `/build` runs `/handover` itself, which pushes the branch and opens its PR.
 
 1. [`/draft-issue <idea>`](skills/draft-issue.md): turns ideas into issues from the project's templates, splitting bigger work into a parent with children. Asks only the high-impact questions, then creates them.
-2. [`/plan-issue <N>`](skills/plan-issue.md): shows a plan in chat, settles what's open with you, and posts it on the issue as `## Plan (approved)`.
-3. [`/build <N>`](skills/build.md): makes the issue's branch and builds the plan, committing as it goes. Each handover pushes its branch and opens the PR. Several issues build in parallel, each told where the others share a file.
+2. [`/plan-issue <N>`](skills/plan-issue.md): asks only the high-impact questions, then posts the plan on the issue as `## Plan`, listing what was decided for you.
+3. [`/build <N>`](skills/build.md): approves the latest plan, makes the issue's branch and builds it, committing as it goes. Each handover pushes its branch and opens the PR. Several issues build in parallel, each told where the others share a file.
 4. [`/handover`](skills/handover.md): runs the checks and a review, then posts a `## Handover` comment: what changed, test results, the review's findings and manual test steps. `/build` runs it for you.
 5. **You review** the PR and the handover. For changes, ask for them: they become new commits and a new handover, made in this folder even on another branch.
 6. [`/ship-issue <N>`](skills/ship-issue.md): only when needed. Retries a push that failed, or ships a branch by hand: it pushes and opens or updates the PR. With several branches, it warns which pairs will conflict once the first merges. A parent's `Ships as:` line decides whether its children ship as one PR or one each.
@@ -37,7 +37,7 @@ Every change starts from an issue, so it has a recorded reason. Claude waits for
 
 Claude starts these itself when the work calls for them, mostly from inside the skills above. You can also ask for them by name.
 
-- [`grilling`](skills/grilling.md): rounds of numbered questions, each with a recommended answer, until every decision is settled. `/draft-issue` has it ask only the high-impact ones. Used by `/new-project`, `/setup-project`, `/draft-issue` and `/plan-issue`.
+- [`grilling`](skills/grilling.md): rounds of numbered questions, each with a recommended answer, until every decision is settled. `/draft-issue` and `/plan-issue` have it ask only the high-impact ones. Used by `/new-project`, `/setup-project`, `/draft-issue` and `/plan-issue`.
 - [`tdd`](skills/tdd.md): builds test-first in thin red-green slices, testing behaviour from the plan. Used by `/build`, and for bug fixes.
 - [`fresh-eyes`](skills/fresh-eyes.md): a review by readers with fresh context, which only reports. Used by `/handover` on a branch, and by `/new-project` on the spec.
 - [`writing-skills`](skills/writing-skills.md): the style guide for skills and CLAUDE.md files. Used whenever one is written or changed.

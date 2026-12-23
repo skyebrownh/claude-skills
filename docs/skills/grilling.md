@@ -6,7 +6,7 @@ For the exact steps, see its [SKILL.md](../../skills/guides/grilling/SKILL.md).
 
 ## When to use it
 
-- Claude starts it from inside other skills: `/new-project`, `/setup-project`, `/draft-issue` and `/plan-issue` all grill you before they write anything.
+- Claude starts it from inside other skills: `/new-project`, `/setup-project`, `/draft-issue` and `/plan-issue` all grill you before they write anything. `/draft-issue` and `/plan-issue` ask only the high-impact questions.
 - You can ask for it by name, for example "grill me on this idea", whenever you want to think something through before building it.
 
 ## What you'll see
@@ -19,7 +19,7 @@ For the exact steps, see its [SKILL.md](../../skills/guides/grilling/SKILL.md).
 
 ## Decisions it asks you about
 
-Only decisions: choices that are yours to make. A skill can limit it to the **high-impact** ones, as `/draft-issue` does: it then takes its own recommendation on the rest, lists each with its reason, and skips the last check. Asking for "grill me" always gets every decision. Facts, things Claude could find by looking (the test command, whether a file exists, how past PRs were merged), it looks up itself in subagents instead of asking you.
+Only decisions: choices that are yours to make. A skill can limit it to the **high-impact** ones, as `/draft-issue` and `/plan-issue` do: it then takes its own recommendation on the rest, lists each with its reason, and skips the last check. Asking for "grill me" always gets every decision. Facts, things Claude could find by looking (the test command, whether a file exists, how past PRs were merged), it looks up itself in subagents instead of asking you.
 
 ## Gotchas
 

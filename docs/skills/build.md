@@ -6,7 +6,7 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/build/SKILL.md).
 
 ## When to use it
 
-Once an issue has a `## Plan (approved)` comment from `/plan-issue`. Only you start it: typing `/build <N>` is your approval to build to that plan and commit on the issue's branch.
+Once an issue has a plan from `/plan-issue`: a `## Plan` comment, or `## Plan (approved)` on older issues. Only you start it: typing `/build <N>` is your approval of the latest plan, to build to it and to commit on the issue's branch.
 
 - **One issue** (`/build 12`) builds right here, in this folder.
 - **Several issues** (`/build 12 13 14`) build in parallel, each in its own worktree: a second folder checked out from the same repository, so each issue has its own files while every commit lands in the one repo.
@@ -15,7 +15,7 @@ For changes after a handover, just ask in chat. Those are revisions, not a new `
 
 ## What you'll see
 
-1. It checks every issue before building any, and stops at the first problem: uncommitted changes in this folder, an issue with no approved plan, a parent issue (build its children instead), or an issue blocked by one still open.
+1. It checks every issue before building any, and stops at the first problem: uncommitted changes in this folder, an issue with no plan, a parent issue (build its children instead), or an issue blocked by one still open.
 2. It names each branch `<N>-<slug>`, starting from GitHub's copy of the default branch, or from the parent's branch for a child of a "one PR" parent.
 3. It builds the plan test-first with `tdd`, committing after each green slice.
 4. It runs `/handover` for each branch, which posts a `## Handover` comment on the issue.
@@ -25,6 +25,7 @@ With several issues, Claude starts one subagent per issue. The subagents only bu
 
 ## Decisions it asks you about
 
+- **You've commented since the latest plan:** it shows the comment and asks whether to replan or build as is.
 - **A branch or worktree already exists** for an issue: carry on from it, or not. It may hold a build that stopped part-way.
 - **Several plans change the same file:** it shows you each shared file, the section each plan changes, and where each issue should add new entries. You can stop it there if you'd rather build them one at a time.
 
