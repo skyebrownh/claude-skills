@@ -63,7 +63,7 @@ These are the decisions to settle, where SPEC.md and the code don't already answ
 - **Parent:** whether it belongs under an open parent from step 2.
 - **Ships as,** for a new parent: `one PR` or `one PR per child`.
 - **Combining** ideas that look related.
-- **Milestone and labels:** recommend from those that exist. This skill never creates a label, so one that would help but doesn't exist is left off.
+- **Milestone and labels:** recommend from those that exist. This skill never creates a label, so one that would help but doesn't exist is left off, and listed as an adopted choice so Skye hears of it.
 
 This step is done when every decision is answered or adopted, for every idea.
 
