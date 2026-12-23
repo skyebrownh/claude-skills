@@ -1,7 +1,7 @@
 # Workflow facts
 
 <!--
-Facts about this project that Skye's personal skills (/ship, /merge) read,
+Facts about this project that Skye's personal skills (/ship-issue, /merge) read,
 so the skills themselves stay the same in every project. Written by
 /setup-project; edit by hand any time. Keep each section's heading exactly as
 it is: the skills find facts by heading.
@@ -11,7 +11,7 @@ it is: the skills find facts by heading.
 
 <!-- Which version of Skye's process this project is set up for. Change it only through /setup-project, which applies the migrations that bring a project up to date. -->
 
-3
+4
 
 ## Default branch
 
@@ -19,7 +19,7 @@ it is: the skills find facts by heading.
 
 ## Checks before committing
 
-<!-- Every command must pass before /ship commits. One per line. -->
+<!-- Every command must pass before /ship-issue commits. One per line. -->
 
 ```sh
 bash tests/test_install.sh

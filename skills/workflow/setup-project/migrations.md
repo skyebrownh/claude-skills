@@ -81,3 +81,24 @@ The process as it stood before versions existed (before #14). There's nothing to
 2. **`.claude/workflow.md`**, if it has no `## Manual test setup` section: add that section from [workflow-template.md](workflow-template.md) directly after the `## Checks before committing` section (after its closing code fence), and ask Skye what goes in it, as step 4 of `/setup-project` would. Remove the section if she says there's nothing to set up.
 3. **`.claude/skills/ship-set/`**, if it exists: tell Skye that `/ship <child#>` now folds a child into its parent's branch, which replaces it, and suggest removing the folder. Don't delete it.
 4. **`.claude/workflow.md`**: set **Process version** to `3`.
+
+## 4: `/ship` is now `/ship-issue`
+
+**Why:** Claude Code's built-in `ship` skill stopped this one from loading, so it was renamed to `ship-issue` (#69).
+
+**Changes:** each one swaps `/ship` for `/ship-issue` in a line an earlier setup wrote. Projects were set up at different times, so make the swap in whichever wording below is there, and leave out any that isn't.
+
+1. **`.claude/workflow.md`**, the comment at the top, either wording:
+   - `personal skills (/handover, /ship, /merge) read,`
+   - `personal skills (/ship, /merge) read,`
+2. **`.claude/workflow.md`**, the comment under `## Checks before committing`, either wording:
+   - `and again when /ship runs.`
+   - `Every command must pass before /ship commits.`
+3. **`.github/ISSUE_TEMPLATE/parent.md`**, if the file exists: `/ship reads the "Ships as" line.`
+4. **`CLAUDE.md`**, if the file exists:
+   - ``never pushes before `/ship`.``
+   - ``Running `/ship` is my approval to push and open the PR``
+   - the pointer to `workflow.md`: ``(`/handover`, `/ship`, `/merge`)`` or ``(`/ship`, `/merge`)``
+
+   Then list, with line numbers, every other line of CLAUDE.md that mentions `/ship` as a command (`/ship-set` and `/ship-local` are different ones), and tell Skye to edit them by hand. Don't rewrite them: each one is worded for its project.
+5. **`.claude/workflow.md`**: set **Process version** to `4`.
