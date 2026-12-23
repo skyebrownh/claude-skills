@@ -118,11 +118,11 @@ This step is done when every issue, Children-list edit and comment exists on Git
 
 Report each idea's one-line restatement next to the link of every issue created or comment posted for it, and anything Skye turned down. Don't wait for a reply before reporting: the restatement is how she spots a misread idea.
 
+- **Skye asked to plan some of them** (such as "create and plan"): follow `plan-issue` for the issues she named.
+- **Otherwise:** suggest planning them with `plan-issue`, naming the issues, and stop.
+
 **Skye asks for a change** to a created issue, including overturning an adopted choice: make it straight away with `gh issue edit`, and update its `## Decided without you` section to match.
 
 **The change needs issues created or closed** (splitting one into a parent and children, or combining two): an edit can't do it, so say which issues you'll create, edit and close, then do it. Keep each existing issue that can hold part of the new shape, create only what's missing as steps 6 and 7 describe, close what's left over with `gh issue close <N> --reason "not planned"`, and correct any Children list or blocked-by link that named it.
-
-- **Skye asked to plan some of them** (such as "create and plan"): follow `plan-issue` for the issues she named.
-- **Otherwise:** suggest planning them with `plan-issue`, naming the issues, and stop.
 
 This step is done when Skye has every link, and either the issues she named are being planned or she has the suggestion to plan them.
