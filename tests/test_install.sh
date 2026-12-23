@@ -63,11 +63,11 @@ rm -rf "$dir"
 
 # --- It never overwrites a real folder or someone else's link -----------------
 dir="$(fresh_dir)"
-mkdir "$dir/ship"                            # a real folder named like a skill
+mkdir "$dir/ship-issue"                      # a real folder named like a skill
 ln -s /somewhere/else "$dir/merge"           # another tool's link, same name
 SKILLS_DIR="$dir" "$INSTALL" >/dev/null 2>&1
 check "install exits 1 when something is in the way" [ $? -eq 1 ]
-check "real folder untouched" [ ! -L "$dir/ship" ]
+check "real folder untouched" [ ! -L "$dir/ship-issue" ]
 check "other link untouched" [ "$(readlink "$dir/merge")" = "/somewhere/else" ]
 check "the rest still got linked" [ -L "$dir/writing-skills" ]
 rm -rf "$dir"
@@ -77,7 +77,7 @@ dir="$(fresh_dir)"
 SKILLS_DIR="$dir" "$INSTALL" writing-skills >/dev/null 2>&1
 check "named install exits 0" [ $? -eq 0 ]
 check "named skill linked" [ -L "$dir/writing-skills" ]
-check "other skills not linked" [ ! -e "$dir/ship" ]
+check "other skills not linked" [ ! -e "$dir/ship-issue" ]
 SKILLS_DIR="$dir" "$INSTALL" no-such-skill >/dev/null 2>&1
 check "unknown name exits 1" [ $? -eq 1 ]
 rm -rf "$dir"
@@ -96,7 +96,7 @@ rm -rf "$(dirname "$md")"
 # --- --help shows the whole usage comment, down to its last line ----------------
 out="$("$INSTALL" --help 2>&1)"
 check "help mentions the global CLAUDE.md" grep -q "CLAUDE_MD=/some/file" <<<"$out"
-check "help reaches the last line of the usage comment" grep -q "hides a project's .claude/skills/ship" <<<"$out"
+check "help reaches the last line of the usage comment" grep -q "hides a project's .claude/skills/ship-issue" <<<"$out"
 check "help stops before the code" [ "$(grep -c "set -euo pipefail" <<<"$out")" -eq 0 ]
 
 # --- A stale link (skill renamed or deleted) is reported -------------------------

@@ -47,7 +47,7 @@ The script makes **symlinks** (pointers to the folders in this repo) instead of 
 
 **Both follow the checked-out branch.** The links point into this folder, so whichever branch is checked out here is the version of the skills, and of the global CLAUDE.md, that every project uses.
 
-**Name clashes:** a personal skill overrides a project's own skill with the same name. Linking `ship` here hides a project's `.claude/skills/ship`, so switch a project over (run `/setup-project`, then remove its own copy) before linking a skill that clashes with one of its skills.
+**Name clashes:** a personal skill overrides a project's own skill with the same name. Linking `ship-issue` here hides a project's `.claude/skills/ship-issue`, so switch a project over (run `/setup-project`, then remove its own copy) before linking a skill that clashes with one of its skills.
 
 ## Using it in a project
 
