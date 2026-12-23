@@ -18,7 +18,7 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/draft-issue/SKILL.
 3. It searches open and closed issues for duplicates.
 4. It asks the high-impact questions once for all the ideas, numbered by idea (1.1, 2.1), so you can answer everything in one reply. If there are none, it goes straight on.
 5. It creates the issues, without showing drafts.
-6. It reports each idea, restated in one line, next to its links. Ask for any change and it edits the issue straight away.
+6. It reports each idea, restated in one line, next to its links. Ask for any change and it edits the issue straight away. Where an edit isn't enough, as when splitting or combining issues, it says which it will create, edit and close, then does it.
 
 Each issue ends with a **Decided without you** section: every choice it made for you, with the reason, or "None".
 
