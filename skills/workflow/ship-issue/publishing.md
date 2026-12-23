@@ -51,6 +51,8 @@ git push -u origin <branch>
 
 **The push fails:** report what git said, and stop. Never force it. `/ship-issue <N>` retries once the cause is fixed.
 
+**Steps 4 and 5 are for a push only.** After a fold, or with the branch left alone, stop here. (A fold that was the last one goes on to them for the parent, as parent-pr.md says.)
+
 This step is done when the branch is pushed, folded, or left alone with its reason.
 
 ## 4. Create or update the pull request
