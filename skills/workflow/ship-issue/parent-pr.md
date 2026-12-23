@@ -48,12 +48,13 @@ EOF
 Then release #C's branch and delete it:
 
 ```sh
-git switch <the branch you started on>   # only if you switched. If it was #C's, stay on #P's branch, or, in a worktree, `git switch --detach`
+git switch <the branch you started on>   # only if you switched, and it isn't #C's
+git switch --detach                      # only in a worktree that has #C's branch or #P's branch from this fold
 git worktree remove <path>               # only a worktree of #C's that you aren't in, and only if it's clean
 git branch -D <C's branch>               # -D, because git doesn't count a squashed branch as merged
 ```
 
-`git switch --detach` leaves a worktree on no branch, so #P's branch is free for the next sibling.
+`git switch --detach` leaves a worktree on no branch, so #C's branch can be deleted, and #P's is free for the next sibling. In Skye's own folder, if you started on #C's branch, switch to #P's instead.
 
 Deleting it is safe: its work is now the fold commit. A child of a `one PR` parent is never pushed, so no copy exists on GitHub.
 
