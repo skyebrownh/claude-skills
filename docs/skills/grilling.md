@@ -19,7 +19,7 @@ For the exact steps, see its [SKILL.md](../../skills/guides/grilling/SKILL.md).
 
 ## Decisions it asks you about
 
-Only decisions: choices that are yours to make. Facts, things Claude could find by looking (the test command, whether a file exists, how past PRs were merged), it looks up itself in subagents instead of asking you.
+Only decisions: choices that are yours to make. A skill can limit it to the **high-impact** ones, as `/draft-issue` does: it then takes its own recommendation on the rest, lists each with its reason, and skips the last check. Asking for "grill me" always gets every decision. Facts, things Claude could find by looking (the test command, whether a file exists, how past PRs were merged), it looks up itself in subagents instead of asking you.
 
 ## Gotchas
 
@@ -35,4 +35,4 @@ These choices are recorded in [the grilling and tdd decision](../../decisions/20
 - **No limit on questions per round,** because holding them back only adds rounds. This replaced an older "at most four questions" rule in `/setup-project`.
 - **Facts are looked up, not asked,** because asking you for something the repo already shows wastes your time. The lookups run on a cheaper model, as [this decision](../../decisions/2026-10-19-154955-cheaper-lookup-subagents.md) explains.
 - **Each recommendation names its source,** so you can judge how far to trust it.
-- **It ends only when you confirm,** so nothing is silently assumed.
+- **It ends only when you confirm,** so nothing is silently assumed. High-impact only, the list of adopted choices does that job, [for this reason](../../decisions/2026-12-22-191559-deciding-minor-choices.md).
