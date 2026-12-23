@@ -29,8 +29,7 @@ bash tests/test_install.sh
 
 <!-- What Skye does before trying a change by hand, and anything to undo afterwards. /handover starts its manual test steps from here. -->
 
-- Installed skills run from whichever branch is checked out here. To try a branch, switch to it here (`git switch <branch>`), and run `./install.sh <name>` for any skill it adds.
-- Afterwards, switch back to `main` (`git switch main`), so other projects run the reviewed version.
+There is no trial before merging. For a skill change, `/plan-issue` writes "Nothing to try by hand", and `/handover` writes only that under Manual test steps, with no setup, steps or undo, whatever the plan says the work does. A new skill also gets one line: after merging, run `./install.sh <name>`. Problems found later become bug issues.
 
 ## Pull requests
 

@@ -6,7 +6,7 @@ labels: feature
 ---
 
 <!--
-One issue = one branch = one PR. Keep it small enough to build and try in one sitting.
+One issue = one branch = one PR. Keep it small enough to build and review in one sitting.
 For work that splits into several issues, use the Parent template instead.
 -->
 
@@ -30,4 +30,4 @@ For work that splits into several issues, use the Parent template instead.
 
 ## Notes
 
-<!-- Open questions, related issues (#N), where to try it, links. -->
+<!-- Open questions, related issues (#N), links. -->

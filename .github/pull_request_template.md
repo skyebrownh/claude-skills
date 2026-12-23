@@ -12,7 +12,7 @@ Closes #
 
 ## How to test
 
-<!-- Exact steps: which skill to run, in which project, and what you should see. -->
+<!-- For a skill change, write "Nothing to try by hand". Otherwise the exact steps: what to run, and what you should see. -->
 
 1. 
 
