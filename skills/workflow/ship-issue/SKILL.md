@@ -7,7 +7,7 @@ argument-hint: "[<N> …] (none: the current branch's issue)"
 
 # Ship issues' branches
 
-Skye typed `/ship-issue $ARGUMENTS`. **That is her approval to push** each issue's branch and open its pull request, or, for a child whose parent ships as one PR, to fold its branch into the parent's branch. The work is already committed, and she reviewed it from its handover. **Never merge.** Merging can deploy, and it needs `/merge` or her OK in chat.
+Skye typed `/ship-issue $ARGUMENTS`. **That is her approval to push** each issue's branch and open or update its pull request, or, for a child whose parent ships as one PR, to fold its branch into the parent's branch. A passing handover does this by itself, so this command is for retrying a push that failed, folding a child that still has items under Needs you, or shipping a branch by hand. **Never merge.** Merging can deploy, and it needs `/merge` or her OK in chat.
 
 The approval arrives as a typed command, possibly in a new session, so **check everything first**. Stop at the first problem, say what's wrong and what to do, and don't fix problems silently. Put each step below on the task list.
 
@@ -51,8 +51,8 @@ Use [finding-the-parent.md](finding-the-parent.md), and stop where it says to.
 
 Then, before looking for any branch:
 
-- **A child to fold is already folded** (step 4 of [finding-the-parent.md](finding-the-parent.md)): stop. Its branch was deleted by the fold, and a fix to a folded child is a new child issue, with its own plan and handover, so that every commit on the parent's branch has one reviewed reason.
-- **A parent:** list its children (`gh api --paginate repos/{owner}/{repo}/issues/<P>/sub_issues --jq '.[] | "#\(.number)\t\(.state)\t\(.title)"'`). Stop if a child is neither folded nor earlier in this list, and name each one: it needs a handover and `/ship-issue <C>` first. If one of them is closed (shipped some other way, or dropped), ask whether to leave it out of this PR.
+- **A child to fold is already folded** (step 4 of [finding-the-parent.md](finding-the-parent.md)): stop. Its branch was deleted by the fold, so a fix to it is an ordinary commit on the parent's branch, handed over from there.
+- **A parent:** list its children (`gh api --paginate repos/{owner}/{repo}/issues/<P>/sub_issues --jq '.[] | "#\(.number)\t\(.state)\t\(.title)"'`). Stop if a child is neither folded nor earlier in this list, and name each one: it needs a handover, which folds it when nothing needs Skye, or `/ship-issue <C>`. If one of them is closed (shipped some other way, or dropped), ask whether to leave it out of this PR.
 
 ### For every issue that isn't a parent
 
@@ -66,7 +66,7 @@ Only the comment counts, never this conversation, so `/ship-issue` works the sam
 
 ### Open PRs and conflicts between branches
 
-- **Its open PR:** for each branch to push (every issue except a fold), `gh pr list --head <branch> --state open --json number,url`. A branch with one already open was pushed before, and is now carrying a revision or a conflict fix, so step 4 only pushes it.
+- **Its open PR:** for each branch to push (every issue except a fold), `gh pr list --head <branch> --state open --json number,url`. A branch with one already open was pushed before, and is now carrying a revision or a conflict fix, so step 4 pushes it and rewrites its description.
 - **Branches that will conflict with each other:** when two or more branches will be pushed as PRs, dry-run merge each pair:
 
   ```sh
@@ -91,52 +91,17 @@ Note the test count for the PR. If any command fails or reports a problem, switc
 
 This step is done when every branch passes and this folder is back on its branch.
 
-## 4. Ship each issue, in order
+## 4. Publish each issue, in order
 
-- **A fold, or a parent PR:** follow [parent-pr.md](parent-pr.md).
-- **A single issue, or a child of a "one PR per child" parent:** push, then open its PR (step 5), unless step 2 found one already open:
+Follow [publishing.md](publishing.md) for each one. Steps 0 to 3 above are the by-hand checks: the handover covers the tip, the checks pass, and conflicts between branches are named.
 
-  ```sh
-  git push -u origin <branch>
-  ```
+This step is done when every issue to fold is folded, and every other branch is pushed and has a PR open.
 
-  `-u` sets the branch's upstream, so it now tracks its own branch on GitHub. The push adds the new commits to an open PR, so it needs no `gh pr create`.
-
-This step is done when every issue to fold is folded, and every other branch is pushed and has a PR open, either one it already had or one from step 5.
-
-## 5. Open the pull request
-
-Write the description to a file in the scratchpad directory. Passing it with `--body-file` keeps quotes and backticks intact. Follow the template named under **Pull requests**. If the template is "none", use these same parts as headings:
-
-- `Closes #N` on the first line, so merging closes the issue. For a child, `Part of #P` on the next line, so the PR links back to the parent.
-- **What changed:** taken from the handover comment, with each file and a short note.
-- **Differences from the approved plan,** if the issue has a plan comment and the build differs from it, said plainly.
-- **Acceptance criteria:** the issue's checklist copied **word for word**, ticked where done, with the test count on the tests line (e.g. "(238 tests, 3 new)"). Leave anything not done unticked, with a short italic reason.
-- **How to test:** the handover's manual test steps.
-- **Checklist,** if the template has one: tick what applies, and for anything else leave it unticked with a reason.
-- Keep any closing lines the template has, then the PR attribution line from this conversation's instructions.
-
-```sh
-gh pr create --title "<issue title>" --body-file <file> --base <default branch> --head <branch>
-```
-
-If **Pull requests** says to copy the milestone and labels, add `--milestone "<issue's milestone>"` and a `--label <label>` for each of the issue's labels.
-
-This step is done when `gh pr create` prints the PR's link.
-
-## 6. Check each PR and hand back
-
-Use the PR from step 5, or the one step 2 found open:
-
-```sh
-gh pr view <PR> --json number,url,mergeable,mergeStateStatus
-```
-
-`mergeable` can read `UNKNOWN` for a few seconds after a PR is created. Check again shortly rather than reporting it as a problem.
+## 5. Hand back
 
 Report briefly, for each issue:
 
-- **a PR:** the branch pushed, the PR link (and whether it's new or was already open), its milestone and labels, whether GitHub says it can merge, and any criterion left unticked, with why;
+- **a PR:** the branch pushed, the PR link (and whether it's new or was already open, and a draft or ready), its milestone and labels, whether GitHub says it can merge, and any criterion left unticked, with why;
 - **a fold:** the fold commit (short id and title) on the parent's branch, and which children still have no fold.
 
 Then name each pair from step 2 that will conflict, with its files, and say that the second to merge will need a fix after the first lands, which `/merge` makes.

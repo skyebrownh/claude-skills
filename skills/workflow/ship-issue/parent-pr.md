@@ -1,12 +1,17 @@
 # Ship a parent that ships as one PR
 
-[SKILL.md](SKILL.md) sends you here for a parent #P whose **Ships as** is `one PR`. Its children are built on their own branches, cut from #P's branch. `/ship-issue <C>` **folds** each child's branch into #P's branch as one commit. Then `/ship-issue <P>` (or a plain `/ship-issue` on #P's branch) pushes #P's branch and opens one PR that closes #P and every child. Steps 0 to 3 of SKILL.md have already passed. Put each step below on the task list.
+[publishing.md](publishing.md) sends you here for a parent #P whose **Ships as** is `one PR`. Its children are built on their own branches, cut from #P's branch. Each child is **folded** into #P's branch as one commit, by its handover once nothing needs Skye, or by `/ship-issue <C>`. Once every child is folded, #P's branch is pushed and one PR closes #P and every child. Put each step below on the task list.
 
 Find #P's branch, and whether a child is folded, with [finding-the-parent.md](finding-the-parent.md).
 
-## Fold a child (`/ship-issue <C>`)
+## Fold a child
 
-Step 2 of SKILL.md has already checked that #C isn't folded yet. Fold, starting from the branch this folder is on:
+#C isn't folded yet: step 4 of [finding-the-parent.md](finding-the-parent.md) says how to tell.
+
+**Choose the folder to fold in.** Run `git worktree list`:
+
+- **A folder already has #P's branch checked out:** fold there, running each command with `git -C <its path>`. It has to be clean (`git -C <its path> status --porcelain` prints nothing): if it isn't, stop and ask Skye what the changes are.
+- **None does:** switch the folder you're in to it. In a parallel build you're in #C's worktree, so Skye's folder never changes branch.
 
 ```sh
 git switch <P's branch>
@@ -21,7 +26,7 @@ Run every command under **Checks before committing** on the staged result, befor
 
 ```sh
 git reset --merge
-git switch <the branch you started on>
+git switch <the branch you started on>   # only if you switched
 ```
 
 `git reset --merge` puts the parent's branch back as it was. (`git merge --abort` doesn't work here: a squash merge leaves no merge in progress for it to abort.)
@@ -40,35 +45,43 @@ Co-Authored-By: <the co-author line>
 EOF
 ```
 
-Then delete #C's branch, and switch back:
+Then release #C's branch and delete it:
 
 ```sh
-git branch -D <C's branch>     # -D, because git doesn't count a squashed branch as merged
-git switch <the branch you started on>
+git switch <the branch you started on>   # only if you switched. If it was #C's, stay on #P's branch, or, in a worktree, `git switch --detach`
+git worktree remove <path>               # only a worktree of #C's that you aren't in, and only if it's clean
+git branch -D <C's branch>               # -D, because git doesn't count a squashed branch as merged
 ```
 
-Deleting it is safe: its work is now the fold commit, and it was never pushed, so no copy exists on GitHub. If the branch you started on was #C's, switch to #P's branch instead.
+`git switch --detach` leaves a worktree on no branch, so #P's branch is free for the next sibling.
 
-**Don't push.** #P's branch is pushed once, with every child, when its PR opens.
+Deleting it is safe: its work is now the fold commit. A child of a `one PR` parent is never pushed, so no copy exists on GitHub.
+
+**Every child is now folded:** carry on to "Open or update the parent PR". **Some aren't:** nothing is pushed. #P's branch goes up once, with every child.
 
 This step is done when `git log --oneline -1 <P's branch>` shows the fold, and #C's branch is gone. Report it, and list each child that still has no fold.
 
-## Open the parent PR (`/ship-issue <P>`)
+## Later fixes
 
-Step 2 of SKILL.md has already checked that every child is folded, or is folded earlier in this run. Then:
+Once a child is folded, a change to its work is an ordinary commit on #P's branch, followed by `handover` there. The handover is posted on #P, compared with the default branch, and publishing it updates the parent's PR.
 
-1. Re-run the checks on the whole branch: `git switch <P's branch>`, every command under **Checks before committing**, then switch back. Stop if any fails.
-2. Push: `git push -u origin <P's branch>`.
-3. Open the PR, following step 5 of [SKILL.md](SKILL.md), with the changes below. Skip this if step 2 of SKILL.md found #P's PR already open: the push has added the new commits to it.
-4. Check it and hand back, following step 6 of SKILL.md. Say that merging closes #P and every child.
+## Open or update the parent PR
+
+**A child is neither folded nor closed:** push nothing, and list each one. A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
+
+Then:
+
+1. Re-run the checks on the whole branch, in the folder that has it (chosen as for a fold): every command under **Checks before committing**. Stop if any fails.
+2. Follow [publishing.md](publishing.md) from step 1 for #P's branch: check, draft or ready, `git push -u origin <P's branch>`, then steps 4 and 5, with the changes below. Say that merging closes #P and every child.
 
 This step is done when #P's PR is open and its link is reported.
 
-Changes to step 5 for a parent PR:
+Changes to publishing.md step 4 for a parent PR:
 
 - **First lines:** `Closes #P`, then a `Closes #C` line for each child, so merging closes all of them.
-- **What changed:** one sentence on the parent's directive. Then a `### #C <child title>` heading for each child, with its files and a short note on each, from that child's latest `## Handover` comment.
+- **Needs you:** every open item from each included issue's latest handover, under that issue's heading.
+- **What changed:** one sentence on the parent's directive. Then a `### #C <child title>` heading for each child, with its files and a short note on each, from that child's latest `## Handover` comment. If #P has a handover of its own, add its changes under `### Later fixes`.
 - **Differences from the approved plan:** for each child that has a plan comment.
 - **Acceptance criteria:** a `### #C <child title>` heading for each child, with its checklist copied word for word and ticked where done.
-- **How to test:** a `### #C <child title>` heading for each child, with the manual test steps from its latest handover comment.
+- **How to test:** a `### #C <child title>` heading for each child, with the manual test steps from its latest handover comment, then #P's own, if it has a handover.
 - **Title:** the parent's title. If **Pull requests** says to copy the milestone and labels, use the parent's milestone, and every label from the parent and its children.
