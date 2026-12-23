@@ -24,10 +24,10 @@ For each issue, run `gh issue view <N> --json number,title,state,body,comments`.
 
 - **It isn't open:** stop, and ask whether Skye meant another issue.
 - **It's a parent** (step 1 of [finding-the-parent.md](../ship-issue/finding-the-parent.md)): stop, and say to plan its children. A parent holds no work of its own, so there's nothing to plan.
-- **It already has a plan:** a comment whose first line is exactly `## Plan`, or `## Plan (approved)` on older issues. Ask Skye whether to replan it, naming her comments since the latest one, unless she has just asked for a replan. A new plan is a new comment, and the latest one counts.
+- **It already has a plan** ([finding-the-plan.md](finding-the-plan.md)): ask Skye whether to replan it, naming her comments since the latest one, unless she has just asked for a replan. A new plan is a new comment, and the latest one counts.
 - **It's blocked by an open issue** (`gh api repos/{owner}/{repo}/issues/<N>/dependencies/blocked_by --jq '.[] | select(.state == "open") | "#\(.number) \(.title)"'`): name each blocker, and carry on. A plan can be written before its blocker lands; `/build` is what waits for it.
 
-**Her comments** are those by her login (`gh api user --jq .login`), apart from any starting `## Plan` or `## Handover`, because Claude posts those under her account. Only hers correct the issue or the plan. A later comment wins over an earlier one.
+That file also says which comments are **hers**, the only ones that correct the issue or the plan. A later comment wins over an earlier one.
 
 This step is done when every issue is open and not a parent, Skye has answered about any existing plan, and you've named any blockers.
 

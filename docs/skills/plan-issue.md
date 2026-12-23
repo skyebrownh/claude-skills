@@ -36,7 +36,7 @@ If an issue already has a plan, it asks before replanning, and names the comment
 - **The plan names no branch.** `/build` makes it when the build starts.
 - **A prototype is recommended, not built.** If a decision needs one, the plan says what it would answer, and building it is separate work.
 - **Read the plan before `/build`.** Typing it is your approval, and the plan is only on the issue.
-- **Only your comments count** as corrections. Other people's are ignored.
+- **Only your comments count** as corrections, and only your plan comments count as plans. Other people's are ignored, because anyone can comment on a public repo.
 
 ## Why it works this way
 
