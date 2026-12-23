@@ -2,6 +2,8 @@
 
 Issue: #20
 
+Replaced in part by: [2026-12-23-163306-handover-opens-the-pr](2026-12-23-163306-handover-opens-the-pr.md): a passing handover pushes and folds without `/ship-issue`, and a fix to a folded child is a commit on the parent's branch, not a new child issue.
+
 Replaced in part by: [2026-10-18-232724-fixing-conflicts-on-the-branch](2026-10-18-232724-fixing-conflicts-on-the-branch.md): a conflicting fold is resolved and committed without waiting for Skye's OK, and she reviews it in the new handover.
 
 `/ship` (#20) now pushes work that `/build` committed and `/handover` recorded, rather than committing reviewed changes itself. Typing it is the approval to push and open the PR.

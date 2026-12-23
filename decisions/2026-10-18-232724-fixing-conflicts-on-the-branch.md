@@ -2,6 +2,8 @@
 
 Issue: #43
 
+Replaced in part by: [2026-12-23-163306-handover-opens-the-pr](2026-12-23-163306-handover-opens-the-pr.md): a conflict fix is pushed by its handover, without `/ship-issue`.
+
 Two issues built in parallel changed the same lines. Once the first merged, the second's PR conflicted with `main`, and the fix ended up as uncommitted changes in a worktree. That followed `build`'s Revisions rule for another branch, which clashed with worktrees being only for parallel builds. Now the fix is written once, in `merge/fixing-conflicts.md`, and both `/merge` and `build`'s Revisions point to it.
 
 - **Revisions on another branch happen in this folder.** This replaces the "Revisions on another branch go to a subagent in a worktree" bullet in `2026-10-15-221331-building-on-branches.md`. The folder switches to the branch, makes the change, commits, hands over, and switches back, so every commit happens where Skye can see it. Worktrees stay for `/build`'s parallel step only.

@@ -101,3 +101,49 @@ The process as it stood before versions existed (before #14). There's nothing to
    - the pointer to `workflow.md`: ``(`/handover`, `/ship`, `/merge`)`` or ``(`/ship`, `/merge`)``
 5. **Every file above that exists:** after those swaps, list, with file and line number, each line that still mentions `/ship` as a command (`/ship-set` and `/ship-local` are different ones), and tell Skye to edit them by hand. Don't rewrite them: each one is worded for its project.
 6. **`.claude/workflow.md`**: set **Process version** to `4`.
+
+## 5: A handover pushes and opens the PR
+
+**Why:** a passing `/handover` now pushes the issue's branch and opens or updates its PR, so nothing waits for `/ship-issue` (#65). A project's CLAUDE.md that says otherwise would contradict the skills.
+
+**Changes:** these lines are only in projects that had them rewritten by an earlier migration, or worded them the same way, so a missing one doesn't stop the migration. Change whichever is there, matching the whole line, and change 2 reports what's left. When migrations 3 or 4 are pending too, look for the lines as those leave them.
+
+1. **`CLAUDE.md`**, if the file exists:
+   - Expected:
+
+     ```markdown
+     - Claude commits on the issue's branch during the build and never pushes before `/ship-issue`. I review the committed branch from its handover.
+     ```
+
+     Becomes:
+
+     ```markdown
+     - Claude commits on the issue's branch during the build. A passing handover pushes the branch and opens its PR, where I review it.
+     ```
+
+   - Expected:
+
+     ```markdown
+     - Pushing any branch, or committing on `main`
+     ```
+
+     Becomes:
+
+     ```markdown
+     - Pushing anything but an issue's branch from its handover, or committing on `main`
+     ```
+
+   - Expected:
+
+     ```markdown
+     Running `/ship-issue` is my approval to push and open the PR, and `/merge <PR#>` is my approval to merge (#69). Saying it in chat still works. These skills only start when I type them.
+     ```
+
+     Becomes:
+
+     ```markdown
+     A handover pushes an issue's branch and opens its PR without asking. Running `/ship-issue` retries it, and `/merge <PR#>` is my approval to merge (#69). Saying it in chat still works. `/ship-issue` and `/merge` only start when I type them.
+     ```
+
+2. **`CLAUDE.md`**, if the file exists: after those changes, list, with line numbers, every other line that says pushing waits for Skye or for `/ship-issue`, and tell her to edit them by hand. Don't rewrite them: each one is worded for its project.
+3. **`.claude/workflow.md`**: set **Process version** to `5`.

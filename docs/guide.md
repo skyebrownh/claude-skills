@@ -7,10 +7,9 @@ flowchart LR
     draft["/draft-issue"] --> plan["/plan-issue N"]
     plan --> build["/build N"]
     build --> handover["/handover"]
-    handover --> review{"You review"}
+    handover --> review{"You review the PR"}
     review -- "revisions" --> build
-    review -- "approved" --> ship["/ship-issue N"]
-    ship --> merge["/merge PR"]
+    review -- "approved" --> merge["/merge PR"]
 ```
 
 Commands you type are approvals: only you start `/new-project`, `/draft-issue`, `/build`, `/ship-issue`, `/merge`, `/whats-next` and `/retro`. The rest Claude may also start when they fit.
@@ -24,15 +23,15 @@ Once per machine, run `./install.sh` (see the [README](../README.md#install)). T
 
 ## Each issue
 
-Every change starts from an issue, so it has a recorded reason. Claude waits for you between steps, except that `/build` runs `/handover` itself.
+Every change starts from an issue, so it has a recorded reason. Claude waits for you between steps, except that `/build` runs `/handover` itself, which pushes the branch and opens its PR.
 
 1. [`/draft-issue <idea>`](skills/draft-issue.md): turns ideas into issues from the project's templates, splitting bigger work into a parent with children. Asks only the high-impact questions, then creates them.
 2. [`/plan-issue <N>`](skills/plan-issue.md): shows a plan in chat, settles what's open with you, and posts it on the issue as `## Plan (approved)`.
-3. [`/build <N>`](skills/build.md): makes the issue's branch and builds the plan, committing as it goes. Never pushes. Several issues build in parallel, each told where the others share a file.
+3. [`/build <N>`](skills/build.md): makes the issue's branch and builds the plan, committing as it goes. Each handover pushes its branch and opens the PR. Several issues build in parallel, each told where the others share a file.
 4. [`/handover`](skills/handover.md): runs the checks and a review, then posts a `## Handover` comment: what changed, test results, the review's findings and manual test steps. `/build` runs it for you.
-5. **You review** the branch from the handover. For changes, ask for them: they become new commits and a new handover, made in this folder even on another branch.
-6. [`/ship-issue <N>`](skills/ship-issue.md): pushes the branch and opens its PR, or only pushes when its PR is already open. With several branches, it warns which pairs will conflict once the first merges. A parent's `Ships as:` line decides whether its children ship as one PR or one each.
-7. [`/merge <PR#>`](skills/merge.md): merges the PR, cleans up the branch, closes a finished parent, and lists what to check after a deploy. It also fixes any other open PR the merge left conflicting, on that PR's branch, ready for you to review and `/ship-issue`.
+5. **You review** the PR and the handover. For changes, ask for them: they become new commits and a new handover, made in this folder even on another branch.
+6. [`/ship-issue <N>`](skills/ship-issue.md): only when needed. Retries a push that failed, or ships a branch by hand: it pushes and opens or updates the PR. With several branches, it warns which pairs will conflict once the first merges. A parent's `Ships as:` line decides whether its children ship as one PR or one each.
+7. [`/merge <PR#>`](skills/merge.md): merges the PR, cleans up the branch, closes a finished parent, and lists what to check after a deploy. It also fixes any other open PR the merge left conflicting, on that PR's branch, and pushes the fix for you to review there.
 
 ## Along the way
 

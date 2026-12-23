@@ -1,6 +1,6 @@
 # `/build`
 
-Builds one or more approved issues, each on its own branch, committing as the work goes, then hands each over for your review. It never pushes.
+Builds one or more approved issues, each on its own branch, committing as the work goes, then hands each over for your review. The build itself pushes nothing: each handover pushes its branch and opens the PR.
 
 For the exact steps, see its [SKILL.md](../../skills/workflow/build/SKILL.md).
 
@@ -19,7 +19,7 @@ For changes after a handover, just ask in chat. Those are revisions, not a new `
 2. It names each branch `<N>-<slug>`, starting from GitHub's copy of the default branch, or from the parent's branch for a child of a "one PR" parent.
 3. It builds the plan test-first with `tdd`, committing after each green slice.
 4. It runs `/handover` for each branch, which posts a `## Handover` comment on the issue.
-5. It reports each branch, its tip commit and the handover link, then stops for your review.
+5. It reports each branch, its tip commit, the handover link and the PR, then stops for your review.
 
 With several issues, Claude starts one subagent per issue. The subagents only build and commit. Claude then hands each branch over itself, from its worktree, and removes the worktree once the handover is posted. The branch and its commits stay.
 
@@ -38,7 +38,7 @@ With several issues, Claude starts one subagent per issue. The subagents only bu
 
 ## Why it works this way
 
-- **It never pushes,** so every commit can still be reviewed, and revised with a new commit, before anyone else sees it. Pushing is `/ship-issue`'s job: [shipping committed branches](../../decisions/2026-10-16-001711-shipping-committed-branches.md).
+- **Only a passing handover pushes,** so nothing reaches GitHub until the checks and the review have run, and you review on the PR: [handover opens the PR](../../decisions/2026-12-23-163306-handover-opens-the-pr.md). Commits are never rewritten.
 - **Handovers run in the main session,** because subagents can't start the reviewers `fresh-eyes` needs. The same file covers why `/build` makes its own worktrees and creates branches with `--no-track`: [building on branches](../../decisions/2026-10-15-221331-building-on-branches.md). Its rule that revisions go to a worktree was later replaced, as the next line says.
 - **Parallel builds are briefed about shared files,** rather than stopped or run one at a time, so two branches rarely change the same lines: [briefing parallel builds](../../decisions/2026-10-19-030107-briefing-parallel-builds.md).
 - **Revisions happen in this folder, not a worktree,** so every commit happens where you can see it: [fixing conflicts on the branch](../../decisions/2026-10-18-232724-fixing-conflicts-on-the-branch.md).

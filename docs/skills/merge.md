@@ -6,7 +6,7 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/merge/SKILL.md), w
 
 ## When to use it
 
-Once a PR from `/ship-issue` is ready and you want it in. Only you start it: typing `/merge <PR#>` is your approval to merge, and merging may deploy. Give the PR number; it won't guess one from the branch.
+Once a PR is ready and you want it in. Only you start it: typing `/merge <PR#>` is your approval to merge, and merging may deploy. Give the PR number; it won't guess one from the branch.
 
 ## What you'll see
 
@@ -27,8 +27,8 @@ Once a PR from `/ship-issue` is ready and you want it in. Only you start it: typ
 ## Gotchas
 
 - **`UNKNOWN` isn't a problem at first.** Just after a push or a merge, GitHub recalculates whether a PR can merge. It waits up to about a minute, and stops if it's still unknown.
-- **A PR that's already `CONFLICTING`** isn't merged. It gets fixed, then `/merge` stops: review the new handover, run `/ship-issue <N>` to push the fix, then `/merge` again.
-- **After fixing other PRs,** each needs your review and `/ship-issue <N>` before it can merge. The wrap-up gives each handover link.
+- **A PR that's already `CONFLICTING`** isn't merged. It gets fixed, then `/merge` stops: the new handover pushes the fix, so review it on the PR, then `/merge` again.
+- **After fixing other PRs,** each fix is pushed to its PR for you to review before it merges. The wrap-up gives each handover link.
 - **It doesn't check the live site itself.** It lists what to check, and you check the deploy.
 - **The remote branch is left alone** if GitHub didn't delete it. Deleting a remote branch needs your OK.
 
