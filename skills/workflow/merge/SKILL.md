@@ -24,7 +24,7 @@ Read `.claude/workflow.md` at the repo root. You need these sections: **Default 
 ## 1. Check the pull request
 
 ```sh
-gh pr view <PR> --json number,title,state,baseRefName,headRefName,isDraft,mergeable,mergeStateStatus,closingIssuesReferences,body
+gh pr view <PR> --json number,title,state,baseRefName,headRefName,isDraft,mergeable,mergeStateStatus,headRefOid,closingIssuesReferences,body
 ```
 
 Stop if:
@@ -38,15 +38,19 @@ Stop if:
 - **`CONFLICTING`:** don't merge. Fix the PR's branch with [fixing-conflicts.md](fixing-conflicts.md), then stop: the new handover pushes the fix, so Skye reviews it on the PR, then runs `/merge <PR>` again.
 - **Still `UNKNOWN` after a minute,** or a `mergeStateStatus` that blocks merging: stop and report it.
 
+**Then check it was reviewed:** the PR's tip (`headRefOid`) must have passed ([review-status.md](../ship-issue/review-status.md)). If it hasn't, don't merge: say to run `handover` on the branch, then `/merge <PR>` again.
+
 ## 2. Merge
+
+Add `--match-head-commit <headRefOid>` to the command, so GitHub refuses if the branch has moved since that check.
 
 Count `closingIssuesReferences`. One issue means a single-issue PR, and more than one means a parent PR (it closes a parent and its children). Use the style **Merging** gives for that kind:
 
 | Style | Command |
 | --- | --- |
-| squash | `gh pr merge <PR> --squash --subject "<issue title> (#<PR>)"` (get the title with `gh issue view <N> --json title`) |
-| rebase | `gh pr merge <PR> --rebase` |
-| merge commit | `gh pr merge <PR> --merge --subject "<PR title> (#<PR>)"` |
+| squash | `gh pr merge <PR> --squash --match-head-commit <headRefOid> --subject "<issue title> (#<PR>)"` (get the title with `gh issue view <N> --json title`) |
+| rebase | `gh pr merge <PR> --rebase --match-head-commit <headRefOid>` |
+| merge commit | `gh pr merge <PR> --merge --match-head-commit <headRefOid> --subject "<PR title> (#<PR>)"` |
 
 If **Merging** says parent PRs aren't used but this one closes several issues, stop and ask.
 
