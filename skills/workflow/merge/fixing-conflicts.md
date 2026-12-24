@@ -24,12 +24,12 @@ This step is done when the folder is clean and you know the branch to fix and th
 
 ## 2. Merge the default branch in
 
+Unless this is a parent's branch, note the issue's `stage:` label (`gh issue view <N> --json labels`), then set its stage to `building` ([stages.md](../ship-issue/stages.md)).
+
 ```sh
 git switch <branch>
 git merge --no-commit origin/<default branch>
 ```
-
-Unless this is a parent's branch, note the issue's `stage:` label (`gh issue view <N> --json labels`), then set its stage to `building` ([stages.md](../ship-issue/stages.md)).
 
 `--no-commit` stops before committing even when the merge is clean, so the checks in step 3 run before anything is committed.
 
