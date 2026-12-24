@@ -1,0 +1,131 @@
+"""Tests for skills/workflow/ship-issue/stage.py.
+
+The script is run as a command, the way skills run it, with a fake `gh` first on
+PATH. The fake keeps its "repo" in a JSON file, so no real GitHub repo is touched.
+"""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parent.parent / "skills/workflow/ship-issue/stage.py"
+
+STAGE_LABELS = ["stage:planned", "stage:building", "stage:needs-you", "stage:in-review"]
+
+FAKE_GH = """
+import json, os, sys
+
+path = os.environ["FAKE_GH_STATE"]
+with open(path) as f:
+    state = json.load(f)
+args = sys.argv[1:]
+
+def fail(message):
+    print(message, file=sys.stderr)
+    sys.exit(1)
+
+def option(name):
+    return [args[i + 1] for i, arg in enumerate(args) if arg == name]
+
+if state["broken"]:
+    fail("HTTP 502: Bad Gateway")
+if args[0] == "api":
+    number = args[1].rsplit("/", 1)[1]
+    issue = state["issues"].get(number) or fail("HTTP 404: Not Found")
+    print(json.dumps(issue))
+    sys.exit(0)
+
+if args[:2] == ["issue", "edit"]:
+    issue = state["issues"][args[2]]
+    names = [label["name"] for label in issue["labels"]]
+    for label in option("--add-label"):
+        if label not in state["repo_labels"]:
+            fail(f"could not add label: '{label}' not found")
+        if label not in names:
+            names.append(label)
+    removed = [name for value in option("--remove-label") for name in value.split(",")]
+    issue["labels"] = [{"name": n} for n in names if n not in removed]
+elif args[:2] == ["label", "create"]:
+    if args[2] in state["repo_labels"] and "--force" not in args:
+        fail("label already exists")
+    if args[2] not in state["repo_labels"]:
+        state["repo_labels"].append(args[2])
+else:
+    fail(f"fake gh does not know: {args}")
+
+state["edits"] += 1
+with open(path, "w") as f:
+    json.dump(state, f)
+"""
+
+
+def issue(*labels, state="open", children=0, pull_request=False):
+    """An issue as GitHub's REST API returns it, cut to what the script reads."""
+    data = {
+        "state": state,
+        "labels": [{"name": name} for name in labels],
+        "sub_issues_summary": {"total": children},
+    }
+    if pull_request:
+        data["pull_request"] = {}
+    return data
+
+
+class StageTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        gh = self.folder / "gh"
+        gh.write_text(f"#!{sys.executable}\n{FAKE_GH}")
+        gh.chmod(0o755)
+        self.state_file = self.folder / "state.json"
+        self.github({})
+
+    def github(self, issues, repo_labels=STAGE_LABELS, broken=False):
+        """Set what the fake GitHub repo holds."""
+        self.state_file.write_text(json.dumps({
+            "issues": issues, "repo_labels": list(repo_labels),
+            "broken": broken, "edits": 0,
+        }))
+
+    def read(self):
+        return json.loads(self.state_file.read_text())
+
+    def labels(self, number):
+        return sorted(label["name"] for label in self.read()["issues"][str(number)]["labels"])
+
+    def stage(self, *args):
+        env = dict(os.environ, FAKE_GH_STATE=str(self.state_file),
+                   PATH=f"{self.folder}{os.pathsep}{os.environ['PATH']}")
+        return subprocess.run([sys.executable, str(SCRIPT), *args],
+                              env=env, capture_output=True, text=True)
+
+    def assert_ok(self, result):
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def assert_refused(self, result, reason):
+        """It failed, said why, and edited nothing."""
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn(reason, result.stderr)
+        self.assertEqual(self.read()["edits"], 0)
+
+
+class SetStage(StageTest):
+    def test_labels_a_new_issue_planned_and_keeps_its_other_labels(self):
+        self.github({"7": issue("bug")})
+        self.assert_ok(self.stage("set", "7", "planned"))
+        self.assertEqual(self.labels(7), ["bug", "stage:planned"])
+
+    def test_replaces_the_old_stage_label(self):
+        self.github({"7": issue("bug", "stage:planned")})
+        self.assert_ok(self.stage("set", "7", "building"))
+        self.assertEqual(self.labels(7), ["bug", "stage:building"])
+
+
+if __name__ == "__main__":
+    unittest.main()
