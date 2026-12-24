@@ -12,7 +12,7 @@ An issue's plan is the latest comment **by her login** whose first line is exact
 
 ## The handover
 
-An issue's handover is the latest comment **by her login** whose first line is exactly `## Handover`. Trusting someone else's would push or describe work that was never reviewed.
+An issue's handover is the latest comment **by her login** whose first line is exactly `## Handover`. Trusting someone else's would describe work that was never reviewed. The comment is read for what it says: whether a commit was reviewed is its [`handover` status](../ship-issue/review-status.md).
 
 ## Her comments
 

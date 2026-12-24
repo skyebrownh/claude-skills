@@ -36,11 +36,14 @@ My defaults. A project's own CLAUDE.md overrides anything here.
 - Commit on the issue's feature branch as the work goes, never on the default
   branch.
 - Push only once I approve (in chat, or with `/ship-issue` in projects that use it),
-  with one exception: a handover pushes its issue's branch and opens or updates its
-  PR without asking.
+  with one exception: a handover pushes its issue's branch (and, when it folds a
+  child into its parent, the parent's branch) and opens or updates its PR without
+  asking.
 - Never push to the default branch, merge a PR, or force-push without my explicit
   approval. If merging deploys, remind me before asking.
-- Ask before changing repo settings or deleting remote branches.
+- Ask before changing repo settings or deleting remote branches, with one
+  exception: a child's branch is deleted from GitHub without asking once it's
+  folded into its parent's branch (`/handover`, `/ship-issue`).
 
 ## Code style
 

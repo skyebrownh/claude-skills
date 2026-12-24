@@ -1,14 +1,14 @@
 ---
 name: handover
-description: Hand the committed work on an issue's branch over for Skye's review. Runs the project's checks and a fresh-eyes review, posts a `## Handover` comment on the issue that records the exact commit it covers, then pushes the branch and opens or updates its pull request. Use when a build is finished, after a round of revisions has been committed, or when Skye asks for a handover.
+description: Hand the committed work on an issue's branch over for Skye's review. Runs the project's checks and a fresh-eyes review, posts a `## Handover` comment on the issue that records the exact commit it covers, then pushes the branch, records a `handover` commit status on the reviewed commit and opens or updates its pull request. Use when a build is finished, after a round of revisions has been committed, or when Skye asks for a handover.
 argument-hint: "(no arguments; hands over the current branch)"
 ---
 
 # Hand over an issue's branch
 
-The work on this branch is built and committed. Your job is to check it, then hand it to Skye for review in a fixed format, posted on the issue, then publish it, so she reviews on the pull request. The comment records the commit it covers, so `/ship-issue` can tell, from any session, whether the review is still current.
+The work on this branch is built and committed. Your job is to check it, then hand it to Skye for review in a fixed format, posted on the issue, then publish it, so she reviews on the pull request. Publishing records a commit status on the reviewed commit ([review-status.md](../ship-issue/review-status.md)), so any session can tell whether the branch has moved since. The comment is for reading.
 
-**This pushes without asking:** the issue's branch and its pull request only. For a child of a "one PR" parent it instead folds the branch into the parent's and deletes it, which may open the parent's PR. It never pushes the default branch, force-pushes or merges.
+**This pushes without asking:** the issue's branch and its pull request. For a child of a "one PR" parent it also folds the branch into the parent's, pushes the parent's branch and deletes the child's, here and on GitHub, which may open the parent's PR. It never pushes the default branch, force-pushes or merges.
 
 Check everything first, and stop at the first problem, saying what's wrong and what to do. Put each step below on the task list.
 
@@ -61,7 +61,7 @@ This step is done when every in-plan Fix finding is fixed, with its commit's sho
 
 ## 4. Write the handover
 
-Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after any fixes. Publishing checks it against the branch, so a later commit makes this handover stale. Fill in this format:
+Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after any fixes. Publishing records the status on it, after checking it's still the branch tip. Fill in this format:
 
 ````markdown
 ## Handover
@@ -131,8 +131,8 @@ This step is done when the comment is posted and you have its link.
 
 ## 6. Publish it, then hand back
 
-Follow [publishing.md](../ship-issue/publishing.md). It pushes the branch and opens or updates its PR, as a draft while anything is under Needs you, or folds a child into its "one PR" parent's branch. A push that fails, or a check before pushing that doesn't pass, doesn't undo the handover: report why.
+Follow [publishing.md](../ship-issue/publishing.md). It pushes the branch, records the status and opens or updates its PR, as a draft while anything is under Needs you, or folds a child into its "one PR" parent's branch. A push that fails, or a check before pushing that doesn't pass, leaves the comment posted but no status, so nothing treats the commit as reviewed: report why, and that running `/handover` again retries.
 
 This step is done when the branch is published, or you know why it wasn't.
 
-Hand back in one short paragraph: "Handover posted: <link>. Checks: <passed, N tests>. Needs you: <N items, or None>. PR: <link> (draft or ready)." In place of the PR, say what happened: folded into the parent's branch (with which children are left, or, after the last one, the parent's PR link and draft or ready), kept on its branch for the open items, or not pushed and why. Add anything step 0 found missing as a last sentence. Then stop: Skye reviews, and asks for revisions, or runs `/merge <PR#>`.
+Hand back in one short paragraph: "Handover posted: <link>. Checks: <passed, N tests>. Needs you: <N items, or None>. PR: <link> (draft or ready)." In place of the PR, say what happened: folded into the parent's branch (with which children are left, or, after the last one, the parent's PR link and draft or ready), pushed and kept on its own branch for the open items, not pushed (so no status was recorded) and why, or pushed with the status not recorded and why. Add anything step 0 found missing as a last sentence. Then stop: Skye reviews, and asks for revisions, or runs `/merge <PR#>`.

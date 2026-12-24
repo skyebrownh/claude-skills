@@ -7,7 +7,7 @@ argument-hint: "[<N> …] (none: the current branch's issue)"
 
 # Ship issues' branches
 
-Skye typed `/ship-issue $ARGUMENTS`. **That is her approval to push** each issue's branch and open or update its pull request, or, for a child whose parent ships as one PR, to fold its branch into the parent's branch. A passing handover does this by itself, so this command is for retrying a push that failed, folding a child that still has items under Needs you, or shipping a branch by hand. **Never merge.** Merging can deploy, and it needs `/merge` or her OK in chat.
+Skye typed `/ship-issue $ARGUMENTS`. **That is her approval to push** each issue's branch and open or update its pull request, or, for a child whose parent ships as one PR, to fold its branch into the parent's branch. A passing handover does this by itself, so this command is for opening a PR that didn't open, folding a child that still has items under Needs you, or shipping a reviewed branch by hand. A push that failed recorded no review status, so `handover` retries that, not this. **Never merge.** Merging can deploy, and it needs `/merge` or her OK in chat.
 
 The approval arrives as a typed command, possibly in a new session, so **check everything first**. Stop at the first problem, say what's wrong and what to do, and don't fix problems silently. Put each step below on the task list.
 
@@ -57,12 +57,12 @@ Then, before looking for any branch:
 ### For every issue that isn't a parent
 
 - **Its branch:** the local branch matching `<N>-*` (`git branch --list '<N>-*'`). **None:** stop, because there's nothing committed to ship. **More than one:** ask which.
-- **Its handover,** as [finding-the-plan.md](../plan-issue/finding-the-plan.md) defines it. Its **Covers** line names a commit id (older handovers give a short and a full one; use the full one, which can't be ambiguous). Expand it with `git rev-parse --verify --quiet '<id>^{commit}'`, and compare the result with `git rev-parse <branch>`.
-  - **No handover comment:** stop. Without one there's no sign Skye reviewed the work. Offer to run `/handover`, and wait for her to review it and run `/ship-issue` again.
-  - **It doesn't expand** (no output: the commit isn't here, or the short id matches several): stop, and offer to run `/handover` again, so the new comment names a commit git can find.
-  - **It covers another commit:** stop. The branch has moved on since the handover, so Skye may not have seen the newest commits. Offer to run `/handover` again.
+- **Its review:** the branch tip (`git rev-parse <branch>`) must have passed ([review-status.md](review-status.md)). If it hasn't, stop, and offer `handover`, then wait for her to review it and run `/ship-issue` again. Without a passing status there's no sign the work was reviewed.
+- **Its handover comment,** as [finding-the-plan.md](../plan-issue/finding-the-plan.md) defines it, which the PR description is written from. None: stop, and offer `handover`.
 
-Only the comment counts, never this conversation, so `/ship-issue` works the same from any session.
+**For a parent whose branch has commits of its own** (`git log --oneline origin/<default branch>..<P's branch>` prints something), its tip must have passed too: the same check, with the same offer. A branch with none yet gets its first status from its first fold.
+
+Only the status and comment on GitHub count, never this conversation, so `/ship-issue` works the same from any session.
 
 ### Open PRs and conflicts between branches
 
@@ -93,7 +93,7 @@ This step is done when every branch passes and this folder is back on its branch
 
 ## 4. Publish each issue, in order
 
-Follow [publishing.md](publishing.md) for each one. Steps 0 to 3 above are the by-hand checks: the handover covers the tip, the checks pass, and conflicts between branches are named.
+Follow [publishing.md](publishing.md) for each one. Steps 0 to 3 above are the by-hand checks: the tip has passed review, the checks pass, and conflicts between branches are named.
 
 This step is done when every issue to fold is folded, and every other branch is pushed and has a PR open.
 

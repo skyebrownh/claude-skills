@@ -67,8 +67,8 @@ Merge <default branch> into <branch>
 Co-Authored-By: <the co-author line>
 ```
 
-Then follow `handover` on this branch. It posts a new `## Handover` comment covering the merge commit, which replaces the old one.
+Then follow `handover` on this branch. It posts a new `## Handover` comment covering the merge commit, which replaces the old one, and publishing it records the review status on that commit.
 
 Switch back: `git switch <the branch you noted>`, so the folder ends where Skye left it.
 
-This step is done when the handover is posted and the folder is back on the branch you noted. Tell Skye the handover's link, and whether the fix was pushed. If it wasn't, say why, and that `/ship-issue <N>` retries it.
+This step is done when the handover is posted and the folder is back on the branch you noted. Tell Skye the handover's link, and whether the fix was pushed. If it wasn't, say why, and that running `handover` on the branch again retries it.

@@ -1,6 +1,6 @@
 # `/handover`
 
-Hands the committed work on an issue's branch over for your review. It runs the project's checks and a `fresh-eyes` review, posts a `## Handover` comment on the issue that names the exact commit it covers, then pushes the branch and opens or updates its pull request, so you review there.
+Hands the committed work on an issue's branch over for your review. It runs the project's checks and a `fresh-eyes` review, posts a `## Handover` comment on the issue that names the exact commit it covers, then pushes the branch, records a `handover` commit status on the reviewed commit and opens or updates its pull request, so you review there.
 
 For the exact steps, see its [SKILL.md](../../skills/workflow/handover/SKILL.md).
 
@@ -18,9 +18,9 @@ Claude may start it itself, because the comment and the pull request are both re
 2. It runs every check from `.claude/workflow.md`. If one fails, it stops and posts nothing, because a handover says the work is ready.
 3. It runs `fresh-eyes`, and fixes in-plan findings, one commit each.
 4. It posts the handover on the issue without asking, and doesn't show the text in chat. Chat gets a short hand-back: the comment's link, the checks result, how many items are under **Needs you**, and anything missing from `.claude/workflow.md`. You review the comment after it's posted.
-5. It publishes the branch: pushes it and opens the PR, or updates the open one, rewriting its description from this handover. The PR is a **draft** (GitHub won't merge it) while anything is under Needs you, and ready otherwise. A child of a "one PR" parent is folded into the parent's branch instead, once nothing needs you, and the last fold opens the parent's PR.
+5. It publishes the branch: pushes it, records the commit status and opens the PR, or updates the open one, rewriting its description from this handover. The PR is a **draft** (GitHub won't merge it) while anything is under Needs you, and ready otherwise. A child of a "one PR" parent is pushed, then folded into the parent's branch once nothing needs you. Each fold pushes the parent's branch and deletes the child's, here and on GitHub, and the last one opens the parent's PR.
 
-Failing checks push nothing. Neither does an open blocker, two branches for one issue, or a branch on GitHub with commits yours lacks: the handover is still posted, and says why it wasn't pushed. `/ship-issue <N>` retries. If you accept a draft's open items without new commits, click **Ready for review** on GitHub or ask Claude to.
+Failing checks push nothing. Neither does an open blocker, two branches for one issue, or a branch on GitHub with commits yours lacks: the comment is still posted, but no status is recorded, and you're told why. Running `/handover` again retries. If you accept a draft's open items without new commits, click **Ready for review** on GitHub or ask Claude to.
 
 The handover has a fixed shape: **Branch**, **Covers** (the commit), **Compared with** (the base), what changed (a line per file), test results, the review's findings, and manual test steps.
 
@@ -36,7 +36,7 @@ A finding that needs new behaviour, outside the plan, isn't fixed. It goes under
 
 ## Gotchas
 
-- **A later commit makes the handover stale.** `/ship-issue` checks that the latest handover's **Covers** commit is the branch tip. If anything was committed since, run `/handover` again.
+- **A later commit hasn't been reviewed.** It has no status, so folding, `/ship-issue` and `/merge` stop until you run `/handover` again.
 - **Run it again rather than editing a comment.** The latest `## Handover` you posted on the issue is the one that counts, and anyone else's is ignored.
 - **Files are plain paths, not links.** The comment is posted before anything is pushed, so a GitHub link could be broken.
 - **Hand edits to a PR description are lost** at the next handover, which rewrites it.
@@ -44,6 +44,6 @@ A finding that needs new behaviour, outside the plan, isn't fixed. It goes under
 
 ## Why it works this way
 
-- **The comment names its commit,** so `/ship-issue` can tell from any session whether the branch has moved since you reviewed it: [handovers on the issue](../../decisions/2026-10-15-215515-handovers-on-the-issue.md).
+- **A commit status marks what was reviewed,** so any session can tell whether the branch has moved since, without reading comments for it: [reviews as commit statuses](../../decisions/2026-12-23-214049-reviews-as-commit-statuses.md).
 - **Needs you, Fixed and Dropped,** with each answer on its own line and an emoji to find it by: [clearer reports](../../decisions/2026-10-16-194758-clearer-reports.md).
-- **The handover is on the issue only,** because the comment is the record `/ship-issue` reads and a copy in chat is noise: [handover on the issue only](../../decisions/2026-10-22-205439-handover-on-the-issue-only.md).
+- **The handover is on the issue only,** because the comment is the record the PR description is written from and a copy in chat is noise: [handover on the issue only](../../decisions/2026-10-22-205439-handover-on-the-issue-only.md).

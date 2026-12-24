@@ -32,7 +32,7 @@ This step is done when every check passes.
 
 ## 2. Ask one subagent
 
-Start one subagent with `subagent_type: Explore`, so the issues' bodies and comments stay out of this conversation. Subagents can't open this skill's files, so paste into its prompt this brief, filled in, followed by the whole of [finding-the-parent.md](../ship-issue/finding-the-parent.md), which the brief calls "the parent steps", and of [finding-the-plan.md](../plan-issue/finding-the-plan.md), "the comment rules". Pasting them, rather than restating them, keeps parents, plans and handovers read exactly as `/ship-issue` and `/build` read them.
+Start one subagent with `subagent_type: Explore`, so the issues' bodies and comments stay out of this conversation. Subagents can't open this skill's files, so paste into its prompt this brief, filled in, followed by the whole of [finding-the-parent.md](../ship-issue/finding-the-parent.md), which the brief calls "the parent steps", of [finding-the-plan.md](../plan-issue/finding-the-plan.md), "the comment rules", and of [review-status.md](../ship-issue/review-status.md), "the status rules". Pasting them, rather than restating them, keeps parents, comments and reviews read exactly as `/ship-issue` and `/build` read them.
 
 > In the git repo at <absolute path of the repo root>, whose default branch is <default branch>, recommend which open issue to work on next. Run every command from that folder.
 >
@@ -49,6 +49,7 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 >
 > | Parent's stage | How it's recognised | Command |
 > |---|---|---|
+> | needs a handover | the branch has commits beyond the default branch, and its tip hasn't passed | `git switch <branch>`, then `/handover` |
 > | draft, waiting on Skye | a draft PR from a `<N>-*` branch | review the PR's Needs you items |
 > | ready to merge | an open PR from a `<N>-*` branch that isn't a draft | `/merge <PR#>` |
 > | children to finish | an open child isn't folded yet | none: list that child instead, staged as usual |
@@ -65,14 +66,16 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 >
 > An issue with blocked_by above 0 goes after its open blockers, apart from folded siblings (`gh api repos/{owner}/{repo}/issues/<N>/dependencies/blocked_by --jq '.[] | select(.state == "open") | "#\(.number) \(.title)"'`). If a blocker isn't on the shortlist, it takes the blocked issue's place. Children of the same parent always keep the parent's order between them, even when a later one is already started, because the parent's order is the plan for that work.
 >
-> **Pass 2, shortlist only.** Read each one's comments (`gh issue view <N> --json comments`), and give it a stage. Find the plan and the handover as the comment rules below say. A handover's **Covers** line names a commit (older handovers give a short and a full id; use the full one): expand it with `git rev-parse --verify --quiet '<id>^{commit}'` and compare with `git rev-parse <branch>`.
+> **Pass 2, shortlist only.** Read each one's comments (`gh issue view <N> --json comments`), and give it a stage. Find the plan as the comment rules below say. For an issue with a branch, check whether its tip (`git rev-parse <branch>`, or `origin/<branch>` with no local one) passed, as the status rules below say. Check only: never record a status.
+>
+> Its stage is the first row that fits:
 >
 > | Stage | How it's recognised | Command |
 > |---|---|---|
 > | needs a plan | no plan comment | `/plan-issue N` |
 > | ready to build | a plan, no `N-*` branch | `/build N` |
-> | being built | an `N-*` branch, no handover covering its tip | finish the build, then `/handover` |
-> | not pushed | the latest handover covers the branch tip, and no PR | review it, then `/ship-issue N` |
+> | being built | an `N-*` branch with no commits of its own (beyond the parent's branch for a child of a `one PR` parent, else the default branch), or a tip that hasn't passed | finish the build, then `/handover` |
+> | reviewed, no PR | a tip that passed, and no PR | review it, then `/ship-issue N` |
 > | draft, waiting on Skye | a draft PR from the `N-*` branch | review the PR's Needs you items |
 > | ready to merge | an open PR from the `N-*` branch that isn't a draft | `/merge <PR#>` |
 >
