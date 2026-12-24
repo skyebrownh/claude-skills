@@ -113,7 +113,7 @@ Creating an issue can't be undone quietly: it's public at once, and can only be 
 
 **A command fails:** stop. Report what was created so far, with links, and what wasn't, and ask Skye how to carry on, rather than retrying, which could create an issue twice.
 
-This step is done when every issue, Children-list edit and comment exists on GitHub, and you have each link.
+This step is done when every issue, Children-list edit and comment exists on GitHub, each new parent has no stage, and you have each link.
 
 ## 8. Hand back
 

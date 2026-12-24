@@ -101,7 +101,7 @@ When the plan is done, follow `handover`, then go to step 5.
 
    `tdd`'s SKILL.md is at `../../guides/tdd/SKILL.md` from this skill's folder. Give its absolute path, because the subagent can't open this skill's files by name.
 
-This step is done when every issue's work is committed on its branch, or you know why it stopped.
+This step is done when every issue is labelled `stage:building` (or you know why not) and its work is committed on its branch, or you know why it stopped.
 
 ## 4. Hand over each branch (several issues)
 
@@ -131,4 +131,4 @@ A round is a build, so before its first change set the issue's stage to `buildin
 - **On another branch:** make the change in this folder too. Worktrees are only for step 3's parallel builds. First check `git status --porcelain`: if it prints anything, stop and ask Skye what it is, because switching would carry it along. Then note the current branch, `git switch <branch>`, make the change, commit it, follow `handover`, and `git switch` back to the branch you noted.
 - **A conflict with the default branch** (its PR is `CONFLICTING`, often after a sibling merged): that's a round too. Follow [fixing-conflicts.md](../merge/fixing-conflicts.md).
 
-A round is done when its commits are on the branch and the new handover is posted.
+A round is done when its stage was set, its commits are on the branch and the new handover is posted.
