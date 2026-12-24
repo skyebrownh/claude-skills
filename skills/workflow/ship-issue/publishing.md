@@ -1,18 +1,20 @@
 # Publishing a handed-over branch
 
-Pushing a branch and opening its pull request, or folding a child into its parent's branch. Two skills follow this file, so the steps can't drift apart: `handover`, once its comment is posted, and `/ship-issue`, for retrying a push that failed or shipping a branch by hand. Put each step below on the task list.
+Pushing a branch, recording its review status and opening its pull request, or folding a child into its parent's branch. Two skills follow this file, so the steps can't drift apart: `handover`, once its comment is posted, and `/ship-issue`, for retrying a push that failed or shipping a branch by hand. Put each step below on the task list.
 
-**What this may do:** push an issue's branch, open or update its pull request, and fold a child into its parent's branch. **Never** push the default branch, force-push or merge: merging can deploy, and it needs `/merge` or Skye's OK in chat.
+**What this may do:** push an issue's branch, record its status, open or update its pull request, and fold a child into its parent's branch, which pushes the parent's branch and deletes the child's on GitHub. **Never** push the default branch, force-push or merge: merging can deploy, and it needs `/merge` or Skye's OK in chat.
 
-You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest handover ([finding-the-plan.md](../plan-issue/finding-the-plan.md) says which comments count, for #P and children too), which must cover the branch tip. A parent's branch is the exception: right after a fold it needs none of its own, because the children's handovers cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
+You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest handover comment ([finding-the-plan.md](../plan-issue/finding-the-plan.md) says which comments count, for #P and children too). A parent's branch needs no comment of its own right after a fold, because the children's cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
+
+**The commit being published must be reviewed.** From `handover`, it's the branch tip, which must still be the commit this run reviewed: if it has moved, run `handover` again. From `/ship-issue`, it must have passed ([review-status.md](review-status.md)).
 
 ## 1. Check before pushing
 
 Push or fold nothing, and say why, if:
 
-- **It's a parent's branch with unreviewed commits:** a commit that isn't a fold (its subject is no child's title), made after the commit #P's latest `## Handover` covers, or, with no handover, after the default branch (`git log --format='%h %s' <that>..<P's branch>`). It's a fix or a merge nobody has reviewed, even with a fold on top: run `handover` on the branch.
+- **It's a parent's branch that nobody reviewed:** from `/ship-issue`, its tip hasn't passed ([review-status.md](review-status.md)). A commit made since the last fold or handover is a fix or a merge nobody has reviewed: run `handover` on the branch.
 - **The issue is blocked by an open issue,** or **more than one branch matches `<N>-*`.** Step 2 of [SKILL.md](SKILL.md) has both checks, including which sibling blockers don't count. The link says this work depends on the other landing first, and with two branches there's no telling which one is meant.
-- **GitHub's copy of the branch has commits this one lacks.** It was pushed from somewhere else, so a push would be refused, and forcing it would throw that work away. Check the branch you're about to push (for a fold, the parent's branch has nothing on GitHub until its PR opens):
+- **GitHub's copy of the branch has commits this one lacks.** It was pushed from somewhere else, so a push would be refused, and forcing it would throw that work away. Check every branch you're about to push (for a fold, the child's and the parent's):
 
   ```sh
   git fetch origin
@@ -20,7 +22,7 @@ Push or fold nothing, and say why, if:
   git merge-base --is-ancestor origin/<branch> <branch> # fails: GitHub is ahead
   ```
 
-For a blocker, ship it first. For two branches, ask Skye which is meant. For GitHub being ahead, bring those commits in (`git switch <branch> && git pull --ff-only`, then switch back). Then `/ship-issue <N>`.
+For a blocker, ship it first. For two branches, ask Skye which is meant. For GitHub being ahead, bring those commits in (`git switch <branch> && git pull --ff-only`, then switch back). Then run `handover` again, or `/ship-issue <N>` if the tip has already passed.
 
 This step is done when every check passes.
 
@@ -43,10 +45,10 @@ This step is done when you know which the PR should be.
 | The branch is | What to do |
 | --- | --- |
 | a single issue, or a child of a "one PR per child" parent | Push it (below), then step 4. |
-| a child of a "one PR" parent, with Needs you "None" | [parent-pr.md](parent-pr.md), "Fold a child". |
-| a child of a "one PR" parent, with open items, from `handover` | Nothing. The branch stays until they're resolved, or Skye runs `/ship-issue <C>` to fold it as it is. |
+| a child of a "one PR" parent, with Needs you "None" | Push it (below), then [parent-pr.md](parent-pr.md), "Fold a child". |
+| a child of a "one PR" parent, with open items, from `handover` | Push it (below), and stop there. The branch stays until they're resolved, or Skye runs `/ship-issue <C>` to fold it as it is. |
 | a child of a "one PR" parent, from `/ship-issue` | Fold it: she typed the command, so open items are her call. |
-| the parent's own branch | [parent-pr.md](parent-pr.md), "Open or update the parent PR". |
+| the parent's own branch | From `handover`, push it (below) first, even with children still to fold. Then [parent-pr.md](parent-pr.md), "Open or update the parent PR". |
 
 ```sh
 git push -u origin <branch>
@@ -54,13 +56,17 @@ git push -u origin <branch>
 
 `-u` sets the branch's upstream, so it tracks its own branch on GitHub. A push to a branch with an open PR adds the new commits to it.
 
-**The push fails:** report what git said, and stop. Never force it. `/ship-issue <N>` retries once the cause is fixed.
+**From `handover`, record the status** on the pushed tip ([review-status.md](review-status.md)), straight after the push. `/ship-issue` records none, because it reviews nothing.
+
+**The push fails:** report what git said, and stop, recording nothing. Never force it. Once the cause is fixed, running `handover` again retries.
 
 **Steps 4 and 5 are for a push only.** After a fold, or with the branch left alone, stop here. (A fold that was the last one goes on to them for the parent, as parent-pr.md says.)
 
-This step is done when the branch is pushed, folded, or left alone with its reason.
+This step is done when the branch is pushed with its status, or folded, or you know why not.
 
 ## 4. Create or update the pull request
+
+**The branch tip must have passed** ([review-status.md](review-status.md)). If it hasn't, open and update nothing, and say why.
 
 Look for one already open: `gh pr list --head <branch> --state open --json number,url,isDraft`.
 
