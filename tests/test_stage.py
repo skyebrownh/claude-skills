@@ -127,5 +127,54 @@ class SetStage(StageTest):
         self.assertEqual(self.labels(7), ["bug", "stage:building"])
 
 
+class Moves(StageTest):
+    def test_allows_each_move_and_leaves_one_stage(self):
+        moves = {
+            "planned": [None, "building", "needs-you", "in-review"],
+            "building": ["planned", "needs-you", "in-review"],
+            "needs-you": ["planned", "building", "in-review"],
+            "in-review": ["planned", "building", "needs-you"],
+        }
+        for new, olds in moves.items():
+            for old in olds:
+                with self.subTest(old=old, new=new):
+                    self.github({"7": issue(*([f"stage:{old}"] if old else []))})
+                    self.assert_ok(self.stage("set", "7", new))
+                    self.assertEqual(self.labels(7), [f"stage:{new}"])
+
+    def test_refuses_to_build_or_review_an_unplanned_issue(self):
+        for new in ["building", "needs-you", "in-review"]:
+            with self.subTest(new=new):
+                self.github({"7": issue("bug")})
+                self.assert_refused(self.stage("set", "7", new), "isn't planned")
+
+    def test_setting_the_current_stage_again_edits_nothing(self):
+        self.github({"7": issue("stage:building")})
+        self.assert_ok(self.stage("set", "7", "building"))
+        self.assertEqual(self.read()["edits"], 0)
+
+    def test_an_issue_with_two_stages_ends_with_one(self):
+        self.github({"7": issue("stage:planned", "stage:building")})
+        self.assert_ok(self.stage("set", "7", "building"))
+        self.assertEqual(self.labels(7), ["stage:building"])
+
+
+class Refusals(StageTest):
+    def test_refuses_an_unknown_stage(self):
+        self.github({"7": issue("stage:planned")})
+        self.assert_refused(self.stage("set", "7", "done"), "Unknown stage")
+
+    def test_refuses_issues_that_get_no_stage(self):
+        cases = {
+            "closed": issue("stage:planned", state="closed"),
+            "parent": issue(children=2),
+            "pull request": issue(pull_request=True),
+        }
+        for reason, data in cases.items():
+            with self.subTest(reason):
+                self.github({"7": data})
+                self.assert_refused(self.stage("set", "7", "planned"), reason)
+
+
 if __name__ == "__main__":
     unittest.main()

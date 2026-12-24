@@ -9,6 +9,11 @@ import subprocess
 import sys
 
 PREFIX = "stage:"
+STAGES = ["planned", "building", "needs-you", "in-review"]
+
+
+class Refused(Exception):
+    """A change the script won't make, with the reason."""
 
 
 def gh(*args):
@@ -19,10 +24,35 @@ def stage_labels(issue):
     return [label["name"] for label in issue["labels"] if label["name"].startswith(PREFIX)]
 
 
+def read_issue(number):
+    return json.loads(gh("api", f"repos/{{owner}}/{{repo}}/issues/{number}"))
+
+
+def check_takes_a_stage(number, issue):
+    # The issues API also answers for pull requests.
+    if "pull_request" in issue:
+        raise Refused(f"#{number} is a pull request, and only issues have stages.")
+    # A closed issue keeps its last label: being closed already says it's done.
+    if issue["state"] != "open":
+        raise Refused(f"#{number} is closed, so its stage no longer changes.")
+    if issue["sub_issues_summary"]["total"] > 0:
+        raise Refused(f"#{number} is a parent, which holds no work of its own.")
+
+
 def set_stage(number, stage):
-    issue = json.loads(gh("api", f"repos/{{owner}}/{{repo}}/issues/{number}"))
+    if stage not in STAGES:
+        raise Refused(f"Unknown stage '{stage}'. The stages are: {', '.join(STAGES)}.")
+    issue = read_issue(number)
+    check_takes_a_stage(number, issue)
     new = PREFIX + stage
-    old = [name for name in stage_labels(issue) if name != new]
+    current = stage_labels(issue)
+    # Nothing can be built or reviewed before it's planned. Every other move is
+    # real: a replan goes back to planned, and a revision back to building.
+    if not current and stage != "planned":
+        raise Refused(f"#{number} isn't planned, so it can't be {stage}.")
+    if current == [new]:
+        return
+    old = [name for name in current if name != new]
     # One command adds and removes, so an issue never holds two stages.
     edit = ["issue", "edit", number, "--add-label", new]
     if old:
@@ -32,7 +62,10 @@ def set_stage(number, stage):
 
 def main(args):
     _command, number, stage = args
-    set_stage(number, stage)
+    try:
+        set_stage(number, stage)
+    except Refused as refusal:
+        sys.exit(f"Refused: {refusal}")
 
 
 if __name__ == "__main__":
