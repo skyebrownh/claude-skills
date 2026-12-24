@@ -101,7 +101,7 @@ git merge-tree --write-tree <P's branch> <branch> | head -n 1   # the same tree 
 git rev-parse '<P's branch>^{tree}'
 ```
 
-Run it for the local branch and for `origin/<branch>`, delete each one that passes (`git branch -D`, `git push origin --delete`), and name any you keep.
+Run it for the local branch and for `origin/<branch>`, delete each one that passes (`git branch -D`, `git push origin --delete`), set that child's stage to `in-review` ([stages.md](stages.md)), and name any you keep.
 
 This step is done when #P's PR is open, its link is reported, and each leftover branch is deleted or named.
 
