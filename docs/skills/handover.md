@@ -30,7 +30,7 @@ The handover has a fixed shape: **Branch**, **Covers** (the commit), **Compared 
 
 - **Needs you** comes first, because it's what you act on. Each has a ➡️ **Recommend** line.
 - **Fixed:** in-plan findings Claude fixed, each as its own commit, with a ✅ line saying how and why, and the commit's short id. A separate commit lets you revert one fix on its own.
-- **Dropped:** findings Claude judged wrong, each with why, so you can overrule the judgement.
+- **Dropped:** findings Claude judged wrong, and repeats it isn't merging, each with why, so you can overrule the judgement.
 
 A finding that needs new behaviour, outside the plan, isn't fixed. It goes under Needs you, recommending a new issue, so the plan you approved stays the plan that was built and the idea isn't lost.
 
