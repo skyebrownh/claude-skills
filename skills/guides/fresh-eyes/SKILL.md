@@ -94,7 +94,7 @@ Sort every finding you keep into one bucket, each with `file:line` or a section 
 - **Fix:** a real problem with correctness, a breach of CLAUDE.md, a missing or wrong criterion, or a clear-cut repeat. It would block the PR. Give it a **Suggested fix:** what to change, so whoever acts on it doesn't have to work that out again.
 - **Needs you:** a fair point, but it may not be worth fixing now, so it's Skye's call. Say the trade-off, and give a **Recommend:** line with what you'd do.
 
-A finding that's true but needs nothing from Skye isn't reported: if it's worth her attention, it's Needs you.
+A finding that's true but needs nothing from Skye isn't reported: if it's worth her attention, it's Needs you. Repeats are the exception, judged by their own rule above.
 
 Drop findings you judge wrong, and repeats that aren't clear-cut, with a one-line note each on why, so Skye can overrule you.
 
