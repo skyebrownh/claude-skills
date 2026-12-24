@@ -36,7 +36,7 @@ A handover's **Needs you** holds what Skye still has to decide. A **draft** pull
 A parent's PR is a draft if any handover that **counts** lists an item:
 
 - **#P has no handover of its own:** each folded child's latest one counts.
-- **It has one:** its latest counts, because it reviewed the whole branch. It carries over whatever was still open (see `handover`), so it replaces the handover of every child folded before it, and an item fixed on #P's branch stops holding the PR in draft. A child folded after the commit it covers still counts too: run step 4 of [finding-the-parent.md](finding-the-parent.md) with that commit in place of the default branch. Expand the commit first, as step 2 of [SKILL.md](SKILL.md) does: if it doesn't resolve, stop and offer `handover` again, because an empty result would wrongly read as no later children.
+- **It has one:** its latest counts, because it reviewed the whole branch. It carries over whatever was still open (see `handover`), so it replaces the handover of every child folded before it, and an item fixed on #P's branch stops holding the PR in draft. A child folded after the commit it covers still counts too: run step 4 of [finding-the-parent.md](finding-the-parent.md) with that commit in place of the default branch. Expand the commit first, with `git rev-parse --verify --quiet '<id>^{commit}'`: if it doesn't resolve, stop and offer `handover` again, because an empty result would wrongly read as no later children.
 
 This step is done when you know which the PR should be.
 
