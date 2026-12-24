@@ -42,4 +42,6 @@ python3 <path to stage.py> set <N> <stage>     # only when its stage is past pla
 
 **`create-labels` fails** (no GitHub repo yet, or no access): stop and report it. For a migration, leave **Process version** as it was, so the project still reads as behind.
 
+**A `set` fails:** stop and report it, naming the issues not yet labelled. Leave **Process version** as it was here too: running `setup-project` again skips the issues already labelled.
+
 This step is done when the four labels exist and each issue on the list has its label.
