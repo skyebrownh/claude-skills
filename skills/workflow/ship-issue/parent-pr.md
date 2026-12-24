@@ -73,11 +73,13 @@ git branch -D <C's branch>               # -D, because git doesn't count a squas
 
 `git switch --detach` leaves a worktree on no branch, so #C's branch can be deleted, and #P's is free for the next sibling. In Skye's own folder, if you started on #C's branch, switch to #P's instead.
 
+Set #C's stage to `in-review` ([stages.md](stages.md)): its work is waiting on the parent's PR, whatever was open before.
+
 Deleting both is safe: the work is now the fold commit, which is on GitHub. **GitHub's copy is at another commit:** leave it, and name it in the report, because it holds work the fold doesn't.
 
 **Every child is now folded:** carry on to "Open or update the parent PR". **Some aren't:** open no PR yet.
 
-This step is done when `git log --oneline -1 <P's branch>` shows the fold, it's pushed with its status, and #C's branch is gone, here and on GitHub. Report it, and list each child that still has no fold.
+This step is done when `git log --oneline -1 <P's branch>` shows the fold, it's pushed with its status, #C is `stage:in-review`, and #C's branch is gone, here and on GitHub. Report it, and list each child that still has no fold.
 
 ## Later fixes
 
@@ -85,7 +87,7 @@ Once a child is folded, a change to its work is an ordinary commit on #P's branc
 
 ## Open or update the parent PR
 
-**A child is neither folded nor closed:** open no PR, and list each one, with what it's waiting on: a build, a handover, or open items. A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
+**A child is neither folded nor closed:** open no PR, and list each one, with what it's waiting on, as its stage label says ([stages.md](stages.md)). A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
 
 Then:
 
@@ -99,7 +101,7 @@ git merge-tree --write-tree <P's branch> <branch> | head -n 1   # the same tree 
 git rev-parse '<P's branch>^{tree}'
 ```
 
-Run it for the local branch and for `origin/<branch>`, delete each one that passes (`git branch -D`, `git push origin --delete`), and name any you keep.
+Run it for the local branch and for `origin/<branch>`, delete each one that passes (`git branch -D`, `git push origin --delete`), set that child's stage to `in-review` ([stages.md](stages.md)), and name any you keep.
 
 This step is done when #P's PR is open, its link is reported, and each leftover branch is deleted or named.
 
@@ -111,4 +113,4 @@ Changes to publishing.md step 4 for a parent PR:
 - **Differences from the approved plan:** for each child that has a plan ([finding-the-plan.md](../plan-issue/finding-the-plan.md)).
 - **Acceptance criteria:** a `### #C <child title>` heading for each child, with its checklist copied word for word and ticked where done.
 - **How to test:** a `### #C <child title>` heading for each child, with the manual test steps from its latest handover comment, then #P's own, if it has a handover.
-- **Title:** the parent's title. If **Pull requests** says to copy the milestone and labels, use the parent's milestone, and every label from the parent and its children.
+- **Title:** the parent's title. If **Pull requests** says to copy the milestone and labels, use the parent's milestone, and every label from the parent and its children except `stage:` ones.

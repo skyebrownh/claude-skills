@@ -17,7 +17,7 @@ For changes after a handover, just ask in chat. Those are revisions, not a new `
 
 1. It checks every issue before building any, and stops at the first problem: uncommitted changes in this folder, an issue with no plan, a parent issue (build its children instead), or an issue blocked by one still open.
 2. It names each branch `<N>-<slug>`, starting from GitHub's copy of the default branch, or from the parent's branch for a child of a "one PR" parent.
-3. It builds the plan test-first with `tdd`, committing after each green slice.
+3. It labels the issue `stage:building`, and builds the plan test-first with `tdd`, committing after each green slice.
 4. It runs `/handover` for each branch, which posts a `## Handover` comment on the issue.
 5. It reports each branch, its tip commit, the handover link and the PR, then stops for your review.
 
@@ -26,12 +26,14 @@ With several issues, Claude starts one subagent per issue. The subagents only bu
 ## Decisions it asks you about
 
 - **You've commented since the latest plan:** it shows the comment and asks whether to replan or build as is.
-- **A branch or worktree already exists** for an issue: carry on from it, or not. It may hold a build that stopped part-way.
+- **A branch or worktree already exists** for an issue: carry on from it, or not. It may hold a different piece of work. An issue labelled `stage:building` isn't asked about: it's a build that stopped, so it's resumed.
 - **Several plans change the same file:** it shows you each shared file, the section each plan changes, and where each issue should add new entries. You can stop it there if you'd rather build them one at a time.
 
 ## Gotchas
 
-- **Commit or stash first.** It won't start with uncommitted or untracked files in this folder, because switching branches would carry them along.
+- **Commit or stash first.** It won't start with uncommitted or untracked files in this folder, because switching branches would carry them along. The exception is resuming one issue whose branch is checked out here: those changes are its own.
+- **A build that died** stays `stage:building`. Type `/build <N>` again to resume it.
+- **Revisions** move the issue back to `stage:building` until the new handover is published.
 - **One issue blocking another** in the same `/build` stops it. Build the blocker first, then the other once the blocker has landed.
 - **One of the issues' branches already checked out here,** in a multi-issue build: it asks you to switch this folder to another branch first, because git won't check out one branch in two folders.
 - **Revisions on another branch** are made in this folder: Claude switches to that branch, commits, hands over, and switches back.

@@ -24,6 +24,8 @@ This step is done when the folder is clean and you know the branch to fix and th
 
 ## 2. Merge the default branch in
 
+Unless this is a parent's branch, note the issue's `stage:` label (`gh issue view <N> --json labels`), then set its stage to `building` ([stages.md](../ship-issue/stages.md)).
+
 ```sh
 git switch <branch>
 git merge --no-commit origin/<default branch>
@@ -51,7 +53,7 @@ git merge --abort
 git switch <the branch you noted>
 ```
 
-Skip step 4. The branch is as it was before the fix, so Skye can decide how to resolve it, and then ask for the fix again.
+Set the stage back to the one you noted, if you changed it. Skip step 4. The branch is as it was before the fix, so Skye can decide how to resolve it, and then ask for the fix again.
 
 This step is done when every check passes.
 

@@ -11,7 +11,7 @@ it is: the skills find facts by heading.
 
 <!-- Which version of Skye's process this project is set up for. Change it only through /setup-project, which applies the migrations that bring a project up to date. -->
 
-6
+7
 
 ## Default branch
 
@@ -23,6 +23,7 @@ it is: the skills find facts by heading.
 
 ```sh
 bash tests/test_install.sh
+python3 -m unittest discover -s tests
 ```
 
 ## Manual test setup

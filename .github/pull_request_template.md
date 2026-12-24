@@ -18,7 +18,7 @@ Closes #
 
 ## Checklist
 
-- [ ] Install tests pass (`bash tests/test_install.sh`)
+- [ ] Tests pass (`bash tests/test_install.sh`, `python3 -m unittest discover -s tests`)
 - [ ] README, `docs/guide.md` and the skill's `docs/skills/` page updated if a skill was added, renamed or changed what it does
 - [ ] A file in `decisions/` for any choice made, or idea borrowed (with credit), and a `Replaced in part by:` line on any older decision it replaces
 - [ ] Migration added to `setup-project/migrations.md` if projects set up earlier need changing (or not needed)

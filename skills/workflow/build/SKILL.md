@@ -22,9 +22,9 @@ This step is done when you know the default branch and the checks.
 
 ## 1. Check every issue before starting any
 
-Run `git status --porcelain`, then for each issue `gh issue view <N> --json title,state,body,comments`. Stop, before building anything, if:
+Run `git status --porcelain`, then for each issue `gh issue view <N> --json title,state,body,comments,labels`. An issue labelled `stage:building` ([stages.md](../ship-issue/stages.md)) has a build that stopped part-way, and this run resumes it. Stop, before building anything, if:
 
-- **This folder has uncommitted or untracked changes.** A build switches branches or adds worktrees, and either could tangle that work up with the new branch. Ask Skye what the changes are.
+- **This folder has uncommitted or untracked changes.** A build switches branches or adds worktrees, and either could tangle that work up with the new branch. Ask Skye what the changes are. One exception: only one issue is listed, it's `stage:building`, and this folder is on its `<N>-*` branch. The changes are that build's, so show them and carry on.
 - **An issue isn't open.** Say so, and ask whether Skye meant another issue.
 - **An issue has no plan** ([finding-the-plan.md](../plan-issue/finding-the-plan.md)). Typing `/build` approves the latest one, so without one there's nothing she has agreed to. Plan it first.
 - **Skye has commented since an issue's latest plan:** the plan may not include what she said. Count her comments, as that file defines them, posted after the plan. Show each one, and ask whether to replan or build as is, for every such issue at once. **Replan any of them:** build none of the listed issues, follow `plan-issue` for those, and stop: she types `/build` again once she's seen the new plans.
@@ -32,7 +32,9 @@ Run `git status --porcelain`, then for each issue `gh issue view <N> --json titl
 - **An issue is blocked by an open issue:** `gh api repos/{owner}/{repo}/issues/<N>/dependencies/blocked_by --jq '.[] | select(.state == "open") | "#\(.number) \(.title)"'`. Name each blocker. One exception, the **sibling rule**: if the issue and its blocker are both children of the same "one PR" parent (see step 2), the blocker counts as landed once it's folded into the parent's branch (step 4 of [finding-the-parent.md](../ship-issue/finding-the-parent.md)).
 - **One listed issue blocks another.** They can't be built side by side, because one needs the other's work. Say to build the blocker first, and the other once the blocker has landed (or, for siblings, been committed on the parent's branch).
 
-**An issue's branch already exists** (step 2 gives its name; check with `git branch --list <branch>`): this isn't a stop, but ask Skye, for every such branch at once, whether to carry on from it. It may hold a build that stopped part-way, or a different piece of work.
+**A `stage:building` issue** carries on from its branch (`git branch --list '<N>-*'`) and any worktree it left, without asking: say that you're resuming it, and keep that branch's name in step 2. More than one branch matches: ask which. **It left a worktree:** build in that folder, skipping step 3's `git switch` or `git worktree add`, run every command and the handover there, and remove it as step 4 does. The two checks below are for every other issue.
+
+**An issue's branch already exists** (step 2 gives its name; check with `git branch --list <branch>`): this isn't a stop, but ask Skye, for every such branch at once, whether to carry on from it. It may hold a different piece of work.
 
 **A worktree is left over at `.claude/worktrees/<N>`** (`git worktree list`), from a build that stopped: ask whether to carry on in it or remove it (`git worktree remove`), because `git worktree add` can't reuse the path.
 
@@ -62,6 +64,8 @@ Every branch is created with `--no-track`. Without it, a branch created from `or
 This step is done when every issue has a branch name and a base.
 
 ## 3. Build
+
+As each issue's build starts, once its branch exists, set its stage to `building` ([stages.md](../ship-issue/stages.md)). With several, do it from here, before starting the subagents. It stays there until a handover is published, so a build that dies can be resumed by typing `/build <N>` again.
 
 ### One issue: build it here
 
@@ -97,7 +101,7 @@ When the plan is done, follow `handover`, then go to step 5.
 
    `tdd`'s SKILL.md is at `../../guides/tdd/SKILL.md` from this skill's folder. Give its absolute path, because the subagent can't open this skill's files by name.
 
-This step is done when every issue's work is committed on its branch, or you know why it stopped.
+This step is done when every issue is labelled `stage:building` (or you know why not) and its work is committed on its branch, or you know why it stopped.
 
 ## 4. Hand over each branch (several issues)
 
@@ -119,10 +123,12 @@ For each issue: its branch, the commit at its tip, the link to its `## Handover`
 
 ## Revisions
 
-Skye asks for changes after reading a handover. Each round is new commits, then a new handover, which replaces the old one and updates the PR. A child already folded into its parent's branch is revised on the parent's branch:
+Skye asks for changes after reading a handover. Each round is new commits, then a new handover, which replaces the old one and updates the PR. A child already folded into its parent's branch is revised on the parent's branch.
+
+A round is a build, so before its first change set the issue's stage to `building` ([stages.md](../ship-issue/stages.md)). A round on a parent's branch changes no label, so folded children stay `stage:in-review`.
 
 - **On the branch checked out in this folder:** make the change here, commit it, and follow `handover` again.
 - **On another branch:** make the change in this folder too. Worktrees are only for step 3's parallel builds. First check `git status --porcelain`: if it prints anything, stop and ask Skye what it is, because switching would carry it along. Then note the current branch, `git switch <branch>`, make the change, commit it, follow `handover`, and `git switch` back to the branch you noted.
 - **A conflict with the default branch** (its PR is `CONFLICTING`, often after a sibling merged): that's a round too. Follow [fixing-conflicts.md](../merge/fixing-conflicts.md).
 
-A round is done when its commits are on the branch and the new handover is posted.
+A round is done when its stage was set, its commits are on the branch and the new handover is posted.

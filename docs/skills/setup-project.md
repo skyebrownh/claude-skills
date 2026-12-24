@@ -20,6 +20,8 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/setup-project/SKIL
 5. It shows the draft (the whole file when it's new, only what changes on an update), and writes it only once you approve.
 6. It may offer a one-line pointer to `workflow.md` in the project's CLAUDE.md.
 
+For a new file, or a project behind on stage labels, it also creates the `stage:` labels and labels the open issues with where each stands. It shows you that list first, and you can correct it.
+
 It commits nothing. `workflow.md` goes in with the project's next commit.
 
 ### What `workflow.md` holds
@@ -33,7 +35,7 @@ When this skills repo changes something that older projects also need (a renamed
 ## Gotchas
 
 - **A migration's expected text doesn't match:** it stops and shows what it expected and what's there, then asks you what to do. A mismatch usually means you customised that file, so it won't overwrite it.
-- **Some migrations need you to edit issues,** such as adding a `**Ships as:**` line to open parents. It tells you, but doesn't edit issues itself.
+- **Some migrations need you to edit issues,** such as adding a `**Ships as:**` line to open parents. It tells you, but doesn't edit those itself. Stage labels are the one thing it puts on issues.
 - **A section that doesn't apply** (nothing deploys, no releases) is removed rather than left as a placeholder.
 
 ## Why it works this way

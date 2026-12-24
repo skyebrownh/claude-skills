@@ -42,6 +42,7 @@ Everything else it usually decides for you and records in the issue:
 
 - **Read "Decided without you".** Nothing waits for you to check it, so that section is where a wrong choice shows up.
 - **Issues are public as soon as they exist.** A change afterwards edits the issue, but watchers may already have been notified.
+- **New issues get no `stage:` label,** which means they need a plan. An issue that becomes a parent loses its stage.
 - **It never creates a label.** A new label changes the repo for every issue after it, so a missing one is left off, and listed under Decided without you.
 - **If a create fails,** it stops and reports what was created so far, rather than retrying. A retry could create the same issue twice.
 - **No issue templates in the project:** it stops and asks how issues should look, rather than guessing.
