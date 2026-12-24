@@ -84,7 +84,7 @@ You are the lead reviewer, not a messenger: reviewers working from a diff or a s
 - **Check the context.** A finding about code the change didn't touch, or about a pattern the rest of the project uses on purpose, is a reviewer missing context. New code that repeats existing code is a finding about the change, though the original sits outside the diff.
 - **All nits means the work is fine.** Reviewers fill their reports; when nothing serious turns up, say so.
 
-**A repeat** (the same logic in two or more places, counting code already in the repo) is judged by its own rule, because small repeats add up but shouldn't hold up a PR. A true one is always reported, however small, and is never Needs you, even when CLAUDE.md bans repeats:
+**A repeat** (the same logic in two or more places, counting code already in the repo) is judged by its own rule, because small repeats add up but shouldn't hold up a PR. A true one that CLAUDE.md doesn't allow is always reported, however small, and is never Needs you, even when CLAUDE.md bans repeats:
 
 - **Fix** when merging it is clear-cut: behaviour stays the same, and only files the change already touches are edited (calling an existing helper elsewhere counts, since the helper isn't edited).
 - **Dropped** otherwise, saying why it isn't merged, and naming the CLAUDE.md rule if it breaks one.

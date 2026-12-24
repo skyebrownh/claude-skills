@@ -28,7 +28,7 @@ Each one does something that's hard to undo (creating a repo, creating issues, b
 | [`grilling`](skills/guides/grilling/SKILL.md) | Interviews Skye in rounds of numbered questions with recommended answers, looking facts up itself, until every decision is settled. A calling skill can have it ask only the high-impact ones. |
 | [`tdd`](skills/guides/tdd/SKILL.md) | Builds test-first in thin red-green slices, testing behaviour through public paths, with the behaviours to test taken from the approved plan. Each refactor step checks for repeated code. |
 | [`writing-skills`](skills/authoring/writing-skills/SKILL.md) | The style guide for writing and editing skills and CLAUDE.md files. |
-| [`fresh-eyes`](skills/guides/fresh-eyes/SKILL.md) | A fresh-context review that only reports. Code mode: two reviewers check the branch against the project's standards and against the issue. Document mode (given a path, such as `SPEC.md`): a cold reader looks for gaps. Findings come back as Fix (each with a suggested fix), Needs you (each with a recommendation), and Dropped (each with why). Repeated code is always reported, and never held for Skye. |
+| [`fresh-eyes`](skills/guides/fresh-eyes/SKILL.md) | A fresh-context review that only reports. Code mode: two reviewers check the branch against the project's standards and against the issue. Document mode (given a path, such as `SPEC.md`): a cold reader looks for gaps. Findings come back as Fix (each with a suggested fix), Needs you (each with a recommendation), and Dropped (each with why). Repeated code is reported unless CLAUDE.md allows it, and is never held for Skye. |
 
 ## Install
 

@@ -23,7 +23,7 @@ Claude then checks each finding itself before keeping it, and reports them in th
 - **Needs you:** a fair point that may not be worth fixing now, each with a recommendation.
 - **Dropped:** findings Claude judged wrong, and repeats it isn't merging, each with why, so you can overrule it.
 
-A repeat is reported however small. It's a Fix when merging it is clear-cut (same behaviour, editing only files the change already touches), and otherwise listed under Dropped. It's never Needs you.
+A repeat is reported however small, unless CLAUDE.md allows it. It's a Fix when merging it is clear-cut (same behaviour, editing only files the change already touches), and otherwise listed under Dropped. It's never Needs you.
 
 An empty bucket says "None", so you can see it was checked. Then it stops, and says nothing has changed.
 
