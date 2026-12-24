@@ -147,3 +147,25 @@ The process as it stood before versions existed (before #14). There's nothing to
 
 2. **`CLAUDE.md`**, if the file exists: after those changes, list, with line numbers, every other line that says pushing waits for Skye or for `/ship-issue`, and tell her to edit them by hand. Don't rewrite them: each one is worded for its project.
 3. **`.claude/workflow.md`**: set **Process version** to `5`.
+
+## 6: A failed push is retried with `/handover`
+
+**Why:** since reviews became commit statuses (#76), a failed push is retried with `/handover`, because `/ship-issue` reviews nothing. A fold also pushes and deletes branches. The sentence migration 5 wrote is wrong on both.
+
+**Changes:** only projects whose sentence migration 5 wrote, or that worded it the same way, have it, so a missing one doesn't stop the migration. When migration 5 is pending too, look for the sentence as 5 leaves it.
+
+1. **`CLAUDE.md`**, if the file exists:
+   - Expected:
+
+     ```markdown
+     A handover pushes an issue's branch and opens its PR without asking. Running `/ship-issue` retries it, and `/merge <PR#>` is my approval to merge (#69). Saying it in chat still works. `/ship-issue` and `/merge` only start when I type them.
+     ```
+
+     Becomes:
+
+     ```markdown
+     A handover pushes an issue's branch and opens its PR without asking. Folding a child into its parent also pushes the parent's branch and deletes the child's, here and on GitHub, without asking. Running `/handover` again retries a failed push, and `/merge <PR#>` is my approval to merge (#69). Saying it in chat still works. `/ship-issue` and `/merge` only start when I type them.
+     ```
+
+2. **`CLAUDE.md`**, if the file exists: after that change, list, with line numbers, every other line that says `/ship-issue` retries a failed push, and tell her to edit them by hand. Don't rewrite them: each one is worded for its project.
+3. **`.claude/workflow.md`**: set **Process version** to `6`.
