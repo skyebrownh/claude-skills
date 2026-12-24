@@ -56,7 +56,7 @@ git push -u origin <branch>
 
 `-u` sets the branch's upstream, so it tracks its own branch on GitHub. A push to a branch with an open PR adds the new commits to it.
 
-**From `handover`, record the status** on the pushed tip ([review-status.md](review-status.md)), straight after the push. `/ship-issue` records none, because it reviews nothing.
+**From `handover`, record the status** on the pushed tip ([review-status.md](review-status.md)), straight after the push. `/ship-issue` records none for a branch, because it reviews nothing; a fold records its own ([parent-pr.md](parent-pr.md)).
 
 **The push fails:** report what git said, and stop, recording nothing. Never force it. Once the cause is fixed, running `handover` again retries.
 
