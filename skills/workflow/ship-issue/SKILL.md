@@ -60,7 +60,7 @@ Then, before looking for any branch:
 - **Its review:** the branch tip (`git rev-parse <branch>`) must have passed ([review-status.md](review-status.md)). If it hasn't, stop, and offer `handover`, then wait for her to review it and run `/ship-issue` again. Without a passing status there's no sign the work was reviewed.
 - **Its handover comment,** as [finding-the-plan.md](../plan-issue/finding-the-plan.md) defines it, which the PR description is written from. None: stop, and offer `handover`.
 
-**For a parent,** its branch tip must have passed too: the same check, with the same offer.
+**For a parent whose branch has commits of its own** (`git log --oneline origin/<default branch>..<P's branch>` prints something), its tip must have passed too: the same check, with the same offer. A branch with none yet gets its first status from its first fold.
 
 Only the status and comment on GitHub count, never this conversation, so `/ship-issue` works the same from any session.
 
