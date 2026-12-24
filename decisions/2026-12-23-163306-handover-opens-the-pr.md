@@ -2,6 +2,8 @@
 
 Issue: #65
 
+Replaced in part by: [2026-12-23-214049-reviews-as-commit-statuses](2026-12-23-214049-reviews-as-commit-statuses.md): a child is pushed before it folds, each fold pushes the parent's branch, and the child's branch is deleted on GitHub too.
+
 Skye typed `/ship-issue` after nearly every handover, so a passing handover now pushes the branch and opens or updates its PR, and she reviews on the PR.
 
 - **The push steps are written once,** in `ship-issue/publishing.md`, which `/handover` and `/ship-issue` both follow. Making `/ship-issue` startable by Claude, for `/handover` to call, was left: it would run the checks twice, and it's written around her typing it as approval.

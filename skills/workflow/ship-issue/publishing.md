@@ -1,6 +1,6 @@
 # Publishing a handed-over branch
 
-Pushing a branch, recording its review status and opening its pull request, or folding a child into its parent's branch. Two skills follow this file, so the steps can't drift apart: `handover`, once its comment is posted, and `/ship-issue`, for retrying a push that failed or shipping a branch by hand. Put each step below on the task list.
+Pushing a branch, recording its review status and opening its pull request, or folding a child into its parent's branch. Two skills follow this file, so the steps can't drift apart: `handover`, once its comment is posted, and `/ship-issue`, for opening a PR that didn't open or shipping a reviewed branch by hand. Put each step below on the task list.
 
 **What this may do:** push an issue's branch, record its status, open or update its pull request, and fold a child into its parent's branch, which pushes the parent's branch and deletes the child's on GitHub. **Never** push the default branch, force-push or merge: merging can deploy, and it needs `/merge` or Skye's OK in chat.
 

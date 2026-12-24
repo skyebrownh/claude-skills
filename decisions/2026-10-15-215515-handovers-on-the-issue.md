@@ -6,6 +6,8 @@ Replaced in part by: [2026-12-23-163306-handover-opens-the-pr](2026-12-23-163306
 
 Replaced in part by: [2026-10-16-194758-clearer-reports](2026-10-16-194758-clearer-reports.md): Act on findings became Fix findings, and the handover lists findings under Needs you, Fixed and Dropped, and Covers names only the short sha, not "the branch tip".
 
+Replaced in part by: [2026-12-23-214049-reviews-as-commit-statuses](2026-12-23-214049-reviews-as-commit-statuses.md): a commit status, not the commit the handover names, shows whether the branch has moved since review.
+
 `/handover` (#8) records each handover as a `## Handover` comment on the issue, naming the commit it covers (the branch tip). It's the first child of #18, which lets Claude commit on feature branches during the build.
 
 - **The handover names its commit,** so `/ship` (#20) can check, from any session, that the branch hasn't moved since Skye reviewed it. Before, the handover lived in the conversation, so only the session that built the work could ship it.

@@ -6,6 +6,8 @@ Replaced in part by: [2026-12-23-163306-handover-opens-the-pr](2026-12-23-163306
 
 Replaced in part by: [2026-10-18-232724-fixing-conflicts-on-the-branch](2026-10-18-232724-fixing-conflicts-on-the-branch.md): a conflicting fold is resolved and committed without waiting for Skye's OK, and she reviews it in the new handover.
 
+Replaced in part by: [2026-12-23-214049-reviews-as-commit-statuses](2026-12-23-214049-reviews-as-commit-statuses.md): a commit status is the proof of review, not the handover comment, and a child is pushed before it folds.
+
 `/ship` (#20) now pushes work that `/build` committed and `/handover` recorded, rather than committing reviewed changes itself. Typing it is the approval to push and open the PR.
 
 - **The handover comment is the proof of review.** `/ship` checks that the issue's latest `## Handover` names the branch tip's exact commit, so it works from any session, and a commit added after the review stops it.

@@ -6,7 +6,7 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/ship-issue/SKILL.m
 
 ## When to use it
 
-Rarely: a passing `/handover` already pushes the branch and opens its PR. Type `/ship-issue` to retry a push that failed, to fold a child that still has items under Needs you, or to ship a branch by hand. Only you start it: typing it is your approval to push.
+Rarely: a passing `/handover` already pushes the branch and opens its PR. Type `/ship-issue` to open a PR that didn't open, to fold a child that still has items under Needs you, or to ship a reviewed branch by hand. A push that failed is retried with `/handover`. Only you start it: typing it is your approval to push.
 
 - **`/ship-issue`** ships the current branch's issue.
 - **`/ship-issue 12 13`** ships those issues, in that order.
@@ -14,7 +14,7 @@ Rarely: a passing `/handover` already pushes the branch and opens its PR. Type `
 ## What you'll see
 
 1. It checks every issue before shipping any: nothing uncommitted, each issue open and not blocked, and a local `<N>-*` branch for each issue that isn't a parent.
-2. It reads each issue's latest `## Handover` comment posted by you (others are ignored, because anyone can comment on a public repo) and checks that its **Covers** commit is the branch tip.
+2. It checks that each branch tip has a passing `handover` commit status, and reads the issue's latest `## Handover` comment posted by you, for the PR description (others are ignored, because anyone can comment on a public repo).
 3. With several branches, it dry-runs a merge of each pair and notes which ones will conflict. That changes nothing, and doesn't stop the ship.
 4. It re-runs the project's checks on each branch, then switches back to the branch you were on.
 5. It pushes each branch and opens its PR, or updates the open one, filled in from the project's PR template, the latest handover and the issue's acceptance criteria. The PR is a draft while the handover lists anything under Needs you.
@@ -28,8 +28,8 @@ Bigger work is a **parent** issue with **children**. The parent holds no work of
 
 **`one PR`:** all the children end up in one PR, on the parent's branch.
 
-1. **Each child is folded.** It was built on its own branch, cut from the parent's branch. Folding squashes that branch into **one commit** on the parent's branch, titled with the child's title, however many commits the build made, then deletes the child's branch. Its handover does this once nothing needs you; `/ship-issue <child>` does it even with items open.
-2. **The last fold opens the PR.** It pushes the parent's branch and opens one PR that closes the parent and every child, with a section per child. It's a draft while something is under Needs you: in the children's latest handovers, or, once the parent has a handover of its own, in that one and in any child folded after it.
+1. **Each child is folded.** It was built on its own branch, cut from the parent's branch. Folding squashes that branch into **one commit** on the parent's branch, titled with the child's title, however many commits the build made, then pushes the parent's branch and deletes the child's, here and on GitHub. It needs a passing status on both branches first. Its handover does this once nothing needs you; `/ship-issue <child>` does it even with items open.
+2. **The last fold opens the PR.** It opens one PR that closes the parent and every child, with a section per child. It's a draft while something is under Needs you: in the children's latest handovers, or, once the parent has a handover of its own, in that one and in any child folded after it.
 3. **Later fixes are commits on the parent's branch,** handed over from there. The handover is posted on the parent, and updates the PR.
 
 How it knows a child is folded: it looks for a commit on the parent's branch whose subject is the child's title. The child's own state can't tell it, because the child stays open until the parent's PR merges.
@@ -46,7 +46,7 @@ It never decides how a parent ships. With no `Ships as:` line, or one it doesn't
 
 ## Gotchas
 
-- **No handover, or one for an older commit:** it stops and offers to run `/handover`. Review the new one, then run `/ship-issue` again.
+- **A tip with no passing status, or no handover comment:** it stops and offers to run `/handover`. Review the new one, then run `/ship-issue` again.
 - **A folded child can't be re-shipped.** Its branch is gone and its work is the fold commit. Fix it on the parent's branch.
 - **A parent with unfolded children** stops, and names each child that isn't folded.
 - **A blocker is ignored** only when it's a sibling under the same "one PR" parent that's already folded, or earlier in the same `/ship-issue`. Any other open blocker stops it.
@@ -55,7 +55,7 @@ It never decides how a parent ships. With no `Ships as:` line, or one it doesn't
 
 ## Why it works this way
 
-- **The handover comment is the proof of review,** so `/ship-issue` works from any session and a commit added after review stops it. The same file covers squash-folding children and first said a folded child's fix is a new issue: [shipping committed branches](../../decisions/2026-10-16-001711-shipping-committed-branches.md). Its rule that a fold conflict waits for you was later replaced by [fixing conflicts on the branch](../../decisions/2026-10-18-232724-fixing-conflicts-on-the-branch.md).
+- **A commit status is the proof of review,** so `/ship-issue` works from any session and a commit added after review stops it: [reviews as commit statuses](../../decisions/2026-12-23-214049-reviews-as-commit-statuses.md). Squash-folding children was first settled in [shipping committed branches](../../decisions/2026-10-16-001711-shipping-committed-branches.md). Its rule that a fold conflict waits for you was later replaced by [fixing conflicts on the branch](../../decisions/2026-10-18-232724-fixing-conflicts-on-the-branch.md).
 - **`Ships as:` is your call,** and with no line it stops rather than guess: [parent and child issues](../../decisions/2026-10-15-172511-parent-and-child-issues.md).
 - **A handover does the same pushing,** so you review on the PR: [handover opens the PR](../../decisions/2026-12-23-163306-handover-opens-the-pr.md).
 - **It warns about conflicting pairs,** because the fix comes after the first merge anyway: [fixing conflicts on the branch](../../decisions/2026-10-18-232724-fixing-conflicts-on-the-branch.md).

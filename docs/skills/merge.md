@@ -11,7 +11,7 @@ Once a PR is ready and you want it in. Only you start it: typing `/merge <PR#>` 
 ## What you'll see
 
 1. It reads `.claude/workflow.md`. If merging deploys, it says where, in one line, before merging.
-2. It checks the PR is open, not a draft, and aimed at the default branch, and that it closes an issue.
+2. It checks the PR is open, not a draft, and aimed at the default branch, that it closes an issue, and that its tip has a passing `handover` commit status. The merge is refused if the branch moves after that check.
 3. It merges in the style `workflow.md`'s **Merging** section gives (squash, rebase or a merge commit): one style for a single-issue PR, and one for a parent PR, which closes several issues.
 4. It cleans up: updates the default branch, confirms nothing was left behind on the branch, deletes the local branch (and any worktree still using it), and checks each closed issue really closed.
 5. It closes any `one PR per child` parent whose last child just closed, with a comment listing each child and its PR. If children are still open, it reports the parent's progress, such as "2 of 4 children still open".
