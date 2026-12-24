@@ -92,7 +92,7 @@ Once a child is folded, a change to its work is an ordinary commit on #P's branc
 Then:
 
 1. Re-run the checks on the whole branch, in the folder that has it (chosen as for a fold): every command under **Checks before committing**. Stop if any fails: fix it on #P's branch, commit, and run `handover` there. Then switch back, if you switched.
-2. Follow [publishing.md](publishing.md) from step 1 for #P's branch: check, draft or ready, push (and, from `handover`, record the status), then steps 4 and 5, with the changes below. Say that merging closes #P and every child.
+2. Follow [publishing.md](publishing.md) from step 1 for #P's branch: check, draft or ready, push (a `handover` of #P's branch then records the status; after a last fold it's already there), then steps 4 and 5, with the changes below. Say that merging closes #P and every child.
 
 This step is done when #P's PR is open and its link is reported.
 

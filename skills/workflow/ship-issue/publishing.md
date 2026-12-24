@@ -6,7 +6,7 @@ Pushing a branch, recording its review status and opening its pull request, or f
 
 You need the project's **Default branch**, **Checks before committing**, **Pull requests** and **Merging** from `.claude/workflow.md`, the issue's number and branch, and its latest handover comment ([finding-the-plan.md](../plan-issue/finding-the-plan.md) says which comments count, for #P and children too). A parent's branch needs no comment of its own right after a fold, because the children's cover it. Find out whether the issue is a parent, a child or neither with [finding-the-parent.md](finding-the-parent.md).
 
-**The commit being published must be reviewed.** From `handover`, it's the branch tip, which must still be the commit this run reviewed: if it has moved, run `handover` again. From `/ship-issue`, it must have passed ([review-status.md](review-status.md)).
+**The commit being published must be reviewed.** On a branch `handover` has just reviewed, the tip must still be the commit that run reviewed: if it has moved, run `handover` again. Any other branch, such as one `/ship-issue` publishes or a parent's after its last fold, must have passed ([review-status.md](review-status.md)).
 
 ## 1. Check before pushing
 
@@ -48,7 +48,7 @@ This step is done when you know which the PR should be.
 | a child of a "one PR" parent, with Needs you "None" | Push it (below), then [parent-pr.md](parent-pr.md), "Fold a child". |
 | a child of a "one PR" parent, with open items, from `handover` | Push it (below), and stop there. The branch stays until they're resolved, or Skye runs `/ship-issue <C>` to fold it as it is. |
 | a child of a "one PR" parent, from `/ship-issue` | Fold it: she typed the command, so open items are her call. |
-| the parent's own branch | From `handover`, push it (below) first, even with children still to fold. Then [parent-pr.md](parent-pr.md), "Open or update the parent PR". |
+| the parent's own branch | From a `handover` of that branch, push it (below) first, even with children still to fold. Then [parent-pr.md](parent-pr.md), "Open or update the parent PR". |
 
 ```sh
 git push -u origin <branch>
@@ -56,7 +56,7 @@ git push -u origin <branch>
 
 `-u` sets the branch's upstream, so it tracks its own branch on GitHub. A push to a branch with an open PR adds the new commits to it.
 
-**From `handover`, record the status** on the pushed tip ([review-status.md](review-status.md)), straight after the push. `/ship-issue` records none for a branch, because it reviews nothing; a fold records its own ([parent-pr.md](parent-pr.md)).
+**For a branch `handover` just reviewed, record the status** on the pushed tip ([review-status.md](review-status.md)), straight after the push. `/ship-issue` records none for a branch, because it reviews nothing; a fold records its own ([parent-pr.md](parent-pr.md)).
 
 **The push fails:** report what git said, and stop, recording nothing. Never force it. Once the cause is fixed, running `handover` again retries.
 
