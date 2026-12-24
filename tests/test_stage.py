@@ -176,5 +176,50 @@ class Refusals(StageTest):
                 self.assert_refused(self.stage("set", "7", "planned"), reason)
 
 
+class Clear(StageTest):
+    def test_removes_the_stage_from_an_issue_that_became_a_parent(self):
+        self.github({"7": issue("bug", "stage:planned", "stage:building", children=2)})
+        self.assert_ok(self.stage("clear", "7"))
+        self.assertEqual(self.labels(7), ["bug"])
+
+    def test_edits_nothing_when_there_is_no_stage(self):
+        self.github({"7": issue("bug")})
+        self.assert_ok(self.stage("clear", "7"))
+        self.assertEqual(self.read()["edits"], 0)
+
+    def test_keeps_the_last_stage_of_a_closed_issue(self):
+        self.github({"7": issue("stage:in-review", state="closed")})
+        self.assert_refused(self.stage("clear", "7"), "closed")
+
+
+class CreateLabels(StageTest):
+    def test_creates_the_four_stage_labels_and_can_run_again(self):
+        self.github({}, repo_labels=["bug"])
+        self.assert_ok(self.stage("create-labels"))
+        self.assert_ok(self.stage("create-labels"))
+        self.assertEqual(sorted(self.read()["repo_labels"]), sorted(["bug", *STAGE_LABELS]))
+
+
+class Failures(StageTest):
+    def test_a_label_missing_from_the_repo_points_to_setup(self):
+        self.github({"7": issue()}, repo_labels=[])
+        result = self.stage("set", "7", "planned")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("'stage:planned' not found", result.stderr)
+        self.assertIn("/setup-project", result.stderr)
+
+    def test_a_failing_gh_call_is_reported(self):
+        self.github({"7": issue()}, broken=True)
+        result = self.stage("set", "7", "planned")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("HTTP 502", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+    def test_a_wrong_command_shows_how_to_run_it(self):
+        for args in [(), ("set", "7"), ("delete", "7")]:
+            with self.subTest(args=args):
+                self.assert_refused(self.stage(*args), "Usage")
+
+
 if __name__ == "__main__":
     unittest.main()

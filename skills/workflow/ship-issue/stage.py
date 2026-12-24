@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Change an issue's stage label, the only way the workflow skills do it.
 
+    stage.py set <N> <stage>   give issue N that stage, removing any other
+    stage.py clear <N>         remove it, for an issue that became a parent
+    stage.py create-labels     create or update the labels in this repo
+
 Run from inside the project, so `gh` picks up its repo (see stages.md).
 """
 
@@ -9,7 +13,13 @@ import subprocess
 import sys
 
 PREFIX = "stage:"
-STAGES = ["planned", "building", "needs-you", "in-review"]
+# Each stage's label colour and description, as GitHub shows them.
+STAGES = {
+    "planned": ("c5def5", "Planned, ready to build"),
+    "building": ("fbca04", "A build is under way, or stopped part-way"),
+    "needs-you": ("d93f0b", "Handed over, with items that need you"),
+    "in-review": ("0e8a16", "Handed over, ready for review"),
+}
 
 
 class Refused(Exception):
@@ -60,12 +70,38 @@ def set_stage(number, stage):
     gh(*edit)
 
 
+def clear_stage(number):
+    issue = read_issue(number)
+    # No parent check: an issue is cleared because it just became one.
+    if issue["state"] != "open":
+        raise Refused(f"#{number} is closed, so its stage no longer changes.")
+    old = stage_labels(issue)
+    if old:
+        gh("issue", "edit", number, "--remove-label", ",".join(old))
+
+
+def create_labels():
+    for stage, (colour, description) in STAGES.items():
+        # --force updates a label that already exists, so a re-run is safe.
+        gh("label", "create", PREFIX + stage, "--color", colour,
+           "--description", description, "--force")
+
+
+# Each command, and how many arguments it takes.
+COMMANDS = {"set": (set_stage, 2), "clear": (clear_stage, 1), "create-labels": (create_labels, 0)}
+
+
 def main(args):
-    _command, number, stage = args
+    run, count = COMMANDS.get(args[0] if args else None, (None, None))
+    if run is None or len(args) - 1 != count:
+        sys.exit(f"Usage:{__doc__}")
     try:
-        set_stage(number, stage)
+        run(*args[1:])
     except Refused as refusal:
         sys.exit(f"Refused: {refusal}")
+    except subprocess.CalledProcessError as error:
+        sys.exit(f"gh failed: {error.stderr.strip()}\n"
+                 "If a stage label is missing from this repo, run /setup-project.")
 
 
 if __name__ == "__main__":
