@@ -18,11 +18,11 @@ Leave an issue that already has a `stage:` label. Give each other one the first 
 | How it's recognised | Stage |
 | --- | --- |
 | it has children | none |
-| a child folded into its parent's branch (steps 1 to 4 of [finding-the-parent.md](../ship-issue/finding-the-parent.md)) | `in-review` |
+| a child folded into its parent's branch (steps 1 to 4 of [finding-the-parent.md](../ship-issue/finding-the-parent.md); where they say to stop, this row doesn't fit) | `in-review` |
 | an open draft PR from its branch | `needs-you` |
 | any other open PR from its branch | `in-review` |
 | a branch whose tip passed ([review-status.md](../ship-issue/review-status.md)) | `needs-you` if its latest handover lists any item under Needs you, else `in-review` |
-| a branch with commits of its own | `building` |
+| a branch with commits of its own: `git log --oneline <base>..<branch>` prints some, the base being the parent's branch for a child of a "one PR" parent, else `origin/<default branch>` | `building` |
 | a plan ([finding-the-plan.md](../plan-issue/finding-the-plan.md)) | `planned` |
 | anything else | none |
 
