@@ -87,7 +87,7 @@ Once a child is folded, a change to its work is an ordinary commit on #P's branc
 
 ## Open or update the parent PR
 
-**A child is neither folded nor closed:** open no PR, and list each one, with what it's waiting on, from its stage label ([stages.md](stages.md)): a plan (no label), a build (`stage:planned` or `stage:building`), open items (`stage:needs-you`), or a fold (`stage:in-review`). A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
+**A child is neither folded nor closed:** open no PR, and list each one, with what it's waiting on, as its stage label says ([stages.md](stages.md)). A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
 
 Then:
 
