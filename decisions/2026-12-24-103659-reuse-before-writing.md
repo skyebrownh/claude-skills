@@ -11,7 +11,7 @@ Reviews flagged repeated code, then dropped it because each repeat was small, an
 - **A clear-cut repeat is a Fix:** merging it keeps behaviour the same and edits only files the change already touches. Calling an existing helper elsewhere counts. The limit matters because `handover` moves a Fix outside the plan to Needs you.
 - **Any other repeat is listed under Dropped,** with why it isn't merged. That makes Dropped more than findings judged wrong.
 - **A repeat is never Needs you,** because Needs you opens the PR as a draft, and repeats shouldn't hold up a PR. This holds even where a project's CLAUDE.md bans them.
-- **`build` and `handover` are unchanged,** as both pick this up from `tdd` and `fresh-eyes`. A build without tests gets no check while building, though the review still sees its repeats.
+- **`build` is unchanged, and `handover` changes only the wording of its Dropped template,** as both pick the behaviour up from `tdd` and `fresh-eyes`. A build without tests gets no check while building, though the review still sees its repeats.
 
 ## Borrowed from ponytail
 
