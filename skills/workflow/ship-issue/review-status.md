@@ -12,7 +12,7 @@ Only for a commit that a handover has just reviewed, or a fold that has just pas
 gh api repos/{owner}/{repo}/statuses/$(git rev-parse <branch>) -f state=success -f context=handover -f description="Reviewed"
 ```
 
-**It fails:** report what GitHub said, and stop. Nothing may treat the commit as reviewed until the status is on it.
+**It fails:** report what GitHub said, and stop. Nothing may treat the commit as reviewed until the status is on it. Once the cause is fixed, `handover` on that branch records it.
 
 ## Check it
 
