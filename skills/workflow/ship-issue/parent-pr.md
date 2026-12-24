@@ -8,6 +8,12 @@ Find #P's branch, and whether a child is folded, with [finding-the-parent.md](fi
 
 #C isn't folded yet: step 4 of [finding-the-parent.md](finding-the-parent.md) says how to tell.
 
+**Check both branches first,** after `git fetch origin`. A fold vouches for everything on #P's branch, so everything going into it must be reviewed ([review-status.md](review-status.md)):
+
+- **#C's tip** must have passed. If it hasn't, stop, and offer `handover` on #C's branch.
+- **#P's tip** must have passed too, unless `git log --oneline origin/<default branch>..<P's branch>` prints nothing, because the branch has no work of its own yet. If it hasn't passed, stop, and offer `handover` on #P's branch.
+- **GitHub's copy of either branch has commits the local one lacks:** stop ([publishing.md](publishing.md) step 1 has the commands).
+
 **Choose the folder to fold in.** Run `git worktree list`:
 
 - **A folder already has #P's branch checked out:** fold there, running each command with `git -C <its path>`. It has to be clean (`git -C <its path> status --porcelain` prints nothing): if it isn't, stop and ask Skye what the changes are.
@@ -45,9 +51,20 @@ Co-Authored-By: <the co-author line>
 EOF
 ```
 
-Then release #C's branch and delete it:
+Then push #P's branch, and record the status on the fold commit, which has passed the checks and holds only reviewed work. A resolved conflict is reviewed in the parent PR.
 
 ```sh
+git push -u origin <P's branch>
+```
+
+Record it as [review-status.md](review-status.md) says. **The push or the record fails:** keep #C's branch, here and on GitHub, report why, and stop. Running `handover` on #P's branch retries, and removes #C's branch afterwards.
+
+Then release #C's branch and delete it, on GitHub first:
+
+
+```sh
+git ls-remote --heads origin <C's branch>   # its commit must be the local tip you folded
+git push origin --delete <C's branch>       # only if ls-remote printed it
 git switch <the branch you started on>   # only if you switched, and it isn't #C's
 git switch --detach                      # only in a worktree that has #C's branch or #P's branch from this fold
 git worktree remove <path>               # only a worktree of #C's that you aren't in, and only if it's clean
@@ -56,11 +73,11 @@ git branch -D <C's branch>               # -D, because git doesn't count a squas
 
 `git switch --detach` leaves a worktree on no branch, so #C's branch can be deleted, and #P's is free for the next sibling. In Skye's own folder, if you started on #C's branch, switch to #P's instead.
 
-Deleting it is safe: its work is now the fold commit. A child of a `one PR` parent is never pushed, so no copy exists on GitHub.
+Deleting both is safe: the work is now the fold commit, which is on GitHub. **GitHub's copy is at another commit:** leave it, and name it in the report, because it holds work the fold doesn't.
 
-**Every child is now folded:** carry on to "Open or update the parent PR". **Some aren't:** nothing is pushed. #P's branch goes up once, with every child.
+**Every child is now folded:** carry on to "Open or update the parent PR". **Some aren't:** open no PR yet.
 
-This step is done when `git log --oneline -1 <P's branch>` shows the fold, and #C's branch is gone. Report it, and list each child that still has no fold.
+This step is done when `git log --oneline -1 <P's branch>` shows the fold, it's pushed with its status, and #C's branch is gone, here and on GitHub. Report it, and list each child that still has no fold.
 
 ## Later fixes
 
@@ -68,12 +85,14 @@ Once a child is folded, a change to its work is an ordinary commit on #P's branc
 
 ## Open or update the parent PR
 
-**A child is neither folded nor closed:** push nothing, and list each one, with what it's waiting on: a build, a handover, or open items. A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
+**First, remove leftover branches:** a folded child may still have a `<C>-*` branch, after a fold whose push failed. Once #P's branch is pushed, delete it as "Fold a child" does. With no local copy to compare GitHub's with, leave it and name it.
+
+**A child is neither folded nor closed:** open no PR, and list each one, with what it's waiting on: a build, a handover, or open items. A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
 
 Then:
 
 1. Re-run the checks on the whole branch, in the folder that has it (chosen as for a fold): every command under **Checks before committing**. Stop if any fails: fix it on #P's branch, commit, and run `handover` there. Then switch back, if you switched.
-2. Follow [publishing.md](publishing.md) from step 1 for #P's branch: check, draft or ready, `git push -u origin <P's branch>`, then steps 4 and 5, with the changes below. Say that merging closes #P and every child.
+2. Follow [publishing.md](publishing.md) from step 1 for #P's branch: check, draft or ready, push (and, from `handover`, record the status), then steps 4 and 5, with the changes below. Say that merging closes #P and every child.
 
 This step is done when #P's PR is open and its link is reported.
 
