@@ -59,7 +59,7 @@ Give each the diff and the untracked files' text. If the diff is too long to pas
 
 **Standards** gets the project's CLAUDE.md and smells.md, and this brief:
 
-> Review this change against the project's CLAUDE.md and the code smells listed. Report (a) each place the change breaks a CLAUDE.md rule, quoting the rule, and (b) each smell you spot, named as "possible <smell>". A CLAUDE.md breach can be a hard finding; a smell is always a judgement call. Where CLAUDE.md allows something a smell would flag, leave the smell out. Skip anything a linter or formatter already enforces. Also search the repo for existing code the new code could have reused. Report every repeat, however small, whether of existing code or within the change, and say where both copies are. Give `file:line` for every finding. Read only: change no files. Under 400 words.
+> Review this change against the project's CLAUDE.md and the code smells listed. Report (a) each place the change breaks a CLAUDE.md rule, quoting the rule, and (b) each smell you spot, named as "possible <smell>". A CLAUDE.md breach can be a hard finding; a smell is always a judgement call. Where CLAUDE.md allows something a smell would flag, leave the smell out. Skip anything a linter or formatter already enforces. Also search the repo for existing code the new code could have reused. Report every repeat CLAUDE.md doesn't allow, however small, whether of existing code or within the change, and say where both copies are. Give `file:line` for every finding. Read only: change no files. Under 400 words.
 
 **Issue** gets the issue's acceptance criteria, its approved plan and the requirements it cites, and this brief:
 
