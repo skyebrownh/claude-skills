@@ -4,7 +4,7 @@ Skye's personal Claude Code skills. README explains what each skill does, how `i
 
 ## How work happens here
 
-Every change starts from a GitHub issue, so it has a recorded reason.
+Every change starts from a GitHub issue, so it has a recorded reason. Its `stage:` label says where it stands ([stages.md](skills/workflow/ship-issue/stages.md)).
 
 1. **Issue.** Skye runs `/draft-issue`, which asks only the high-impact questions, then creates it from a template in `.github/ISSUE_TEMPLATE/` (feature, bug, or parent for work split into child issues), listing what was decided for her.
 2. **Plan** with `/plan-issue <N>`: it asks Skye only the high-impact questions, then posts the plan on the issue under `## Plan`, listing what was decided for her.
@@ -22,9 +22,10 @@ Follow the `writing-skills` skill for every SKILL.md and for this file. Ideas bo
 
 ```sh
 bash tests/test_install.sh
+python3 -m unittest discover -s tests
 ```
 
-These cover `install.sh` only (they use temporary folders, never the real `~/.claude/skills` or `~/.claude/CLAUDE.md`). Skills have no automated tests. Skill changes merge without a trial by hand, in a throwaway or a real project, because each throwaway trial means setting up a GitHub repo. Problems found later become bug issues.
+These cover `install.sh` (in temporary folders, never the real `~/.claude/skills` or `~/.claude/CLAUDE.md`) and the stage label script (against a fake `gh`, never a real repo). Skills have no other automated tests. Skill changes merge without a trial by hand, in a throwaway or a real project, because each throwaway trial means setting up a GitHub repo. Problems found later become bug issues.
 
 ## Switch back to `main` before using skills elsewhere
 

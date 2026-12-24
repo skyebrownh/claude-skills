@@ -169,3 +169,12 @@ The process as it stood before versions existed (before #14). There's nothing to
 
 2. **`CLAUDE.md`**, if the file exists: after that change, list, with line numbers, every other line that says `/ship-issue` retries a failed push, and tell her to edit them by hand. Don't rewrite them: each one is worded for its project.
 3. **`.claude/workflow.md`**: set **Process version** to `6`.
+
+## 7: Issues have stage labels
+
+**Why:** skills read where an issue stands from its `stage:` label (#77), so a project needs the labels, and its open issues need labelling.
+
+**Changes:**
+
+1. **GitHub**, not a file: follow [stage-labels.md](stage-labels.md), which creates the labels and labels the open issues. Show its list with the other pending changes.
+2. **`.claude/workflow.md`**: set **Process version** to `7`.

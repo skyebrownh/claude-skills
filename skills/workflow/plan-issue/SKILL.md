@@ -117,7 +117,8 @@ For each issue with nothing left open:
 
 1. Write its plan to a file in the scratchpad, without writing it out in the chat, and post it: `gh issue comment <N> --body-file <file>`.
 2. **Criterion edits,** or other changes to the body: write the issue's new body to a file in the scratchpad, and apply it: `gh issue edit <N> --body-file <file>`.
+3. Set the issue's stage to `planned` ([stages.md](../ship-issue/stages.md)). On a replan of an issue that was further along, this moves it back.
 
-This step is done when every plan is posted, every edit is on its issue, and you have each comment's link.
+This step is done when every plan is posted, every edit is on its issue, each issue is `stage:planned` or you know why not, and you have each comment's link.
 
 Hand back with each plan comment's link and only what needs Skye: a question still waiting, an open blocker, a prototype the plan recommends, or a command that failed. Then suggest `/build <N>` for each planned issue, and stop: only Skye starts a build.

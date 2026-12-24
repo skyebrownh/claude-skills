@@ -29,6 +29,8 @@ git switch <branch>
 git merge --no-commit origin/<default branch>
 ```
 
+Unless this is a parent's branch, note the issue's `stage:` label (`gh issue view <N> --json labels`), then set its stage to `building` ([stages.md](../ship-issue/stages.md)).
+
 `--no-commit` stops before committing even when the merge is clean, so the checks in step 3 run before anything is committed.
 
 Resolve each conflicted file (`git diff --name-only --diff-filter=U` lists them):
@@ -51,7 +53,7 @@ git merge --abort
 git switch <the branch you noted>
 ```
 
-Skip step 4. The branch is as it was before the fix, so Skye can decide how to resolve it, and then ask for the fix again.
+Set the stage back to the one you noted, if you changed it. Skip step 4. The branch is as it was before the fix, so Skye can decide how to resolve it, and then ask for the fix again.
 
 This step is done when every check passes.
 

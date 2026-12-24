@@ -64,6 +64,8 @@ This step is done when every section has an answer Skye has seen.
 
 Show the complete file, filled in from [workflow-template.md](workflow-template.md), with no `<placeholders>` left. Its **Process version** is the current version from [migrations.md](migrations.md). For an update, show only what changes, and skip this step if nothing does. Write `.claude/workflow.md` only after Skye approves the draft.
 
+For a new file, also follow [stage-labels.md](stage-labels.md): show its list with the draft, so one approval covers both. An update gets the labels from migration 7.
+
 ## 6. Offer a pointer from CLAUDE.md
 
 If the project has a CLAUDE.md that doesn't mention `workflow.md`, offer to add one line where it describes the workflow, for example:
@@ -74,4 +76,4 @@ Show the exact change and add it only on her OK. If CLAUDE.md states the same fa
 
 ## 7. Hand back
 
-Say what was written, including which migrations were applied and the project's version now. List every changed file as a link. Say that nothing is committed: `workflow.md` gets committed with the project's next change, like any other file (or, when `/new-project` called this skill, in its first commit). Then say which skills can now be used here: `/handover`, `/ship-issue` and `/merge`, if they're installed.
+Say what was written, including which migrations were applied, the project's version now, and which issues got a stage label. List every changed file as a link. Say that nothing is committed: `workflow.md` gets committed with the project's next change, like any other file (or, when `/new-project` called this skill, in its first commit). Then say which skills can now be used here: `/handover`, `/ship-issue` and `/merge`, if they're installed.

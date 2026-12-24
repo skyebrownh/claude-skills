@@ -55,7 +55,7 @@ The script makes **symlinks** (pointers to the folders in this repo) instead of 
 
 For a brand-new project, `/new-project` does steps 2 and 3, along with the spec, CLAUDE.md, README, repo and first commit.
 
-Then each issue goes from draft to merge: the [user guide](docs/guide.md) walks through which skill to use when.
+Then each issue goes from draft to merge: the [user guide](docs/guide.md) walks through which skill to use when. A `stage:` label on each issue says where it stands.
 
 ### Keeping projects up to date
 
@@ -73,7 +73,7 @@ skills/
   in-progress/   drafts; never installed
 global/          CLAUDE.md, Skye's preferences for every project
 docs/            the user guide, and a page per skill; for people, never installed
-tests/           tests for install.sh
+tests/           tests for install.sh and the stage label script
 .github/         issue and PR templates
 CLAUDE.md        how changes to this repo are made (issue → plan → PR)
 decisions/       why things are the way they are, and where ideas came from
@@ -93,4 +93,8 @@ Add a new bucket when a group of skills doesn't fit an existing one. Skill names
 bash tests/test_install.sh
 ```
 
-The tests run `install.sh` against temporary folders, never your real `~/.claude/skills` or `~/.claude/CLAUDE.md`. Skills themselves have no automated tests.
+```sh
+python3 -m unittest discover -s tests
+```
+
+The first runs `install.sh` against temporary folders, never your real `~/.claude/skills` or `~/.claude/CLAUDE.md`. The second tests the [stage label script](skills/workflow/ship-issue/stage.py) against a fake `gh`, never a real repo. Skills themselves have no automated tests.

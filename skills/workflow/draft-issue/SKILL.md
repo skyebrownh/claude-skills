@@ -82,7 +82,7 @@ This step is done when every idea is one issue, a parent with children, or a chi
 
 For each issue, write the following, without showing it in chat:
 
-- **Title,** template, milestone and labels. The labels are the template's default labels plus any suggested ones, because `--body-file` skips the template's frontmatter, so its labels have to be passed by hand.
+- **Title,** template, milestone and labels. The labels are the template's default labels plus any suggested ones, because `--body-file` skips the template's frontmatter, so its labels have to be passed by hand. Never a `stage:` label: a new issue has no stage until it's planned.
 - **Parent and blocked-by,** if any.
 - **Body:** every heading of the matching template, filled in, with its `<!-- … -->` guidance comments removed. Requirement IDs go where the template asks for them (such as a Delivers section). Acceptance criteria are checkboxes that someone can check by running the work or a test. Out of scope is a list.
 - **A new parent's `**Ships as:**` line:** exactly `one PR` or `one PR per child`, as settled in step 4, because `/ship-issue` reads that line and stops on anything else.
@@ -109,6 +109,7 @@ Creating an issue can't be undone quietly: it's public at once, and can only be 
    - **A new parent:** replace each `# (<title>)` with its child's number (`1. #23`).
    - **An existing parent:** re-read its body (`gh issue view <P> --json body`), add the line to the Children list as it is now, and write it back.
 4. Post each comment with `gh issue comment <N> --body-file <file>`.
+5. An existing issue that just became a parent loses its stage: `clear` it ([stages.md](../ship-issue/stages.md)).
 
 **A command fails:** stop. Report what was created so far, with links, and what wasn't, and ask Skye how to carry on, rather than retrying, which could create an issue twice.
 
@@ -123,6 +124,6 @@ Report each idea's one-line restatement next to the link of every issue created 
 
 **Skye asks for a change** to a created issue, including overturning an adopted choice: make it straight away with `gh issue edit`, and update its `## Decided without you` section to match.
 
-**The change needs issues created or closed** (splitting one into a parent and children, or combining two): an edit can't do it, so say which issues you'll create, edit and close, then do it. Keep each existing issue that can hold part of the new shape, create only what's missing as steps 6 and 7 describe, and close what's left over with `gh issue close <N> --reason "not planned"`. Then put the links right, on kept and closed issues alike: `gh issue edit <N>` with `--parent <P>` or `--remove-parent`, and `--add-blocked-by` or `--remove-blocked-by`, plus each parent's Children list. The change is done when every issue you named has been created, edited or closed, its links and Children list match, and each `## Decided without you` section is current.
+**The change needs issues created or closed** (splitting one into a parent and children, or combining two): an edit can't do it, so say which issues you'll create, edit and close, then do it. Keep each existing issue that can hold part of the new shape, create only what's missing as steps 6 and 7 describe, and close what's left over with `gh issue close <N> --reason "not planned"`. Then put the links right, on kept and closed issues alike: `gh issue edit <N>` with `--parent <P>` or `--remove-parent`, and `--add-blocked-by` or `--remove-blocked-by`, plus each parent's Children list, and `clear` the stage of an issue that became a parent ([stages.md](../ship-issue/stages.md)). The change is done when every issue you named has been created, edited or closed, its links and Children list match, and each `## Decided without you` section is current.
 
 This step is done when Skye has every link, and either the issues she named are being planned or she has the suggestion to plan them.

@@ -16,7 +16,7 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/plan-issue/SKILL.m
 2. It reads the issue and your comments on it, its parent, the spec, CLAUDE.md and the code the work affects.
 3. For work with more than one reasonable way to do it, it weighs two approaches and picks one. Simple work gets one line on why one approach is enough.
 4. It asks you only the high-impact questions, and takes its own recommendation on the rest.
-5. It posts the plan on the issue without writing it out in the chat. You see the link, anything that needs you, and `/build <N>`.
+5. It posts the plan on the issue without writing it out in the chat. You see the link, anything that needs you, and `/build <N>`. The issue is labelled `stage:planned`, even on a replan of one that was further along.
 
 The plan's sections are set out in step 5 of its [SKILL.md](../../skills/workflow/plan-issue/SKILL.md): mainly the decisions made, the files that change and why, and how it will be tested.
 

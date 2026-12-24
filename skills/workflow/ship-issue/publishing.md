@@ -58,11 +58,13 @@ git push -u origin <branch>
 
 **For a branch `handover` just reviewed, record the status** on the pushed tip ([review-status.md](review-status.md)), straight after the push. `/ship-issue` records none for a branch, because it reviews nothing; a fold records its own ([parent-pr.md](parent-pr.md)).
 
+**Then, also only for a branch `handover` just reviewed, set the issue's stage** ([stages.md](stages.md)): `needs-you` if the handover's Needs you lists any item, else `in-review`. A parent's branch gets none. Waiting until the status is recorded means a failed push leaves the issue `stage:building`.
+
 **The push fails:** report what git said, and stop, recording nothing. Never force it. Once the cause is fixed, running `handover` again retries.
 
 **Steps 4 and 5 are for a push only.** After a fold, or with the branch left alone, stop here. (A fold that was the last one goes on to them for the parent, as parent-pr.md says.)
 
-This step is done when the branch is pushed with its status, or folded, or you know why not.
+This step is done when the branch is pushed with its status and stage, or folded, or you know why not.
 
 ## 4. Create or update the pull request
 
@@ -87,7 +89,7 @@ Write the description to a file in the scratchpad directory. Passing it with `--
 gh pr create --title "<issue title>" --body-file <file> --base <default branch> --head <branch> [--draft]
 ```
 
-If **Pull requests** says to copy the milestone and labels, add `--milestone "<issue's milestone>"` and a `--label <label>` for each of the issue's labels.
+If **Pull requests** says to copy the milestone and labels, add `--milestone "<issue's milestone>"` and a `--label <label>` for each of the issue's labels except `stage:` ones, which describe the issue and not the PR.
 
 **One is open:** rewrite its description from the latest handover, so it matches what's on the branch now. Edits made to the description by hand are replaced.
 

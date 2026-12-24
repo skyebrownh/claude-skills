@@ -33,6 +33,18 @@ Every change starts from an issue, so it has a recorded reason. Claude waits for
 6. [`/ship-issue <N>`](skills/ship-issue.md): only when needed. Opens a PR that didn't open, or ships a reviewed branch by hand: it pushes and opens or updates the PR. With several branches, it warns which pairs will conflict once the first merges. A parent's `Ships as:` line decides whether its children ship as one PR or one each.
 7. [`/merge <PR#>`](skills/merge.md): merges the PR, cleans up the branch, closes a finished parent, and lists what to check after a deploy. It also fixes any other open PR the merge left conflicting, on that PR's branch, and pushes the fix for you to review there.
 
+## Where each issue stands
+
+Each open issue has one label that the skills set, so GitHub's issue list shows what's waiting on what. A parent has none.
+
+| Label | What's next |
+| --- | --- |
+| none | `/plan-issue <N>` |
+| `stage:planned` | `/build <N>` |
+| `stage:building` | it's being built. If the build stopped, `/build <N>` resumes it |
+| `stage:needs-you` | decide the handover's Needs you items |
+| `stage:in-review` | review the PR, then `/merge <PR#>`. A child folded into its parent waits for the parent's PR |
+
 ## Along the way
 
 Claude starts these itself when the work calls for them, mostly from inside the skills above. You can also ask for them by name.

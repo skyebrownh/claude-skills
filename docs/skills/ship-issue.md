@@ -20,6 +20,8 @@ Rarely: a passing `/handover` already pushes the branch and opens its PR. Type `
 5. It pushes each branch and opens its PR, or updates the open one, filled in from the project's PR template, the latest handover and the issue's acceptance criteria. The PR is a draft while the handover lists anything under Needs you.
 6. It reports each PR's link and whether GitHub says it can merge, names the pairs that will conflict, and says what merging will do (including whether it deploys). Then it stops.
 
+A fold labels the child `stage:in-review`. Stage labels aren't copied to PRs.
+
 ### Parents and children
 
 Bigger work is a **parent** issue with **children**. The parent holds no work of its own; its `**Ships as:**` line says how the children become PRs, and `/ship-issue` reads it every time.
