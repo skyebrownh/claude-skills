@@ -12,7 +12,7 @@ You need the project's **Default branch**, **Checks before committing**, **Pull 
 
 Push or fold nothing, and say why, if:
 
-- **It's a parent's branch that nobody reviewed:** from `/ship-issue`, its tip hasn't passed ([review-status.md](review-status.md)). A commit made since the last fold or handover is a fix or a merge nobody has reviewed: run `handover` on the branch.
+- **It's a parent's branch that nobody reviewed:** `handover` hasn't just reviewed it, and its tip hasn't passed ([review-status.md](review-status.md)). It holds a fix or a merge nobody has reviewed: run `handover` on the branch.
 - **The issue is blocked by an open issue,** or **more than one branch matches `<N>-*`.** Step 2 of [SKILL.md](SKILL.md) has both checks, including which sibling blockers don't count. The link says this work depends on the other landing first, and with two branches there's no telling which one is meant.
 - **GitHub's copy of the branch has commits this one lacks.** It was pushed from somewhere else, so a push would be refused, and forcing it would throw that work away. Check every branch you're about to push (for a fold, the child's and the parent's):
 
