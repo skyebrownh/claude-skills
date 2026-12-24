@@ -152,7 +152,7 @@ The process as it stood before versions existed (before #14). There's nothing to
 
 **Why:** since reviews became commit statuses (#76), a failed push is retried with `/handover`, because `/ship-issue` reviews nothing. A fold also pushes and deletes branches. The sentence migration 5 wrote is wrong on both.
 
-**Changes:** only projects whose sentence migration 5 wrote, or that worded it the same way, have it, so a missing one doesn't stop the migration. When migration 5 is pending too, look for the sentence as 5 leaves it.
+**Changes:** only projects where migration 5 wrote this sentence, or that worded it the same way, have it, so a missing one doesn't stop the migration. When migration 5 is pending too, look for the sentence as 5 leaves it.
 
 1. **`CLAUDE.md`**, if the file exists:
    - Expected:
