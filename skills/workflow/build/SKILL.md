@@ -32,7 +32,7 @@ Run `git status --porcelain`, then for each issue `gh issue view <N> --json titl
 - **An issue is blocked by an open issue:** `gh api repos/{owner}/{repo}/issues/<N>/dependencies/blocked_by --jq '.[] | select(.state == "open") | "#\(.number) \(.title)"'`. Name each blocker. One exception, the **sibling rule**: if the issue and its blocker are both children of the same "one PR" parent (see step 2), the blocker counts as landed once it's folded into the parent's branch (step 4 of [finding-the-parent.md](../ship-issue/finding-the-parent.md)).
 - **One listed issue blocks another.** They can't be built side by side, because one needs the other's work. Say to build the blocker first, and the other once the blocker has landed (or, for siblings, been committed on the parent's branch).
 
-**A `stage:building` issue** carries on from its branch (`git branch --list '<N>-*'`) and any worktree it left, without asking: say that you're resuming it, and keep that branch's name in step 2. More than one branch matches: ask which. The two checks below are for every other issue.
+**A `stage:building` issue** carries on from its branch (`git branch --list '<N>-*'`) and any worktree it left, without asking: say that you're resuming it, and keep that branch's name in step 2. More than one branch matches: ask which. **It left a worktree:** build in that folder, skipping step 3's `git switch` or `git worktree add`, run every command and the handover there, and remove it as step 4 does. The two checks below are for every other issue.
 
 **An issue's branch already exists** (step 2 gives its name; check with `git branch --list <branch>`): this isn't a stop, but ask Skye, for every such branch at once, whether to carry on from it. It may hold a different piece of work.
 
