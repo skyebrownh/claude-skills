@@ -26,6 +26,7 @@ Once a PR is ready and you want it in. Only you start it: typing `/merge <PR#>` 
 
 ## Gotchas
 
+- **A conflict fix moves the issue back to `stage:building`** until its new handover is published. A fix that's undone puts the label back.
 - **`UNKNOWN` isn't a problem at first.** Just after a push or a merge, GitHub recalculates whether a PR can merge. It waits up to about a minute, and stops if it's still unknown.
 - **A PR that's already `CONFLICTING`** isn't merged. It gets fixed, then `/merge` stops: the new handover pushes the fix, so review it on the PR, then `/merge` again.
 - **After fixing other PRs,** each fix is pushed to its PR for you to review before it merges. The wrap-up gives each handover link.
