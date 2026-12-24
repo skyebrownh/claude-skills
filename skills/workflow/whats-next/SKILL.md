@@ -49,9 +49,9 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 >
 > | Parent's stage | How it's recognised | Command |
 > |---|---|---|
+> | needs a handover | the branch has commits beyond the default branch, and its tip hasn't passed | `git switch <branch>`, then `/handover` |
 > | draft, waiting on Skye | a draft PR from a `<N>-*` branch | review the PR's Needs you items |
 > | ready to merge | an open PR from a `<N>-*` branch that isn't a draft | `/merge <PR#>` |
-> | needs a handover | the branch has commits beyond the default branch, and its tip hasn't passed | `git switch <branch>`, then `/handover` |
 > | children to finish | an open child isn't folded yet | none: list that child instead, staged as usual |
 > | ready for its PR | every open child is folded | `/ship-issue <N>`, naming any child closed without a fold, which `/ship-issue` will ask about |
 >
@@ -68,11 +68,13 @@ Start one subagent with `subagent_type: Explore`, so the issues' bodies and comm
 >
 > **Pass 2, shortlist only.** Read each one's comments (`gh issue view <N> --json comments`), and give it a stage. Find the plan as the comment rules below say. For an issue with a branch, check whether its tip (`git rev-parse <branch>`, or `origin/<branch>` with no local one) passed, as the status rules below say. Check only: never record a status.
 >
+> Its stage is the first row that fits:
+>
 > | Stage | How it's recognised | Command |
 > |---|---|---|
 > | needs a plan | no plan comment | `/plan-issue N` |
 > | ready to build | a plan, no `N-*` branch | `/build N` |
-> | being built | an `N-*` branch, a tip that hasn't passed | finish the build, then `/handover` |
+> | being built | an `N-*` branch with no commits of its own (beyond the parent's branch for a child of a `one PR` parent, else the default branch), or a tip that hasn't passed | finish the build, then `/handover` |
 > | reviewed, no PR | a tip that passed, and no PR | review it, then `/ship-issue N` |
 > | draft, waiting on Skye | a draft PR from the `N-*` branch | review the PR's Needs you items |
 > | ready to merge | an open PR from the `N-*` branch that isn't a draft | `/merge <PR#>` |
