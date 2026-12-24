@@ -183,9 +183,19 @@ class Clear(StageTest):
         self.assertEqual(self.labels(7), ["bug"])
 
     def test_edits_nothing_when_there_is_no_stage(self):
-        self.github({"7": issue("bug")})
+        self.github({"7": issue("bug", children=2)})
         self.assert_ok(self.stage("clear", "7"))
         self.assertEqual(self.read()["edits"], 0)
+
+    def test_refuses_anything_but_a_parent(self):
+        cases = {
+            "isn't a parent": issue("stage:planned"),
+            "pull request": issue("stage:planned", pull_request=True),
+        }
+        for reason, data in cases.items():
+            with self.subTest(reason):
+                self.github({"7": data})
+                self.assert_refused(self.stage("clear", "7"), reason)
 
     def test_keeps_the_last_stage_of_a_closed_issue(self):
         self.github({"7": issue("stage:in-review", state="closed")})

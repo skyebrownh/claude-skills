@@ -38,22 +38,26 @@ def read_issue(number):
     return json.loads(gh("api", f"repos/{{owner}}/{{repo}}/issues/{number}"))
 
 
-def check_takes_a_stage(number, issue):
+def check_is_an_open_issue(number, issue):
     # The issues API also answers for pull requests.
     if "pull_request" in issue:
         raise Refused(f"#{number} is a pull request, and only issues have stages.")
     # A closed issue keeps its last label: being closed already says it's done.
     if issue["state"] != "open":
         raise Refused(f"#{number} is closed, so its stage no longer changes.")
-    if issue["sub_issues_summary"]["total"] > 0:
-        raise Refused(f"#{number} is a parent, which holds no work of its own.")
+
+
+def is_parent(issue):
+    return issue["sub_issues_summary"]["total"] > 0
 
 
 def set_stage(number, stage):
     if stage not in STAGES:
         raise Refused(f"Unknown stage '{stage}'. The stages are: {', '.join(STAGES)}.")
     issue = read_issue(number)
-    check_takes_a_stage(number, issue)
+    check_is_an_open_issue(number, issue)
+    if is_parent(issue):
+        raise Refused(f"#{number} is a parent, which holds no work of its own.")
     new = PREFIX + stage
     current = stage_labels(issue)
     # Nothing can be built or reviewed before it's planned. Every other move is
@@ -72,9 +76,11 @@ def set_stage(number, stage):
 
 def clear_stage(number):
     issue = read_issue(number)
-    # No parent check: an issue is cleared because it just became one.
-    if issue["state"] != "open":
-        raise Refused(f"#{number} is closed, so its stage no longer changes.")
+    check_is_an_open_issue(number, issue)
+    # Becoming a parent is the only reason to lose a stage. Anything else would
+    # read as waiting for a plan.
+    if not is_parent(issue):
+        raise Refused(f"#{number} isn't a parent, so it keeps its stage.")
     old = stage_labels(issue)
     if old:
         gh("issue", "edit", number, "--remove-label", ",".join(old))
