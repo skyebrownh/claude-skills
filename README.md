@@ -8,7 +8,7 @@ Each skill is a folder holding a `SKILL.md`, which Claude Code reads as instruct
 
 ### Started only by Skye
 
-Each one does something that's hard to undo (creating a repo, creating issues, building and committing, pushing, merging), or is something Skye chooses the moment for, so typing the command is Skye's approval for it.
+Each one does something that's hard to undo (creating a repo, creating issues, building and committing, pushing, merging), so typing the command is Skye's approval for it.
 
 | Skill | What it does |
 | --- | --- |
@@ -17,8 +17,6 @@ Each one does something that's hard to undo (creating a repo, creating issues, b
 | [`/build <N> …`](skills/workflow/build/SKILL.md) | Builds planned issues (typing it approves each latest plan) on their own branches, committing each green slice, and hands each over with `/handover`. One issue builds in this folder; several build in parallel, one subagent each in a temporary worktree, each told where the others change a file it shares. Each handover pushes its branch and opens the PR. |
 | [`/ship-issue [<N> …]`](skills/workflow/ship-issue/SKILL.md) | Does by hand what a passing handover does by itself, for a PR that didn't open or a branch you want shipped anyway: pushes each issue's committed branch and opens or updates its PR, once its tip has a passing `handover` commit status. Warns which branches will conflict with each other. Never merges. A parent issue's `Ships as:` line decides how its children ship: one PR per child, or one PR, where each child's branch is folded into the parent's branch as one commit, and the last fold opens the parent's PR. |
 | [`/merge <PR#>`](skills/workflow/merge/SKILL.md) | Merges an approved PR, cleans up the branch, closes a parent issue once its last child merges, fixes any other open PR the merge left conflicting (on its branch, in this folder), and lists what to check after the deploy. |
-| [`/whats-next`](skills/workflow/whats-next/SKILL.md) | Recommends what to work on next, from a clean and up-to-date default branch: one subagent reads the open issues, finishes started work first and respects blockers and parents' order, and shows the next issue with its command, plus up to four more. Changes nothing. |
-| [`/retro`](skills/authoring/retro/SKILL.md) | Looks back over the current session in a subagent for Skye's corrections and steps that went wrong, keeps the ones that will happen again, and names each one's fix at the highest level: a check or test, then a skill change, then a CLAUDE.md line. Changes nothing: it ends with a `/draft-issue` line per repo. |
 
 ### Claude may also start
 
