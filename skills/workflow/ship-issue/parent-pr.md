@@ -57,7 +57,7 @@ Then push #P's branch, and record the status on the fold commit, which has passe
 git push -u origin <P's branch>
 ```
 
-Record it as [review-status.md](review-status.md) says. **The push or the record fails:** keep #C's branch, here and on GitHub, report why, and stop. Running `handover` on #P's branch retries, and removes #C's branch afterwards.
+Record it as [review-status.md](review-status.md) says. **The push or the record fails:** keep #C's branch, here and on GitHub, report why, and stop. Running `handover` on #P's branch retries, and removes #C's branch once the parent's PR opens.
 
 Then release #C's branch and delete it, on GitHub first:
 
@@ -85,8 +85,6 @@ Once a child is folded, a change to its work is an ordinary commit on #P's branc
 
 ## Open or update the parent PR
 
-**First, remove leftover branches:** a folded child may still have a `<C>-*` branch, after a fold whose push failed. Once #P's branch is pushed, delete it as "Fold a child" does. With no local copy to compare GitHub's with, leave it and name it.
-
 **A child is neither folded nor closed:** open no PR, and list each one, with what it's waiting on: a build, a handover, or open items. A child that's closed but not folded (shipped some other way, or dropped): from `/ship-issue`, step 2 of SKILL.md has asked about it. From `handover`, leave it out, and name it in the hand-back.
 
 Then:
@@ -94,7 +92,16 @@ Then:
 1. Re-run the checks on the whole branch, in the folder that has it (chosen as for a fold): every command under **Checks before committing**. Stop if any fails: fix it on #P's branch, commit, and run `handover` there. Then switch back, if you switched.
 2. Follow [publishing.md](publishing.md) from step 1 for #P's branch: check, draft or ready, push (a `handover` of #P's branch then records the status; after a last fold it's already there), then steps 4 and 5, with the changes below. Say that merging closes #P and every child.
 
-This step is done when #P's PR is open and its link is reported.
+3. Remove leftover branches. A folded child may still have a `<C>-*` branch, after a fold whose push failed. Delete it only when merging it into #P's branch would add nothing, so no later commit is lost:
+
+```sh
+git merge-tree --write-tree <P's branch> <branch> | head -n 1   # the same tree id as the next command
+git rev-parse '<P's branch>^{tree}'
+```
+
+Run it for the local branch and for `origin/<branch>`, delete each one that passes (`git branch -D`, `git push origin --delete`), and name any you keep.
+
+This step is done when #P's PR is open, its link is reported, and each leftover branch is deleted or named.
 
 Changes to publishing.md step 4 for a parent PR:
 
