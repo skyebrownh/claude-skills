@@ -1,6 +1,6 @@
 # Ship a parent that ships as one PR
 
-[publishing.md](publishing.md) sends you here for a parent #P whose **Ships as** is `one PR`. Its children are built on their own branches, cut from #P's branch. Each child is **folded** into #P's branch as one commit, by its handover once nothing needs Skye, or by `/ship-issue <C>`. Once every child is folded, #P's branch is pushed and one PR closes #P and every child. Put each step below on the task list.
+[publishing.md](publishing.md) sends you here for a parent #P whose **Ships as** is `one PR`. Its children are built on their own branches, cut from #P's branch. Each child is **folded** into #P's branch as one commit, by its handover once nothing needs Skye, or by `/ship-issue <C>`. Each fold pushes #P's branch, and once every child is folded, one PR closes #P and every child. Put each step below on the task list.
 
 Find #P's branch, and whether a child is folded, with [finding-the-parent.md](finding-the-parent.md).
 
