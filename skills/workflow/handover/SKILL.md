@@ -98,7 +98,7 @@ Run `git rev-parse --short HEAD` for the commit it covers: the branch tip, after
 **Dropped**
 
 - **<Reviewer>:** <finding>.
-  - **Why:** <why it's wrong>.
+  - **Why:** <why it's wrong, or for a repeat, why it isn't merged>.
 
 ### Manual test steps
 
