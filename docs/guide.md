@@ -12,7 +12,7 @@ flowchart LR
     review -- "approved" --> merge["/merge PR"]
 ```
 
-Commands you type are approvals: only you start `/new-project`, `/draft-issue`, `/build`, `/ship-issue`, `/merge`, `/whats-next` and `/retro`. The rest Claude may also start when they fit.
+Commands you type are approvals: only you start `/new-project`, `/draft-issue`, `/build`, `/ship-issue` and `/merge`. The rest Claude may also start when they fit.
 
 ## Set up
 
@@ -44,6 +44,4 @@ Claude starts these itself when the work calls for them, mostly from inside the 
 
 ## Housekeeping
 
-- [`/whats-next`](skills/whats-next.md): recommends the next issue to work on, finishing started work first, with the command to run. Changes nothing.
-- [`/retro`](skills/retro.md): looks back over the session for corrections and steps that went wrong, and ends with a `/draft-issue` line for each fix worth making. Changes nothing.
 - **Switch this repo back to `main`** (`git switch main`) when you're done with a branch here. Installed skills are links into this folder, so whatever branch is checked out is the version every project runs.

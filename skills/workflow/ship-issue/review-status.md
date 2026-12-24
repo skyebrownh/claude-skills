@@ -2,7 +2,7 @@
 
 A **commit status** is a pass or fail record that GitHub attaches to one exact commit. A commit with a passing `handover` status has been reviewed. A new commit starts with none, so a branch that has moved since its review shows up by itself.
 
-`handover`, `/ship-issue`, `/merge` and `/whats-next` record or check it, so the commands are here once.
+`handover`, `/ship-issue` and `/merge` record or check it, so the commands are here once.
 
 ## Record it
 
