@@ -45,6 +45,8 @@ This step is done when you can name every file the work changes, and why.
 
 ## 3. Weigh the approaches
 
+First ask two questions, in order: does the codebase already have this, and if not, does the standard library cover it? Reuse what does, and name it in that file's entry under the plan's **Files**, so `/build` calls it rather than writing it again.
+
 - **Non-trivial work** (more than one reasonable way to do it): sketch two approaches, each with its trade-offs, and recommend one, with the reason. The choice between them is one of step 4's decisions.
 - **Trivial work** (one obvious way): say in one line why one approach is enough.
 - **A decision that needs a prototype** to settle (how a screen feels, whether a library fits): recommend the prototype, saying what it would answer, and leave it unbuilt. Building it is separate work for Skye to start.

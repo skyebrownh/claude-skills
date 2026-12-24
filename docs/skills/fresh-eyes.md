@@ -14,14 +14,16 @@ For the exact steps, see its [SKILL.md](../../skills/guides/fresh-eyes/SKILL.md)
 
 It has two modes, picked by whether it's given a path:
 
-- **Code mode** (no path) reviews everything the branch changes, committed or not. Two reviewers run side by side. **Standards** checks the change against the project's CLAUDE.md and a list of code smells. **Issue** checks it against the issue's acceptance criteria and approved plan.
+- **Code mode** (no path) reviews everything the branch changes, committed or not. Two reviewers run side by side. **Standards** checks the change against the project's CLAUDE.md and a list of code smells, and searches the repo for existing code the change could have reused. **Issue** checks it against the issue's acceptance criteria and approved plan.
 - **Document mode** (a path, such as `SPEC.md`) gives the file to one cold reader, with nothing from the conversation. It looks for gaps, contradictions, unstated assumptions and requirements nobody could test.
 
 Claude then checks each finding itself before keeping it, and reports them in three buckets:
 
 - **Fix:** a real problem that would block the PR, each with a suggested fix.
 - **Needs you:** a fair point that may not be worth fixing now, each with a recommendation.
-- **Dropped:** findings Claude judged wrong, each with why, so you can overrule it.
+- **Dropped:** findings Claude judged wrong, and repeats it isn't merging, each with why, so you can overrule it.
+
+A repeat is reported however small. It's a Fix when merging it is clear-cut (same behaviour, editing only files the change already touches), and otherwise listed under Dropped. It's never Needs you.
 
 An empty bucket says "None", so you can see it was checked. Then it stops, and says nothing has changed.
 
@@ -41,3 +43,4 @@ Which findings to act on. It never decides that for you. When `/handover` runs i
 - **The two reviewers run in parallel,** so neither colours the other's view; and the document reader gets nothing from the conversation, so it reads what the document actually says. Same file.
 - **It's called `fresh-eyes`, not `review`,** to avoid a clash with Claude Code's built-in `/review`. Same file.
 - **Fix, Needs you and Dropped,** each with a fix, a recommendation or a reason, so a report leads with what needs you. See [clearer review and handover reports](../../decisions/2026-10-16-194758-clearer-reports.md).
+- **Repeats get their own rule,** so they aren't dropped for being small, and don't hold up a PR. See [reuse before writing](../../decisions/2026-12-24-103659-reuse-before-writing.md).

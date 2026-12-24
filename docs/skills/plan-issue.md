@@ -14,7 +14,7 @@ For the exact steps, see its [SKILL.md](../../skills/workflow/plan-issue/SKILL.m
 
 1. It checks each issue is open and not a parent, and names any open issue blocking it.
 2. It reads the issue and your comments on it, its parent, the spec, CLAUDE.md and the code the work affects.
-3. For work with more than one reasonable way to do it, it weighs two approaches and picks one. Simple work gets one line on why one approach is enough.
+3. It checks whether the codebase, then the standard library, already covers what's needed, and names what will be reused. For work with more than one reasonable way to do it, it weighs two approaches and picks one. Simple work gets one line on why one approach is enough.
 4. It asks you only the high-impact questions, and takes its own recommendation on the rest.
 5. It posts the plan on the issue without writing it out in the chat. You see the link, anything that needs you, and `/build <N>`. The issue is labelled `stage:planned`, even on a replan of one that was further along.
 
@@ -41,6 +41,7 @@ If an issue already has a plan, it asks before replanning, and names the comment
 ## Why it works this way
 
 - [Why the plan is posted without a chat approval, and why Claude may still start it](../../decisions/2026-12-23-173302-posting-plans-without-approval.md).
+- [Why it looks for something to reuse first](../../decisions/2026-12-24-103659-reuse-before-writing.md).
 - [Why it runs without `workflow.md`](../../decisions/2026-10-16-014625-planning-issues.md).
 - [How parent and child issues work](../../decisions/2026-10-15-172511-parent-and-child-issues.md).
 - [Why its code reading runs on a cheaper model](../../decisions/2026-10-19-154955-cheaper-lookup-subagents.md).

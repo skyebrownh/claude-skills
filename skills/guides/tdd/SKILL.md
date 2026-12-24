@@ -35,9 +35,11 @@ This step is done when the new test and every earlier test pass.
 
 ## 4. Refactor while green
 
-With every test passing, tidy what you just wrote: clearer names, a repeated piece pulled out, a simpler shape. Change structure only, and re-run the tests after each change, because green is what tells you behaviour is unchanged. Skip this step when there's nothing worth tidying.
+With every test passing, **first check for repeats**: does logic you just wrote now appear in two or more places, counting code already in the repo? Search for it, since the other copy is often in a file you haven't opened. Two places is enough, however small, because small repeats add up. Pull the repeat into one place, or call the code that already does it, when that keeps behaviour the same and edits only files this issue already changes.
 
-This step is done when the tests pass again after the last change.
+Then tidy what you just wrote: clearer names, a simpler shape. Change structure only, and re-run the tests after each change, because green is what tells you behaviour is unchanged. Once you've checked for repeats, move on if there's nothing to change.
+
+This step is done when you've checked for repeats and the tests pass after the last change.
 
 Then go back to step 2 with the next behaviour, until the list from step 1 is done.
 

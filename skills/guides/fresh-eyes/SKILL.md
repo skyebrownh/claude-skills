@@ -59,7 +59,7 @@ Give each the diff and the untracked files' text. If the diff is too long to pas
 
 **Standards** gets the project's CLAUDE.md and smells.md, and this brief:
 
-> Review this change against the project's CLAUDE.md and the code smells listed. Report (a) each place the change breaks a CLAUDE.md rule, quoting the rule, and (b) each smell you spot, named as "possible <smell>". A CLAUDE.md breach can be a hard finding; a smell is always a judgement call. Where CLAUDE.md allows something a smell would flag, leave the smell out. Skip anything a linter or formatter already enforces. Give `file:line` for every finding. Read only: change no files. Under 400 words.
+> Review this change against the project's CLAUDE.md and the code smells listed. Report (a) each place the change breaks a CLAUDE.md rule, quoting the rule, and (b) each smell you spot, named as "possible <smell>". A CLAUDE.md breach can be a hard finding; a smell is always a judgement call. Where CLAUDE.md allows something a smell would flag, leave the smell out. Skip anything a linter or formatter already enforces. Also search the repo for existing code the new code could have reused. Report every repeat, however small, whether of existing code or within the change, and say where both copies are. Give `file:line` for every finding. Read only: change no files. Under 400 words.
 
 **Issue** gets the issue's acceptance criteria, its approved plan and the requirements it cites, and this brief:
 
@@ -81,17 +81,22 @@ You are the lead reviewer, not a messenger: reviewers working from a diff or a s
 
 - **Trace it.** "What if this is empty?" is a finding only if something can actually pass an empty value.
 - **A preference isn't a problem.** "I would have done it differently" is kept only with a concrete problem the current approach causes.
-- **Check the context.** A finding about code the change didn't touch, or about a pattern the rest of the project uses on purpose, is a reviewer missing context.
+- **Check the context.** A finding about code the change didn't touch, or about a pattern the rest of the project uses on purpose, is a reviewer missing context. New code that repeats existing code is a finding about the change, though the original sits outside the diff.
 - **All nits means the work is fine.** Reviewers fill their reports; when nothing serious turns up, say so.
+
+**A repeat** (the same logic in two or more places, counting code already in the repo) is judged by its own rule, because small repeats add up but shouldn't hold up a PR. A true one is always reported, however small, and is never Needs you, even when CLAUDE.md bans repeats:
+
+- **Fix** when merging it is clear-cut: behaviour stays the same, and only files the change already touches are edited (calling an existing helper elsewhere counts, since the helper isn't edited).
+- **Dropped** otherwise, saying why it isn't merged, and naming the CLAUDE.md rule if it breaks one.
 
 Sort every finding you keep into one bucket, each with `file:line` or a section reference, which reviewer raised it, and a one-line reason:
 
-- **Fix:** a real problem with correctness, a breach of CLAUDE.md, or a missing or wrong criterion. It would block the PR. Give it a **Suggested fix:** what to change, so whoever acts on it doesn't have to work that out again.
+- **Fix:** a real problem with correctness, a breach of CLAUDE.md, a missing or wrong criterion, or a clear-cut repeat. It would block the PR. Give it a **Suggested fix:** what to change, so whoever acts on it doesn't have to work that out again.
 - **Needs you:** a fair point, but it may not be worth fixing now, so it's Skye's call. Say the trade-off, and give a **Recommend:** line with what you'd do.
 
 A finding that's true but needs nothing from Skye isn't reported: if it's worth her attention, it's Needs you.
 
-Drop findings you judge wrong, with a one-line note each on why, so Skye can overrule you.
+Drop findings you judge wrong, and repeats that aren't clear-cut, with a one-line note each on why, so Skye can overrule you.
 
 This step is done when every finding is in a bucket, dropped, or left out as needing nothing, and every Fix and Needs you has its suggested fix or recommendation.
 
@@ -117,7 +122,7 @@ Report in this shape, using only headings, bold and lists, because chat shows HT
 ### Dropped
 
 - **<Reviewer>:** <finding>.
-  - **Why:** <why it's wrong>.
+  - **Why:** <why it's wrong, or for a repeat, why it isn't merged>.
 ```
 
 Write "None" under an empty bucket, so Skye can see it was checked. Then say plainly that **nothing has changed**: no file was edited, staged or committed. Which findings to act on is Skye's decision, so stop and wait for her.

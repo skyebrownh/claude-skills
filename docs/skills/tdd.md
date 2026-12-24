@@ -12,7 +12,7 @@ For the exact steps, see its [SKILL.md](../../skills/guides/tdd/SKILL.md). Short
 ## What you'll see
 
 - **A list of behaviours,** taken from the plan's Tests section, each phrased as something a user or caller can see ("a closed month rejects new bookings").
-- **Red, green, refactor, per behaviour.** Claude writes one test, runs it and watches it fail (red). It writes just enough code to pass (green), then tidies while every test still passes (refactor). Then the next behaviour.
+- **Red, green, refactor, per behaviour.** Claude writes one test, runs it and watches it fail (red). It writes just enough code to pass (green), then tidies while every test still passes (refactor). Tidying always starts by checking for repeats, including of code already in the repo. Then the next behaviour.
 - **The project's checks at the end,** the commands in `.claude/workflow.md` under "Checks before committing".
 - **In the handover:** the test results, and any test the plan didn't foresee.
 
@@ -35,4 +35,5 @@ The reasons are in [the grilling and tdd decision](../../decisions/2026-10-15-18
 
 - **The tests come from the approved plan,** rather than a second approval, because typing `/build` already approved what the work should do.
 - **Refactoring happens inside the loop, while green,** because tidying is cheapest while the code is fresh, and the passing tests prove nothing changed.
+- **Repeats are checked in every refactor step,** because small ones add up. See [reuse before writing](../../decisions/2026-12-24-103659-reuse-before-writing.md).
 - **Mocks are limited** to external services, time and randomness, with a real test database preferred to a mocked one.

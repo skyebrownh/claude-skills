@@ -10,7 +10,7 @@ Two rules apply to every smell:
 Each smell reads: what it is, then how to fix it.
 
 - **Mysterious Name:** a function, variable or type whose name doesn't say what it does or holds. Rename it. If no honest name comes to mind, the design itself is unclear.
-- **Duplicated Code:** the same logic appears in more than one place in the change. Pull the shared part into one function and call it from both.
+- **Duplicated Code:** the same logic appears in more than one place, whether twice in the change, or in the change and in code already in the repo. Pull the shared part into one function and call it from both, or call the one that already exists.
 - **Feature Envy:** a function that uses another object's data more than its own. Move it next to the data it uses.
 - **Data Clumps:** the same few fields or parameters keep travelling together. Bundle them into one type and pass that.
 - **Primitive Obsession:** a plain string or number standing in for a real concept (a money amount, an email address). Give the concept its own small type.

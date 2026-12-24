@@ -50,7 +50,7 @@ Each open issue has one label that the skills set, so GitHub's issue list shows 
 Claude starts these itself when the work calls for them, mostly from inside the skills above. You can also ask for them by name.
 
 - [`grilling`](skills/grilling.md): rounds of numbered questions, each with a recommended answer, until every decision is settled. `/draft-issue` and `/plan-issue` have it ask only the high-impact ones. Used by `/new-project`, `/setup-project`, `/draft-issue` and `/plan-issue`.
-- [`tdd`](skills/tdd.md): builds test-first in thin red-green slices, testing behaviour from the plan. Used by `/build`, and for bug fixes.
+- [`tdd`](skills/tdd.md): builds test-first in thin red-green slices, testing behaviour from the plan and checking for repeated code. Used by `/build`, and for bug fixes.
 - [`fresh-eyes`](skills/fresh-eyes.md): a review by readers with fresh context, which only reports. Used by `/handover` on a branch, and by `/new-project` on the spec.
 - [`writing-skills`](skills/writing-skills.md): the style guide for skills and CLAUDE.md files. Used whenever one is written or changed.
 
